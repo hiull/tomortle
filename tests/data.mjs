@@ -24,3 +24,12 @@ assert.deepEqual(Object.keys(RESTO_NICHE).sort(), Object.keys(MD.RESTO_MENU).sor
 const seg = MD.SEGS.filter(s => s[0] !== 'all'); for (let i = 1; i < seg.length; i++) assert.equal(seg[i][2], seg[i - 1][3], 'SEGS hở/chồng ở ' + seg[i][0]);
 assert(seg.at(-1)[3] >= 1e12 && seg.some(s => s[0] === 'ultra'), 'thiếu phân khúc siêu xa xỉ');
 console.log('resto+segs ok');
+// --- audit: tên duy nhất, phân khúc chợ, hiệu ứng mỹ phẩm, không còn location.href ngoài nav ---
+import { readFileSync } from 'node:fs';
+const dupe = MD.ALL.map(p => p.n).filter((n, i, a) => a.indexOf(n) !== i); assert.deepEqual(dupe, [], 'tên món trùng giữa các quầy: ' + dupe);
+assert(Array.isArray(MD.MSEGS) && MD.MSEGS.length >= 4, 'thiếu MSEGS');
+const ms = MD.MSEGS.filter(s => s[0] !== 'all'); for (let i = 1; i < ms.length; i++) assert.equal(ms[i][2], ms[i - 1][3], 'MSEGS hở/chồng');
+const byName = n => MD.ALL.find(p => p.n === n);
+for (const [n, re] of [["Chanel N°5 L'Eau Parfum 200ml", /^scent:#/], ['Creed Aventus 100ml', /^scent:#/], ['YSL Rouge Pur Couture The Slim Set', /^lip:#/], ['Dior Rouge Dior Forever Mini Set', /^lip:#/]]) assert(re.test(byName(n)?.w || ''), 'thiếu hiệu ứng w cho ' + n);
+assert.equal((readFileSync(new URL('../room.html', import.meta.url), 'utf8').match(/location\.href\s*=/g) || []).length, 1, 'còn location.href ngoài nav()');
+console.log('audit ok');

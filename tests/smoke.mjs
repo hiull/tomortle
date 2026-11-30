@@ -34,6 +34,10 @@ const cases = {
     });
     assert(/^#?[0-9a-f]{6}$/i.test(r.col), 'màu xe: ' + r.col);
     assert(r.w.length === 1, 'closet thiếu xe: ' + JSON.stringify(r));
+    await p.waitForFunction(() => (document.querySelector('#toast')?.innerText || '').includes('Mở túi'), null, { timeout: 8000 });
+    assert(!(await p.evaluate(() => document.querySelector('#toast')?.innerText || '')).includes('phòng thử đồ'), 'toast mua xe còn nói phòng thử đồ');
+    await p.evaluate(() => window.__dbg.avatar());
+    assert(!(await p.evaluate(() => document.querySelector('#avCloset').innerHTML)).includes('Sunny'), 'tủ Thay đồ còn hiện xe');
     await p.evaluate(() => window.__dbg.bag());
     await p.evaluate(() => document.querySelector('[data-bt="other"]').click());
     const bag = await p.evaluate(() => document.querySelector('#bagL').textContent);
@@ -54,6 +58,29 @@ const cases = {
     assert.equal(await read(), '#1e88e5', 'xe đã chọn bị ghi đè');
     await set([], '#1e88e5'); await p.reload(); await p.waitForTimeout(1500);
     assert.equal(await read(), null, 'xe đã tặng đi vẫn còn màu');
+  },
+  async bigBillNoOneTapTopup() {
+    const p = await open('room.html?r=mall7&demo');
+    await p.evaluate(() => { window.__dbg.shop('carlux'); window.__dbg.cash(1e6); });
+    await p.click('#shopG button'); await p.evaluate(() => window.__dbg.pay()); await p.waitForTimeout(800);
+    assert(!(await p.evaluate(() => document.querySelector('#toast')?.innerText || '')).includes('Nạp ví'), 'hoá đơn lớn vẫn có nút nạp ví một chạm');
+  },
+  async smallBillKeepsTopup() {
+    const p = await open('room.html?r=mall7&demo');
+    await p.evaluate(() => { window.__dbg.shop('caracc'); window.__dbg.cash(0); });
+    await p.click('#shopG button[data-n="Móc khoá hình xe"]'); await p.evaluate(() => window.__dbg.pay()); await p.waitForTimeout(800);
+    assert((await p.evaluate(() => document.querySelector('#toast')?.innerText || '')).includes('Nạp ví'), 'hoá đơn nhỏ mất nút nạp ví');
+  },
+  async marketHasPriceFilter() {
+    const p = await open('room.html?r=market&demo');
+    await p.evaluate(() => window.__dbg.shop('veg'));
+    const r = await p.evaluate(() => ({ d: getComputedStyle(document.querySelector('#shopSeg')).display, n: document.querySelectorAll('#shopSeg button').length }));
+    assert(r.d !== 'none' && r.n >= 4, 'chợ chưa có bộ lọc giá: ' + JSON.stringify(r));
+  },
+  async dealerNotBeauty() {
+    const p = await open('room.html?r=mall7&demo');
+    const roles = await p.evaluate(() => window.__dbg.roles());
+    assert(roles.includes('dealer') && !roles.includes('advisor'), 'tầng 7 vẫn có advisor: ' + roles);
   },
   async loadingOverlay() {
     const p = await open('room.html?r=mall6&demo&loadms=1200');

@@ -88,3 +88,16 @@ export const RESTO_NICHE = {
   asia: [['🍣', 'Omakase 18 món đầu bếp trưởng', 6800000], ['🐟', 'Toro cá ngừ vây xanh sashimi', 1900000], ['🍲', 'Lẩu Sukiyaki Wagyu Kobe', 3200000], ['🦪', 'Uni Hokkaido trên cơm', 1500000], ['🍶', 'Sake Dassai Beyond (chai)', 28000000]],
   cafe: [['🍰', 'Bánh dát vàng 24K với kem Tahiti', 1200000], ['☕', 'Cà phê Geisha Panama pha tay', 380000], ['🍨', 'Kem sữa Wagyu & mật ong Manuka', 280000], ['🧁', 'Cupcake kim cương ăn được (limited)', 5500000], ['🍵', 'Matcha ceremonial Uji với wagashi', 420000]],
 };
+
+// Son & nước hoa niche: có icon và w 'lip:#màu' / 'scent:#màu' để dùng được ở 🎒 (hiệu ứng trên nhân vật).
+const COSM_COUNTERS = ['dior', 'chanel', 'ysl', 'lancome', 'perfume', 'jpk', 'mactf', 'lux2', 'kbeauty', 'drug', 'skin', 'vnb', 'body', 'mini', 'kmake2', 'kskin', 'jbeauty', 'eumake', 'euskin', 'pharma', 'hairbody'];
+const RX_SCENT = /Eau Parfum|Parfum|Perfume|Aventus|Oud Wood|Baccarat|Interlude|Elysium|Libre|Mon Paris|Opium|La Vie|Idôle|Lost Cherry|Coromandel|Clive Christian|N°5|Nước hoa/;
+const RX_LIP = /Rouge|Lipstick|Lip |(^|\s)[Ss]on\s/;
+const COSM_HEX = ['c62828', 'e57373', 'f06292', 'ad1457', 'b71c1c', 'e8a598', 'ff8a65', 'c2185b'];
+for (const k of COSM_COUNTERS) NICHE[k] = NICHE[k].map(([e, n, pr, t, w], i) => {
+  if (w) return [e, n, pr, t, w];
+  const brand = n.split(' ')[0], h = COSM_HEX[(n.length + i) % COSM_HEX.length];
+  if (RX_SCENT.test(n)) return [`@perfume/fafafa/212121/${brand}`, n, pr, '', `scent:#${h}`];
+  if (RX_LIP.test(n)) return [`@lip/${h}/fafafa/${brand}`, n, pr, '', `lip:#${h}`];
+  return [e, n, pr, t || '', w || ''];
+});
