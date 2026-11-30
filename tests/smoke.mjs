@@ -35,6 +35,25 @@ const cases = {
     assert(/^#?[0-9a-f]{6}$/i.test(r.col), 'màu xe: ' + r.col);
     assert(r.w.length === 1, 'closet thiếu xe: ' + JSON.stringify(r));
   },
+  async loadingOverlay() {
+    const p = await open('room.html?r=mall6&demo&loadms=1200');
+    await p.evaluate(() => { window.__dbg.nav('room.html?r=mall7&demo&loadms=1200'); window.__dbg.nav('room.html?r=mall7&demo&loadms=1200'); });
+    await p.waitForTimeout(300);
+    const n = await p.evaluate(() => document.querySelectorAll('#carLoad').length);
+    assert.equal(n, 1, 'số lớp phủ #carLoad');
+    assert(p.url().includes('r=mall6'), 'chuyển trang quá sớm: ' + p.url());
+    const svg = await p.evaluate(() => document.querySelector('#carLoad svg')?.outerHTML || '');
+    assert(svg.includes('<circle'), 'không có xe trong loading');
+    await p.waitForURL(/r=mall7/, { timeout: 4000 });
+    await p.goBack();
+    await p.waitForTimeout(1500);
+    assert.equal(await p.evaluate(() => document.querySelectorAll('#carLoad').length), 0, 'lớp phủ còn sau khi Back');
+  },
+  async loadingReducedMotion() {
+    const p = await open('room.html?r=mall6&demo&loadms=1200', { reducedMotion: 'reduce' });
+    await p.evaluate(() => window.__dbg.nav('room.html?r=mall7&demo&loadms=1200'));
+    await p.waitForURL(/r=mall7/, { timeout: 900 });
+  },
   async mall6StillOpens() {
     const p = await open('room.html?r=mall6&demo');
     const t = await p.evaluate(() => document.querySelector('.ftabs')?.textContent || '');
