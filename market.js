@@ -570,6 +570,23 @@ MALL_PROD.drug.push(
   ...B('Seed', 'e3f2fd', '1565c0', [['lens', 'Lens màu Eye Coffret Nâu Mật', 250000, '#a1662f'], ['lens', 'Lens màu Xanh Ngọc', 260000, '#26a69a']]),
   ...B('Kiss', 'fce4ec', '212121', [['nail', 'Sơn móng Hồng Đào', 90000, '#ffab91'], ['nail', 'Sơn móng Tím Lavender', 90000, '#b39ddb'], ['nail', 'Sơn móng Xanh Mint', 90000, '#80cbc4']]),
 );
+/* ================= Tầng 7: Showroom ô tô (hãng hư cấu) ================= */
+Object.assign(MALL_COUNTERS, {
+  carcheap: { n: 'Xe phổ thông', e: '🚗', w: 2, h: 30, c: '#e3f2fd', s: 'low', f: 10 }, carlux: { n: 'Xe sang', e: '🚘', w: 2, h: 30, c: '#212121', s: 'low', f: 10 },
+  carsport: { n: 'Xe thể thao', e: '🏎️', w: 2, h: 62, c: '#ffebee', s: 'tall', f: 10 }, carev: { n: 'Xe điện', e: '🔋', w: 2, h: 62, c: '#e8f5e9', s: 'tall', f: 10 },
+  moto: { n: 'Xe máy & phân khối lớn', e: '🏍️', w: 2, h: 62, c: '#fff3e0', s: 'tall', f: 10 }, caracc: { n: 'Phụ kiện xe', e: '🔧', w: 2, h: 30, c: '#eceff1', s: 'low', f: 10 },
+});
+Object.assign(MALL_FLOORS, { mall7: { n: 'Tầng 7 · Showroom ô tô', s: 'T7' } });
+const CARCOL = [['e53935', 'Đỏ'], ['1e88e5', 'Xanh Dương'], ['fafafa', 'Trắng'], ['212121', 'Đen'], ['fdd835', 'Vàng'], ['43a047', 'Xanh Lá'], ['8e24aa', 'Tím'], ['90a4ae', 'Bạc']];
+const CARS = (brand, rows) => rows.flatMap(([model, price, cols], i) => cols.map(ci => { const [hex, nm] = CARCOL[ci]; const name = `${brand} ${model} ${nm}`; return [`@car/${hex}/${hex}`, name, price, '', `car:#${hex}:${brand} ${model}`]; }));
+Object.assign(MALL_PROD, {
+  carcheap: [...CARS('Sunny', [['City 1.5', 520e6, [2, 3, 0]], ['Hatch Mini', 380e6, [1, 4, 5]], ['Family 7 chỗ', 780e6, [7, 3]]])],
+  carlux: [...CARS('Aurelia', [['S Class', 4200e6, [3, 7]], ['Grand Sedan', 2600e6, [2, 3, 6]], ['Royal SUV', 5800e6, [3, 2]]])],
+  carsport: [...CARS('Velox', [['GT Coupe', 3900e6, [0, 4, 3]], ['Spider R', 6800e6, [0, 1]], ['Hyper X', 9900e6, [4, 3]]])],
+  carev: [...CARS('Volta', [['E1 Mini', 650e6, [5, 2, 1]], ['E3 Sedan', 1100e6, [2, 7, 3]], ['E7 SUV', 1900e6, [1, 3]]])],
+  moto: [...CARS('Zoomy', [['Scooter 125', 32e6, [0, 2, 6, 4]], ['Cruiser 300', 95e6, [3, 7]], ['Phân khối lớn 1000', 380e6, [3, 0]]])],
+  caracc: [['🛞', 'Bộ mâm xe thể thao', 18000000], ['🧴', 'Dung dịch rửa xe thơm', 120000], ['🧸', 'Thú nhồi bông treo gương', 150000], ['🎵', 'Loa xe hơi Bluetooth', 2400000], ['📷', 'Camera hành trình', 1600000], ['🔑', 'Móc khoá hình xe', 90000]],
+});
 Object.assign(COUNTERS, MALL_COUNTERS); Object.assign(PROD, MALL_PROD); for (const [k, v] of Object.entries(MALL_FLOORS)) FLOORS[k] = Object.assign({ b: 'mall' }, v);
 export const ALL = Object.entries(PROD).flatMap(([k, list]) => list.map(p => ({ k, e: p[0], n: p[1], p: p[2], tag: p[3] || '', w: p[4] || '' })));
 export function dealsToday(d = new Date()) {
