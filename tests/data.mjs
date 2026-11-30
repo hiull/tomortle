@@ -5,3 +5,22 @@ for(const k of ks){assert(MD.COUNTERS[k]?.f===10,k+' f');assert(MD.PROD[k]?.leng
 assert.equal(MD.FLOORS.mall7.s,'T7'); assert.equal(MD.FLOORS.mall7.b,'mall');
 for(const k of ks.slice(0,5))for(const p of MD.PROD[k]){assert(/^@car\/[0-9a-f]{6}/i.test(p[0]));assert(/^car:#[0-9a-f]{6}:/i.test(p[4]));assert(p[2]>0)}
 console.log('data ok');
+// --- niche & xa xỉ ---
+import { NICHE } from '../niche.js';
+const names = new Map();
+for (const k of Object.keys(MD.COUNTERS)) {
+  assert(NICHE[k]?.length >= 6, 'thiếu hàng niche ở quầy ' + k);
+  const hi = Math.max(...NICHE[k].map(p => p[2]));
+  assert(hi > Math.max(...(MD.PROD[k].filter(p => !NICHE[k].includes(p)).map(p => p[2]))) * 0.99 || hi >= 1e6, 'không có món xa xỉ ở ' + k);
+  for (const p of NICHE[k]) { assert(p[2] > 0 && p[1], k + ' món lỗi'); assert(!names.has(p[1]), 'trùng tên ' + p[1] + ' (' + names.get(p[1]) + ',' + k + ')'); names.set(p[1], k); assert(MD.PROD[k].includes(p) || MD.PROD[k].some(q => q[1] === p[1]), k + ' chưa gộp vào PROD: ' + p[1]) }
+}
+const all = MD.ALL.map(p => p.n); const seen = new Set(); for (const n of all) { if (names.has(n)) { assert(!seen.has(n), 'trùng tên trong ALL: ' + n); seen.add(n) } }
+for (const k of Object.keys(NICHE)) assert(MD.COUNTERS[k], 'NICHE có quầy lạ ' + k);
+console.log('niche ok');
+// --- nhà hàng + phân khúc ---
+import { RESTO_NICHE } from '../niche.js';
+for (const [k, list] of Object.entries(RESTO_NICHE)) { assert(MD.RESTO_MENU[k], 'menu lạ ' + k); assert(list.length >= 4, k + ' ít món'); for (const p of list) assert(MD.RESTO_MENU[k].items.some(q => q[1] === p[1]), 'chưa gộp vào menu: ' + p[1]) }
+assert.deepEqual(Object.keys(RESTO_NICHE).sort(), Object.keys(MD.RESTO_MENU).sort(), 'mỗi nhóm menu cần món niche');
+const seg = MD.SEGS.filter(s => s[0] !== 'all'); for (let i = 1; i < seg.length; i++) assert.equal(seg[i][2], seg[i - 1][3], 'SEGS hở/chồng ở ' + seg[i][0]);
+assert(seg.at(-1)[3] >= 1e12 && seg.some(s => s[0] === 'ultra'), 'thiếu phân khúc siêu xa xỉ');
+console.log('resto+segs ok');
