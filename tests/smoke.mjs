@@ -19,6 +19,22 @@ const cases = {
     assert(t.includes('T7'), 'ftabs thiếu T7: ' + t);
     assert(t.includes('Showroom'), 'ftabs thiếu nhãn Showroom: ' + t);
   },
+  async buyCar() {
+    const p = await open('room.html?r=mall7&demo');
+    await p.evaluate(() => { window.__dbg.shop('carcheap'); window.__dbg.cash(1e12); });
+    const ico = await p.evaluate(() => [...document.querySelectorAll('#shopG button img.ico')].map(i => decodeURIComponent(i.src)).join('|'));
+    assert(ico.includes('<svg') && ico.includes('<circle'), 'icon xe không phải SVG xe: ' + ico.slice(0, 120));
+    await p.click('#shopG button');
+    await p.evaluate(() => window.__dbg.pay());
+    await p.waitForFunction(() => Object.keys(localStorage).some(k => k.startsWith('car-')), null, { timeout: 15000 });
+    const r = await p.evaluate(() => {
+      const k = Object.keys(localStorage).find(x => x.startsWith('car-'));
+      const cl = JSON.parse(localStorage.getItem('demo-closet') || '{}');
+      return { col: localStorage.getItem(k), w: Object.values(cl).flat().map(x => x.w).filter(w => /^car:/.test(w)) };
+    });
+    assert(/^#?[0-9a-f]{6}$/i.test(r.col), 'màu xe: ' + r.col);
+    assert(r.w.length === 1, 'closet thiếu xe: ' + JSON.stringify(r));
+  },
   async mall6StillOpens() {
     const p = await open('room.html?r=mall6&demo');
     const t = await p.evaluate(() => document.querySelector('.ftabs')?.textContent || '');
