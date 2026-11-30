@@ -34,6 +34,26 @@ const cases = {
     });
     assert(/^#?[0-9a-f]{6}$/i.test(r.col), 'màu xe: ' + r.col);
     assert(r.w.length === 1, 'closet thiếu xe: ' + JSON.stringify(r));
+    await p.evaluate(() => window.__dbg.bag());
+    await p.evaluate(() => document.querySelector('[data-bt="other"]').click());
+    const bag = await p.evaluate(() => document.querySelector('#bagL').textContent);
+    assert(bag.includes('Sunny') && bag.includes('Chọn xe'), 'xe không hiện trong 🎒 Khác: ' + bag.slice(0, 120));
+  },
+  async carColorSync() {
+    const p = await open('room.html?r=mall7&demo');
+    const id = await p.evaluate(() => window.__dbg.id());
+    const set = (cl, cached) => p.evaluate(([id, cl, cached]) => {
+      localStorage.setItem('demo-closet', JSON.stringify({ [id]: cl }));
+      cached ? localStorage.setItem('car-' + id, cached) : localStorage.removeItem('car-' + id);
+    }, [id, cl, cached]);
+    const car = (hex, n) => ({ n, e: '@car/' + hex + '/' + hex, w: 'car:#' + hex + ':' + n });
+    const read = () => p.evaluate(id => localStorage.getItem('car-' + id), id);
+    await set([car('1e88e5', 'Xe A')], null); await p.reload(); await p.waitForTimeout(1500);
+    assert.equal(await read(), '#1e88e5', 'xe mua hộ trên máy khác không cập nhật màu');
+    await set([car('1e88e5', 'Xe A'), car('43a047', 'Xe B')], '#1e88e5'); await p.reload(); await p.waitForTimeout(1500);
+    assert.equal(await read(), '#1e88e5', 'xe đã chọn bị ghi đè');
+    await set([], '#1e88e5'); await p.reload(); await p.waitForTimeout(1500);
+    assert.equal(await read(), null, 'xe đã tặng đi vẫn còn màu');
   },
   async loadingOverlay() {
     const p = await open('room.html?r=mall6&demo&loadms=1200');

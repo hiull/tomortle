@@ -1351,7 +1351,7 @@ function drawProj(){for(let i=PROJ.length-1;i>=0;i--){const p=PROJ[i],T=THROWS[p
 
 /* ================= scene compose ================= */
 let HITS=[],OVER=[];
-if(DEMO)window.__npcSay=(i,t)=>NPCS[i]&&npcSay(NPCS[i],t);if(DEMO)window.__dbg={auto:()=>({auto:me.auto,hidden:document.hidden,editing,modal:!!document.querySelector('.modal.on'),ctxm:!!document.querySelector('.ctxm'),idle:Math.round(NOW-lastInput),err:window.__autoErr||null}),amb:()=>AMB&&{key:AMB.key,n:AMB.nodes.length,ac:AC&&AC.state},wx:k=>{WX_AUTO=false;WX={k,t:wxTemp(Date.now(),k)};$("#wxChip").textContent=WXT[k][0]+" "+WX.t+"°"},free:()=>freeTiles(),nav:u=>nav(u),shop:k=>openShop(k),cash:n=>{MK.budget=n;drawMk()},pay:()=>{checkout()},scr:(x,y)=>{const r=cv.getBoundingClientRect(),[a,b]=iso(x+.5,y+.5);return[r.x+a*r.width/W,r.y+b*r.width/W]},me:()=>[me.x,me.y,me.path.length],reach:(x,y)=>!!bfs(me.x,me.y,(a,b)=>a===x&&b===y),close:()=>closeMenu(),hit:(x,y)=>{const r=cv.getBoundingClientRect(),h=pickAt((x-r.x)*W/r.width,(y-r.y)*W/r.width);return h?h.kind+":"+(h.ref?.t||h.ref?.name||h.ref?.id||""):null}};
+if(DEMO)window.__npcSay=(i,t)=>NPCS[i]&&npcSay(NPCS[i],t);if(DEMO)window.__dbg={auto:()=>({auto:me.auto,hidden:document.hidden,editing,modal:!!document.querySelector('.modal.on'),ctxm:!!document.querySelector('.ctxm'),idle:Math.round(NOW-lastInput),err:window.__autoErr||null}),amb:()=>AMB&&{key:AMB.key,n:AMB.nodes.length,ac:AC&&AC.state},wx:k=>{WX_AUTO=false;WX={k,t:wxTemp(Date.now(),k)};$("#wxChip").textContent=WXT[k][0]+" "+WX.t+"°"},free:()=>freeTiles(),nav:u=>nav(u),bag:async()=>{await openBag()},id:()=>ME,shop:k=>openShop(k),cash:n=>{MK.budget=n;drawMk()},pay:()=>{checkout()},scr:(x,y)=>{const r=cv.getBoundingClientRect(),[a,b]=iso(x+.5,y+.5);return[r.x+a*r.width/W,r.y+b*r.width/W]},me:()=>[me.x,me.y,me.path.length],reach:(x,y)=>!!bfs(me.x,me.y,(a,b)=>a===x&&b===y),close:()=>closeMenu(),hit:(x,y)=>{const r=cv.getBoundingClientRect(),h=pickAt((x-r.x)*W/r.width,(y-r.y)*W/r.width);return h?h.kind+":"+(h.ref?.t||h.ref?.name||h.ref?.id||""):null}};
 if(DEMO)window.__meScreen=()=>{const r=cv.getBoundingClientRect(),[x,y]=charScreen(me);return[r.x+x*r.width/W,r.y+y*r.width/W]};
 function charScreen(c){const z=c.pose==='sit'?16:c.pose==='lie'?24:0;return iso(c.x,c.y,z)}
 function itemKey(it){const f=fp(it);return f.x+f.y+f.w+f.d-1}
@@ -1501,6 +1501,8 @@ const loadMs=()=>{const q=new URLSearchParams(location.search).get('loadms'),ms=
 function showCarLoading(ms){if(!ms||document.getElementById('carLoad'))return;let col='#e53935';try{col=localStorage.getItem('car-'+ME)||col}catch(e){}
  const d=document.createElement('div');d.id='carLoad';d.style.setProperty('--ms',ms+'ms');d.innerHTML=`<div class="cl-road"></div><div class="cl-car">${carIconSvg(col)}</div><div class="cl-t">🚗 Đang đến nơi…</div>`;document.body.appendChild(d);
  try{ac();noise(.9,.07,260,'lowpass');tone(70,ms/1000,'sawtooth',.03);tone(110,ms/1000,'sawtooth',.02,.1)}catch(e){}}
+async function syncCarColor(){try{const cl=await loadS('closet',{})||{},cs=(cl[ME]||[]).map(wearOf).filter(w=>/^car:#[0-9a-f]{6}/i.test(w)).map(w=>w.slice(4,11)),cur=localStorage.getItem('car-'+ME);if(!cs.length)localStorage.removeItem('car-'+ME);else if(!cs.includes(cur))localStorage['car-'+ME]=cs[cs.length-1]}catch(e){}}
+syncCarColor();
 window.addEventListener('pageshow',e=>{if(e.persisted){NAVING=false;const c=document.getElementById('carLoad');if(c)c.parentNode.removeChild(c)}});
 function nav(url){if(NAVING)return;NAVING=true;UM.pos={x:me.x,y:me.y};saveS(UK(ME),UM);const ms=loadMs();showCarLoading(ms);setTimeout(()=>location.href=url,ms||(DEMO?0:150))}
 function boothInvite(){const base=location.origin+location.pathname.replace(/[^/]*$/,'')+'booth.html';if(ctx.main)ctx.main.send({type:'broadcast',event:'booth',payload:{url:base+'?go=1'}});nav(base+'?go=1&host=me')}
@@ -1926,11 +1928,11 @@ let BAGT='wear',BAG={cl:[],pt:{}};
 async function openBag(){if(!MD&&!window.__MD){try{window.__MD=await import('./market.js')}catch(e){}}const cl=await loadS('closet',{})||{};const pt=Object.assign({items:{}},await loadS('pantry',{}));BAG={cl,pt};drawBag();$('#mBag').classList.add('on')}
 function bagGroups(){const mine=(BAG.cl[ME]||[]);const cnt={};for(const x of mine)cnt[x.n]=(cnt[x.n]||0)+1;const uniq=mine.filter((x,i,a)=>a.findIndex(y=>y.n===x.n)===i).map(x=>Object.assign({},x,{w:wearOf(x),q:cnt[x.n]}));
  return{wear:uniq.filter(x=>x.w&&/^(top|bot|acc|bag|shoe|neck|ring|brace|watch|phone|head|pods)/.test(x.w)),makeup:uniq.filter(x=>x.w&&/^(lip|blush|scent|nail|eye|lash|base|contour|hl|brow|liner|gloss|lens|freck|glit)/.test(x.w)),skin:uniq.filter(x=>!x.w&&careOf(x)),
-  food:Object.entries(BAG.pt.items||{}).filter(([,o])=>o.q>0).map(([n,o])=>({n,e:o.e,q:o.q,food:1})),other:uniq.filter(x=>!x.w&&!careOf(x))}}
+  food:Object.entries(BAG.pt.items||{}).filter(([,o])=>o.q>0).map(([n,o])=>({n,e:o.e,q:o.q,food:1})),other:uniq.filter(x=>(!x.w||/^car:/.test(x.w))&&!careOf(x))}}
 function drawBag(){const G=bagGroups(),av=UM.av||avOf(ME);const tabs=[['wear','👗 Quần áo · phụ kiện'],['makeup','💄 Trang điểm · nước hoa'],['skin','🧴 Dưỡng da · tắm gội'],['food','🍱 Đồ ăn · uống'],['other','📦 Khác']];
  $('#bagT').innerHTML=tabs.map(([k,v])=>`<button data-bt="${k}" class="${k===BAGT?'on':''}">${v} <small>${G[k].length}</small></button>`).join('');
  const L=G[BAGT];AVD=Object.assign({},av);
- $('#bagL').innerHTML=L.length?L.map((x,i)=>{const worn=x.w&&isWorn(x.w);const act=x.food?(isDrink(x)?'🥤 Uống':'😋 Ăn'):BAGT==='skin'?({hair:'🧴 Gội',body:'🛁 Tắm',teeth:'🪥 Đánh',mask:'🧖 Đắp'}[careOf(x)]||'✨ Dùng'):x.w?(worn?'✓ Tháo ra':(/^phone/.test(x.w)?'📱 Dùng':/^scent/.test(x.w)?'💨 Xịt':/^(lip|blush|eye|lash|base|nail|contour|hl|brow|liner|gloss|lens|freck|glit)/.test(x.w)?'💄 Dùng':'👗 Mặc')):'👀 Ngắm';
+ $('#bagL').innerHTML=L.length?L.map((x,i)=>{const worn=x.w&&isWorn(x.w);const act=x.food?(isDrink(x)?'🥤 Uống':'😋 Ăn'):BAGT==='skin'?({hair:'🧴 Gội',body:'🛁 Tắm',teeth:'🪥 Đánh',mask:'🧖 Đắp'}[careOf(x)]||'✨ Dùng'):/^car:/.test(x.w||'')?'🚗 Chọn xe':x.w?(worn?'✓ Tháo ra':(/^phone/.test(x.w)?'📱 Dùng':/^scent/.test(x.w)?'💨 Xịt':/^(lip|blush|eye|lash|base|nail|contour|hl|brow|liner|gloss|lens|freck|glit)/.test(x.w)?'💄 Dùng':'👗 Mặc')):'👀 Ngắm';
   return`<div class="cl"><b>${icoH(x.e)}</b><span>${esc(x.n)}<br><small class="note">×${x.q}${worn?(BAGT==='wear'?' · đang mặc':' · đang dùng'):''}</small></span><button class="btn small ${worn?'':'primary'}" style="flex:none;white-space:nowrap" data-use="${i}">${act}</button>${x.food?'':`<button class="btn small" style="flex:none" data-gift="${i}" title="Tặng người ấy">🎁</button>`}</div>`}).join('')
   :`<p class="note">Chưa có gì ở mục này · mua ở ${BAGT==='food'?'🛒 Siêu thị':'🛍️ TTTM'} nhé</p>`;
  $('#bagL').dataset.t=BAGT}
@@ -1945,13 +1947,14 @@ $('#bagL').onclick=async e=>{const L=bagGroups()[BAGT];const u=e.target.closest(
    else if(cf==='body'){noise(1.6,.08,1200,'bandpass');burst(me,'🫧',10);setAv({freshT:Date.now()+2*H});toast(`🛁 Tắm với ${x.n}, người thơm tho sạch sẽ 2 tiếng 🫧`)}
    else if(cf==='teeth'){noise(1.2,.06,3000,'bandpass');burst(me,'✨',4);setAv({teethT:Date.now()+H});toast('🪥 Răng trắng sáng, cười tươi 1 tiếng 😁')}
    else{for(let k=0;k<4;k++)noise(.05,.18,900,'lowpass',k*.16);setAv({glow:Date.now()+H});burst(me,'✨',6);toast(`✨ Đã dùng ${x.n}, da căng bóng 1 tiếng`)}}
+  else if(x.w&&/^car:/.test(x.w)){try{localStorage['car-'+ME]=x.w.slice(4,11)}catch(e){}sfx.pop();toast(`🚗 Đã chọn ${x.n} làm xe của bạn, hiện khi đổi phòng`)}
   else if(x.w&&/^phone/.test(x.w)){AVD=Object.assign({},UM.av||avOf(ME));wearOn(x.w,true);setAv(AVD);$('#mBag').classList.remove('on');openPhone()}
   else if(x.w){AVD=Object.assign({},UM.av||avOf(ME));const on=!isWorn(x.w);wearOn(x.w,on);setAv(AVD);const mk=on&&MK_FX[x.w.split(':')[0]];
    if(mk){peekModal(1900);mkFx(me,x.w,x.e);send('mkup',{w:x.w,e:x.e})}else{burst(me,on?'✨':'👋',5);sfx.pop()}toast(on?`Đã ${/^scent/.test(x.w)?'xịt':/^(lip|blush|eye|lash|base|nail|contour|hl|brow|liner|gloss|lens|freck|glit)/.test(x.w)?'dùng':'mặc'} ${x.n} 💗`:`Đã tháo ${x.n}`)}
   else{me.emo={e:x.e,t:NOW+2500};send('emo',{e:x.e});toast(`Ngắm ${x.n} một chút… đẹp ghê 😍`)}
   drawBag();return}
  if(gf){const x=L[+gf.dataset.gift];if(!x)return;if(!confirm(`Tặng ${x.n} cho ${ctx.partnerName}?`))return;const c=BAG.cl;const i=(c[ME]||[]).findIndex(y=>y.n===x.n);if(i<0)return;const [it]=c[ME].splice(i,1);c[PA]=c[PA]||[];c[PA].push(Object.assign({},it,{at:Date.now(),from:ME}));
-  await saveS('closet',c);if(x.w&&isWorn(x.w)){AVD=Object.assign({},UM.av);wearOn(x.w,false);setAv(AVD)}send('gift',{n:x.n,e:x.e});me.emo={e:'🎁',t:NOW+2500};burst(me,'💝',6);sfxChaching();toast(`Đã gói quà ${x.n} gửi ${ctx.partnerName} 🎁`);drawBag()}};
+  await saveS('closet',c);syncCarColor();if(x.w&&isWorn(x.w)){AVD=Object.assign({},UM.av);wearOn(x.w,false);setAv(AVD)}send('gift',{n:x.n,e:x.e});me.emo={e:'🎁',t:NOW+2500};burst(me,'💝',6);sfxChaching();toast(`Đã gói quà ${x.n} gửi ${ctx.partnerName} 🎁`);drawBag()}};
 
 /* ================= 📱 Điện thoại trong game: mua ở T6 TTTM, mở ở mọi phòng ================= */
 const PH_WALL=[['Hoàng hôn','linear-gradient(160deg,#7f5af0,#ff8fab 55%,#ffd166)'],['Biển','linear-gradient(160deg,#00b4d8,#90e0ef 60%,#caf0f8)'],['Kẹo ngọt','linear-gradient(160deg,#ffafcc,#cdb4db 60%,#bde0fe)'],['Đêm sao','radial-gradient(circle at 30% 20%,#3a0ca3,#10002b 70%)'],['Rừng','linear-gradient(160deg,#2d6a4f,#95d5b2)'],['Đào','linear-gradient(160deg,#ffcad4,#f4acb7 50%,#9d8189)']];
