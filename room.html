@@ -416,7 +416,7 @@ h4.sub{margin:12px 0 4px;font-size:13px;color:var(--muted);text-transform:upperc
 <div id="toast"></div><div class="fx" id="fx"></div>
 <script type="module">
 const DEMO=new URLSearchParams(location.search).has('demo');
-const KIND=({balcony:'balcony',market:'market',market2:'market2',market3:'market3',mall:'mall',mall2:'mall2',mall3:'mall3',mall4:'mall4',mall5:'mall5',mall6:'mall6',kitchen:'kitchen',spa:'spa',resto:'resto',resto2:'resto2'})[new URLSearchParams(location.search).get('r')]||'room';const RK=KIND==='room'?'room':'room-'+KIND;const PAGE=RK;const UNLOCK=0; // ban công đã mở cho cả hai
+const KIND=({balcony:'balcony',market:'market',market2:'market2',market3:'market3',mall:'mall',mall2:'mall2',mall3:'mall3',mall4:'mall4',mall5:'mall5',mall6:'mall6',mall7:'mall7',kitchen:'kitchen',spa:'spa',resto:'resto',resto2:'resto2'})[new URLSearchParams(location.search).get('r')]||'room';const RK=KIND==='room'?'room':'room-'+KIND;const PAGE=RK;const UNLOCK=0; // ban công đã mở cho cả hai
 const C=DEMO?null:await import('./common.js');
 const IS_MK=KIND.startsWith('market')||KIND.startsWith('mall');const IS_MALL=KIND.startsWith('mall');const IS_RT=KIND.startsWith('resto');
 const MD=(IS_MK||KIND==='kitchen'||KIND==='spa'||IS_RT)?await import('./market.js'):null;
@@ -523,10 +523,11 @@ const MLAYOUT={
  mall2:[['kbeauty',0,0,0],['drug',2,0,0],['skin',4,0,0],['vnb',6,0,0],['body',0,2,1],['mini',3,3,0],['consult',5,3,0],['fitting',7,5,3],['checkout',5,6,2],['cartrack',7,7,0],['lift',0,7,1]],
  mall3:[['luxury',0,0,0],['fast',2,0,0],['local',4,0,0],['sport',6,0,0],['acc',0,2,1],['dresses',3,3,0],['outer',0,4,1],['consult',5,3,0],['fitting',7,5,3],['checkout',5,6,2],['cartrack',7,7,0],['lift',0,7,1]],
  mall4:[['kmake2',0,0,0],['kskin',2,0,0],['jbeauty',4,0,0],['plant',6,0,0],['vase',7,0,0],['consult',3,3,0],['fitting',7,3,3],['checkout',5,6,2],['cartrack',7,7,0],['lift',0,7,1]],
+ mall7:[['carcheap',0,0,0],['carlux',2,0,0],['carsport',4,0,0],['carev',6,0,0],['moto',0,2,1],['caracc',0,4,1],['consult',5,3,0],['checkout',5,6,2],['cartrack',7,7,0],['lift',0,7,1]],
  mall6:[['apple',0,0,0],['samsung',2,0,0],['cnphone',4,0,0],['phoneacc',6,0,0],['gaming',0,2,1],['laptop',0,4,1],['camera',7,2,3],['oldphone',3,3,0],['checkout',5,6,2],['cartrack',7,7,0],['lift',0,7,1]],
  mall5:[['eumake',0,0,0],['euskin',2,0,0],['pharma',4,0,0],['hairbody',6,0,0],['consult',3,3,0],['fitting',7,3,3],['checkout',5,6,2],['cartrack',7,7,0],['lift',0,7,1]],
  market3:[['north',0,0,0],['central',2,0,0],['south',4,0,0],['gifts',6,0,0],['street',0,2,1],['sample',3,3,0],['promo',6,3,3],['lantern',0,5,0],['checkout',5,6,2],['cartrack',7,7,0],['lift',0,7,1]]};
-function defMarket(k=KIND){const ml=k.startsWith('mall');return{v:1,mv:k==='mall6'?6:5,lux:1,kind:k,wall:{c:{market:'#e3efe6',market2:'#f5ecdc',market3:'#f4e4e1',mall:'#efe6ea',mall2:'#f5e9ec',mall3:'#e9e4ef',mall4:'#f6ebee',mall5:'#e8edf4',mall6:'#eceff3'}[k],p:ml?'panel':'plain'},floor:{c:ml?'#f3efe9':'#eee9e1',p:ml?'marble':'tiles'},light:true,music:true,rain:false,
+function defMarket(k=KIND){const ml=k.startsWith('mall');return{v:1,mv:k==='mall7'?7:k==='mall6'?6:5,lux:1,kind:k,wall:{c:{market:'#e3efe6',market2:'#f5ecdc',market3:'#f4e4e1',mall:'#efe6ea',mall2:'#f5e9ec',mall3:'#e9e4ef',mall4:'#f6ebee',mall5:'#e8edf4',mall6:'#eceff3',mall7:'#e8eef5'}[k],p:ml?'panel':'plain'},floor:{c:ml?'#f3efe9':'#eee9e1',p:ml?'marble':'tiles'},light:true,music:true,rain:false,
  items:MLAYOUT[k].map(([t,x,y,r])=>({id:nid(),t,x,y,r,c:CAT[t].c})),
  walls:(k==='market'||k==='mall'?[{t:'door',w:'B',p:5},{t:'clock',w:'B',p:2}]:[{t:'window',w:'B',p:4}]).concat(ml?[{t:'frame',w:'A',p:1},{t:'mirror',w:'A',p:4}]:[{t:'frame',w:'A',p:1},{t:'clock',w:'A',p:5}]).map(o=>Object.assign({id:nid()},o)),pet:null,plant:{w:0,at:0,by:null}}}
 function defResto(k=KIND){const vip=k==='resto2';return{v:1,mv:vip?4:5,lux:1,kind:k,wall:{c:vip?'#3d1f2a':'#efe2cf',p:'panel'},floor:{c:vip?'#8a5a3c':'#b98a5e',p:'herring'},light:true,music:true,rain:false,
@@ -544,7 +545,7 @@ function defKitchen(){return{v:1,kind:'kitchen',wall:{c:'#fff1e6',p:'gingham'},f
  walls:[{t:'door',w:'B',p:5},{t:'window',w:'A',p:5},{t:'clock',w:'B',p:2},{t:'garland',w:'A',p:0}].map(o=>Object.assign({id:nid()},o)),pet:null,plant:{w:0,at:0,by:null}}}
 const UK=id=>'room-u-'+id;
 let [R,UM,UP]=await Promise.all([loadS(RK,null),loadS(UK(ME),{}),loadS(UK(PA),{})]);
-if(!R||!R.items||((IS_MK&&(R.mv|0)<(KIND==='mall6'?6:5))||(IS_RT&&(R.mv|0)<(KIND==='resto'?5:4))))R=KIND==='balcony'?defBalcony():IS_MK?defMarket():IS_RT?defResto():KIND==='kitchen'?defKitchen():KIND==='spa'?defSpa():defRoom();R.kind=KIND;
+if(!R||!R.items||((IS_MK&&(R.mv|0)<(KIND==='mall7'?7:KIND==='mall6'?6:5))||(IS_RT&&(R.mv|0)<(KIND==='resto'?5:4))))R=KIND==='balcony'?defBalcony():IS_MK?defMarket():IS_RT?defResto():KIND==='kitchen'?defKitchen():KIND==='spa'?defSpa():defRoom();R.kind=KIND;
 R.items=R.items.filter(i=>CAT[i.t]);
 UM=UM||{};UP=UP||{};if(!UM.av){const bk=lsGet('roomU-'+ME,null);if(bk&&bk.av)UM=bk}
 
@@ -629,7 +630,7 @@ const LOGOS={veg:['c','#43a047','#fff','🥬'],fruit:['c','#fb8c00','#fff','🍉
  kbeauty:['c','#ff8a80','#fff','K','sans'],drug:['s','#ffd54f','#c2185b','💋'],skin:['c','#00acc1','#fff','🧪'],vnb:['s','#2e7d32','#ffeb3b','VN','sans'],body:['c','#29b6f6','#fff','🫧'],mini:['c','#66bb6a','#fff','250K','sans'],
  luxury:['d','#3e2723','#d4af37','LUX','serif'],fast:['s','#111','#fff','Z·H·U','sans'],local:['c','#e64a19','#fff','VIỆT','sans'],sport:['s','#1565c0','#fff','👟'],acc:['d','#8e24aa','#fff','💍'],
  dresses:['c','#d81b60','#fff','👗'],outer:['s','#5d4037','#fff','🧥'],kmake2:['c','#ec407a','#fff','K♥','sans'],kskin:['c','#4fc3f7','#fff','K','serif'],jbeauty:['c','#ffffff','#d32f2f','●','sans'],
- apple:['c','#f5f5f7','#111','🍎'],samsung:['s','#1428a0','#fff','S','sans'],cnphone:['s','#ff6900','#fff','📲'],phoneacc:['c','#3949ab','#fff','🎧'],
+ apple:['c','#f5f5f7','#111','🍎'],samsung:['s','#1428a0','#fff','S','sans'],cnphone:['s','#ff6900','#fff','📲'],phoneacc:['c','#3949ab','#fff','🎧'],carcheap:['s','#1565c0','#fff','🚗'],carlux:['s','#212121','#c9a227','🚘'],carsport:['s','#c62828','#fff','🏎️'],carev:['s','#2e7d32','#fff','🔋'],moto:['s','#ef6c00','#fff','🏍️'],caracc:['c','#546e7a','#fff','🔧'],
  eumake:['s','#5e35b1','#fff','EU','sans'],euskin:['s','#43a047','#fff','🧴'],pharma:['s','#1e88e5','#fff','✚','sans'],hairbody:['c','#8d6e63','#fff','💆']};
 function logoOf(t){return LOGOS[t]||['c',(CAT[t]&&CAT[t].c)||'#ff8fab','#fff',(CAT[t]&&CAT[t].e)||'⭐']}
 function drawLogo(x,t,cx,cy,r){const[sh,bg,fg,mk,ft]=logoOf(t);x.save();x.beginPath();
@@ -1229,7 +1230,7 @@ function npcDefs(){const k=KIND;
  if(k==='kitchen')return[{type:'cat',role:'cat',name:'Mèo mướp'}];
  if(k==='spa')return[{type:'chibi',role:'spa',name:'Chuyên viên spa',av:NPC_AV('#ffffff','#f4c6d4',{hair:'bun'})}];
  if(k.startsWith('market'))return[{type:'chibi',role:'shopper',name:'Khách đi chợ',av:NPC_AV(rnd1(['#a2d2ff','#ffc8dd','#caffbf','#fdffb6']),'#3d5a80')},{type:'chibi',role:'staff',name:'Nhân viên',av:NPC_AV('#e63946','#2b2d42',{acc:'cap'})}];
- if(k.startsWith('mall'))return[{type:'chibi',role:'mshopper',name:'Khách mua sắm',av:NPC_AV(rnd1(['#cdb4db','#ffafcc','#bde0fe']),'#264653',{top:rnd1(['dress','crop','coat']),bag:'#f8bbd0'})},{type:'chibi',role:k==='mall3'?'stylist':k==='mall6'?'tech':'advisor',name:k==='mall3'?'Stylist':k==='mall6'?'Chuyên viên công nghệ':'Beauty advisor',av:NPC_AV('#1b1b1b','#1b1b1b',{top:k==='mall3'?'coat':'shirt',lip:'#c2185b'})}];
+ if(k.startsWith('mall'))return[{type:'chibi',role:'mshopper',name:'Khách mua sắm',av:NPC_AV(rnd1(['#cdb4db','#ffafcc','#bde0fe']),'#264653',{top:rnd1(['dress','crop','coat']),bag:'#f8bbd0'})},{type:'chibi',role:k==='mall3'?'stylist':k==='mall6'?'tech':'advisor',name:k==='mall3'?'Stylist':k==='mall7'?'Tư vấn bán xe':k==='mall6'?'Chuyên viên công nghệ':'Beauty advisor',av:NPC_AV('#1b1b1b','#1b1b1b',{top:k==='mall3'?'coat':'shirt',lip:'#c2185b'})}];
  if(IS_RT)return[{type:'chibi',role:'waiter',name:'Phục vụ',av:NPC_AV('#ffffff','#1b1b1b',{top:'shirt'})}];
  return[]}
 const NPCS=npcDefs().map((d,i)=>{const ft=freeTiles(),t=ft[Math.floor(Math.random()*ft.length)]||[4,4];return Object.assign(mkChar('npc'+i),d,{x:t[0]+.5,y:t[1]+.5,lineT:0,seed:3+i,npc:true})});
@@ -1574,7 +1575,7 @@ const DEALS=MD?MD.dealsToday():{};
 const priceOf=p=>{const d=DEALS[p[1]];return d&&d.pct?Math.round(p[2]*(100-d.pct)/100/500)*500:p[2]};
 const prodObj=p=>{const d=DEALS[p[1]];return{e:p[0],n:p[1],p:priceOf(p),o:p[2],b2g1:!!(d&&d.b2g1),tag:p[3]||'',w:p[4]||''}};
 const lineTotal=i=>i.p*(i.q-(i.b2g1?Math.floor(i.q/3):0)); // mua 2 tặng 1: món thứ 3 miễn phí
-const floorOf=k=>MD?({1:'market',2:'market2',3:'market3',4:'mall',5:'mall2',6:'mall3',7:'mall4',8:'mall5',9:'mall6'})[MD.COUNTERS[k]?.f]:null;
+const floorOf=k=>MD?({1:'market',2:'market2',3:'market3',4:'mall',5:'mall2',6:'mall3',7:'mall4',8:'mall5',9:'mall6',10:'mall7'})[MD.COUNTERS[k]?.f]:null;
 const BLD=IS_MALL?'mall':'mart',myFloors=()=>Object.entries(MD.FLOORS).filter(([k,f])=>f.b===BLD);
 let MK={cart:[],budget:500000,hist:[],list:[],points:0,life:0};
 // giỏ hàng dùng chung mọi tầng → kênh riêng 'market-cart'
@@ -2124,7 +2125,7 @@ function drawPhone(){try{lvBigSync()}catch(e){}const av=UM.av||avOf(ME),wall=PH_
   <div style="display:flex;gap:8px;width:100%"><button class="ph-big g" data-act="lprev">⏮</button><button class="ph-big" data-act="music">${on?'⏸ Dừng':'▶ Phát'}</button><button class="ph-big g" data-act="lnext">⏭</button></div></div>
   <div class="ph-list" style="margin-top:10px">${LOFI.map((x,i)=>`<button data-lofi="${i}" class="${i===LOFI_I&&on?'on':''}">${x.e} ${esc(x.n)} <small style="opacity:.7">· ${x.bpm} BPM</small></button>`).join('')}</div>`;return}
  if(PHAPP==='wallet'){B.innerHTML=head('💳 Ví chung')+'<div class="ph-center"><p class="ph-note">Đang tải…</p></div>';loadS('market',{}).then(W=>{if(PHAPP!=='wallet')return;const life=(W&&W.life)||0;B.querySelector('.ph-center').innerHTML=`<p class="ph-note">Số dư ví chung</p><div class="ph-money">${vnd((W&&W.budget)??500000)}</div>${tileHTML(tierIdx(life),'cur')}<p class="ph-note">Hạng ${esc(tierOf(life)[1])} · ${life.toLocaleString('vi-VN')} điểm</p><button class="ph-big" data-act="tiers">⚛️ Xem bảng hạng thẻ</button>`});return}
- if(PHAPP==='map'){const R2=[['room','🛏️ Phòng ngủ'],['kitchen','🍳 Bếp'],['spa','🧴 Skincare'],['balcony','🌙 Ban công'],['market','🛒 Siêu thị'],['mall','🛍️ TTTM'],['mall6','📱 Cửa hàng điện thoại'],['resto','🍽️ Nhà hàng']];B.innerHTML=head('🗺️ Đi đâu')+`<div class="ph-list">${R2.map(([k,n])=>`<button data-room="${k}" class="${k===KIND?'on':''}">${n}${k===KIND?' · đang ở đây':''}</button>`).join('')}</div>`;return}
+ if(PHAPP==='map'){const R2=[['room','🛏️ Phòng ngủ'],['kitchen','🍳 Bếp'],['spa','🧴 Skincare'],['balcony','🌙 Ban công'],['market','🛒 Siêu thị'],['mall','🛍️ TTTM'],['mall6','📱 Cửa hàng điện thoại'],['mall7','🚗 Showroom ô tô'],['resto','🍽️ Nhà hàng']];B.innerHTML=head('🗺️ Đi đâu')+`<div class="ph-list">${R2.map(([k,n])=>`<button data-room="${k}" class="${k===KIND?'on':''}">${n}${k===KIND?' · đang ở đây':''}</button>`).join('')}</div>`;return}
  if(PHAPP==='weather'){const[e,n]=WXT[WX.k],now=Date.now();B.innerHTML=head('🌦️ Thời tiết')+`<div class="ph-center"><div style="font-size:58px">${e}</div><div class="ph-money">${WX.t}°</div><b>${n}</b><p class="ph-note">${WX_AUTO?'Thời tiết tự đổi mỗi 25 phút · hai đứa thấy giống nhau':'Đang chỉnh tay'}</p>
   <div class="ph-list" style="width:100%">${[1,2,3,4,5,6].map(i=>{const ts=now+i*WX_SLOT,k=wxAt(ts);return`<button>${new Date(ts).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})} · ${WXT[k][0]} ${WXT[k][1]} · ${wxTemp(ts,k)}°</button>`}).join('')}</div>
   <div style="display:flex;gap:6px;width:100%"><button class="ph-big ${WX_AUTO?'':'g'}" data-act="wxauto">🔄 Tự chạy</button><button class="ph-big g" data-act="rain">🌧️ Mưa</button><button class="ph-big g" data-act="wxsun">☀️ Nắng</button></div></div>`;return}
@@ -2509,7 +2510,7 @@ function renderRoomTabs(){const el=$('#roomTabs');if(!el)return;
  // 4 phòng trên một hàng (vuốt ngang nếu chật); trong siêu thị thêm một hàng tầng gọn T1·T2·T3
  const D=[['room','🏠','Phòng chung',KIND==='room'],['balcony','🌙','Ban công',KIND==='balcony'],['kitchen','🍳','Bếp',KIND==='kitchen'],['spa','🧴','Skincare',KIND==='spa'],['market','🛒','Siêu thị',KIND.startsWith('market')],['mall','🛍️','TTTM',IS_MALL],['resto','🍽️','Nhà hàng',IS_RT]];
  const dk=$('#dock');if(dk)dk.innerHTML=D.map(([r,e,n,on],i)=>`<button data-r="${r}" class="${on?'on':''} ${i===0?'home':''}"><i>${e}</i><span>${n}</span></button>`).join('');
- el.innerHTML=`${IS_MK?`<div class="ftabs ${myFloors().length>3?'many':''}">${myFloors().length>3?'':'<span>🛗</span>'}${myFloors().map(([k,f])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${f.n}"><b>${f.s}</b> ${({market:'Tươi sống',market2:'Đồ khô · uống',market3:'Đặc sản',mall:'Cao cấp',mall2:'Bình dân',mall3:'Thời trang',mall4:'Hàn Nhật',mall5:'Âu Mỹ',mall6:'Công nghệ'})[k]}</button>`).join('')}</div>`:''}`}
+ el.innerHTML=`${IS_MK?`<div class="ftabs ${myFloors().length>3?'many':''}">${myFloors().length>3?'':'<span>🛗</span>'}${myFloors().map(([k,f])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${f.n}"><b>${f.s}</b> ${({market:'Tươi sống',market2:'Đồ khô · uống',market3:'Đặc sản',mall:'Cao cấp',mall2:'Bình dân',mall3:'Thời trang',mall4:'Hàn Nhật',mall5:'Âu Mỹ',mall6:'Công nghệ',mall7:'Showroom xe'})[k]}</button>`).join('')}</div>`:''}`}
 document.addEventListener('click',e=>{const b=e.target.closest('#roomTabs button,#dock button');if(!b)return;const r=b.dataset.r;if(r===KIND||(r==='market'&&KIND.startsWith('market'))||(r==='mall'&&IS_MALL)||(r==='resto'&&IS_RT))return;if(r==='balcony'&&LOVE<UNLOCK){toast(`Cần ${UNLOCK} điểm yêu thương để mở ban công. Gửi thư, ảnh, trả lời câu hỏi mỗi ngày… để tích điểm nhé`);return}nav((r==='room'?'room.html':'room.html?r='+r)+(DEMO?(r==='room'?'?':'&')+'demo':''))});
 calcLove();
 /* ================= first run ================= */
