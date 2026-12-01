@@ -581,6 +581,11 @@ Object.assign(MALL_COUNTERS, {
   moto: { n: 'Xe máy & phân khối lớn', e: '🏍️', w: 2, h: 62, c: '#fff3e0', s: 'tall', f: 10 }, caracc: { n: 'Phụ kiện xe', e: '🔧', w: 2, h: 30, c: '#eceff1', s: 'low', f: 10 },
 });
 Object.assign(MALL_FLOORS, { mall7: { n: 'Tầng 7 · Showroom ô tô', s: 'T7' } });
+Object.assign(MALL_COUNTERS, {
+  carjp: { n: 'Xe Nhật · Hàn nổi tiếng', e: '🇯🇵', w: 2, h: 62, c: '#ffebee', s: 'tall', f: 10 }, carde: { n: 'Xe Đức nổi tiếng', e: '🇩🇪', w: 2, h: 62, c: '#eceff1', s: 'tall', f: 10 },
+  caruk: { n: 'Xe Ý · Pháp · Anh', e: '🇮🇹', w: 2, h: 62, c: '#fff3e0', s: 'tall', f: 10 }, carus: { n: 'Xe Mỹ nổi tiếng', e: '🇺🇸', w: 2, h: 62, c: '#e3f2fd', s: 'tall', f: 10 },
+  carclassic: { n: 'Xe cổ điển & sưu tầm', e: '🕰️', w: 2, h: 30, c: '#efebe9', s: 'low', f: 10 }, carhyper: { n: 'Siêu xe · Hypercar', e: '💎', w: 2, h: 30, c: '#212121', s: 'low', f: 10 },
+});
 const CARCOL = [['e53935', 'Đỏ'], ['1e88e5', 'Xanh Dương'], ['fafafa', 'Trắng'], ['212121', 'Đen'], ['fdd835', 'Vàng'], ['43a047', 'Xanh Lá'], ['8e24aa', 'Tím'], ['90a4ae', 'Bạc']];
 const CARS = (brand, rows) => rows.flatMap(([model, price, cols], i) => cols.map(ci => { const [hex, nm] = CARCOL[ci]; const name = `${brand} ${model} ${nm}`; return [`@car/${hex}/${hex}/${carTypeOf(name)}`, name, price, '', `car:#${hex}:${brand} ${model}`]; }));
 Object.assign(MALL_PROD, {

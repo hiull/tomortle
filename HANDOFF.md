@@ -13,7 +13,7 @@ Phiên mới đọc file này trước. Nếu file và code nói khác nhau, tin
 - Đây là PWA (web app cài lên điện thoại như app) cho một cặp đôi, viết bằng HTML/JS thuần, không có bước build. Repo `hiull/tomortle`, chạy trên **GitHub Pages**.
 - **Triển khai:**
   - Commit rồi push thẳng lên `main`. Chủ app đã đồng ý cách này.
-  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v87`).
+  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v88`).
   - Mỗi lần sửa `app.css`, tăng `?v=` của nó trong mọi trang `.html` và trong `sw.js` (hiện là `v=17`).
 - **Backend:** Supabase, project `yktkofupegtvrviynnjk`.
   - Bảng `shared_state(key, data jsonb, updated_by, updated_at)` có RLS (quy tắc quyền đọc/ghi) qua hàm `is_member()`.
@@ -38,6 +38,7 @@ Phiên mới đọc file này trước. Nếu file và code nói khác nhau, tin
 - **Showroom ô tô** (`room.html?r=mall7`, Tầng 7 TTTM): dữ liệu quầy xe ở cuối khối mall trong `market.js` (hãng hư cấu); hình xe SVG ở `car.js` (dùng cho icon `@car/...`, kho đồ và loading). Mua xe ghi màu vào `localStorage['car-<id>']` (hàm `stockCloset`).
 - **Hàng niche & xa xỉ:** `niche.js` (`NICHE` theo khoá quầy, `RESTO_NICHE` theo nhóm menu) được `market.js` gộp vào `PROD`/`RESTO_MENU` trước khi dựng `ALL`. Tên món phải duy nhất toàn app (giỏ tính theo tên). Son/nước hoa niche có `w` để dùng ở 🎒. Chợ T1-3 có bộ lọc giá riêng `MSEGS`; TTTM dùng `SEGS` (có mức `ultra` từ 100 triệu). Thiếu ví quá 10 triệu thì không có nút nạp một chạm.
 - **Nhà:** `HOME_ROOMS` (room, living, kitchen, bath, office, spa, balcony, garage) trong `room.html` quyết định thanh tab `🏠 Nhà` và luật `nav()`: chuyển giữa hai phòng thuộc nhà (`homeKind(url)`) thì không có xe chạy. Mỗi phòng vẫn lưu ở `room-<kind>`. Phòng mới: khách (tv, sofa), tắm (`bathtub` → `bathe()`), làm việc (2 bàn), gara (`carpark` vẽ xe người dùng, `washCar()`, `carDate()`). Bản đồ điện thoại dùng `MAP_ROOMS`.
+- **Đợt 2 (xe nổi tiếng + niche):** `famous.js` có `FAMOUS` (xe thật theo quầy mới `carjp`, `carde`, `caruk`, `carus`, `carclassic`, `carhyper`, cộng xe máy thật vào `moto`) và `EXTRA` (3-5 món niche thêm cho mọi quầy cũ). `niche.js` gộp chúng rồi đổi xe thành icon `@car/...` + `w 'car:#màu:tên'`. `carTypeOf` nhận ra cả hãng thật (xe máy → điện → limo → SUV → thể thao → sedan). Layout Tầng 7 lên `mv` 8 (tự dựng lại, tầng này không có đồ người dùng sắp).
 - **Kiểu xe:** `car.js` có 6 kiểu (sedan, suv, sport, limo, ev, moto) qua `carTypeOf(tên)` (hãng → kiểu); icon cửa hàng `@car/<hex>/<hex>/<kiểu>`; xe đang chọn lưu ở `localStorage['car-<id>']` + `['cartype-<id>']` (`setCarPref`, `syncCarColor`). Loading và gara vẽ đúng kiểu.
 - **Loading xe chạy:** `nav()` trong `room.html` hiện `#carLoad` ~1,2 giây (demo: `&loadms=<ms>`, mặc định 0; `prefers-reduced-motion`: tối đa 300ms). Chỉ áp dụng cho `nav()` của `room.html`, các trang khác chưa có.
 - **Thử nhanh:** `node tests/data.mjs`; chạy `python3 -m http.server 8765` rồi `node tests/smoke.mjs [tênCa]` (Playwright, dùng các hook `window.__dbg.shop/cash/pay/nav` ở demo).

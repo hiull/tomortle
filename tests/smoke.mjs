@@ -177,6 +177,16 @@ const cases = {
     await q.waitForFunction(() => Object.keys(localStorage).some(k => k.startsWith('cartype-')), null, { timeout: 15000 });
     assert.equal(await q.evaluate(() => localStorage.getItem(Object.keys(localStorage).find(k => k.startsWith('cartype-')))), 'sport', 'mua xe Velox phải ra kiểu sport');
   },
+  async showroomFamous() {
+    const p = await open('room.html?r=mall7&demo');
+    const it = await p.evaluate(() => window.__dbg.items());
+    for (const k of ['carjp', 'carde', 'caruk', 'carus', 'carclassic', 'carhyper', 'carcheap', 'moto', 'checkout', 'lift']) assert(it.includes(k), 'showroom thiếu ' + k + ': ' + it);
+    assert(await p.evaluate(() => window.__dbg.reach(5, 5)), 'không đi tới được quầy thu ngân (đồ chặn lối)');
+    assert(await p.evaluate(() => window.__dbg.reach(0, 6)), 'không đi tới được thang máy');
+    await p.evaluate(() => { window.__dbg.shop('carde'); window.__dbg.cash(1e13); });
+    const txt = await p.evaluate(() => document.querySelector('#shopG').innerText);
+    assert(txt.includes('Mercedes-Benz G63 AMG') && txt.includes('Porsche 911'), 'quầy xe Đức thiếu xe nổi tiếng: ' + txt.slice(0, 120));
+  },
   async mall6StillOpens() {
     const p = await open('room.html?r=mall6&demo');
     const t = await p.evaluate(() => document.querySelector('.ftabs')?.textContent || '');

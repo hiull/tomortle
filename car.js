@@ -5,11 +5,18 @@ const norm = c => { c = String(c || '').replace('#', ''); if (c.length === 3) c 
 function shade(hex, f) { const n = parseInt(hex.slice(1), 16), r = (n >> 16) * (1 - f) | 0, g = (n >> 8 & 255) * (1 - f) | 0, b = (n & 255) * (1 - f) | 0; return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1) }
 export function carTypeOf(name) {
   const n = String(name || '');
+  // hãng hư cấu của game
   if (/Zoomy/i.test(n)) return 'moto';
   if (/Velox/i.test(n)) return 'sport';
   if (/Volta/i.test(n)) return 'ev';
   if (/Aurelia/i.test(n)) return /SUV/i.test(n) ? 'suv' : 'limo';
   if (/Sunny/i.test(n)) return /Off-road|Pickup|Camper|Family|SUV/i.test(n) ? 'suv' : 'sedan';
+  // xe nổi tiếng thật: xe máy → điện → limousine → SUV/bán tải → thể thao → còn lại là sedan
+  if (/Ducati|Harley|Yamaha|Kawasaki|Ninja|Vespa|Triumph|Royal Enfield|Hayabusa|MV Agusta|Super Cub|Gold Wing|Fireblade|Brough|BMW R \d/i.test(n)) return 'moto';
+  if (/Tesla|Taycan|Ioniq|\bi7\b|Rimac|Nevera|EQS|Hummer EV|Kia EV9|Spectre/i.test(n)) return 'ev';
+  if (/Maybach|S-Class|S Class|Phantom|Mulsanne|Silver Ghost|540K|Limousine/i.test(n)) return 'limo';
+  if (/SUV|Land Cruiser|G63|G-Class|Urus|Cullinan|Defender|Range Rover|Raptor|F-150|Wrangler|Escalade|Navigator|Tahoe|Palisade|Cayenne|\bX7\b|Kombi|Willys|Jeep|Off-road|Pickup|Camper/i.test(n)) return 'suv';
+  if (/Ferrari|Lamborghini|McLaren|Porsche (911|918|356|550)|Supra|GT-R|Skyline|NSX|Corvette|Camaro|Mustang|Challenger|Viper|Cobra|\bR8\b|Huracán|Revuelto|Countach|Miura|Alpine|Lotus|2000GT|Type R|WRX|Evolution|MX-5|RX-7|\bM3\b|\bM1\b|Quattro|Giulia|Alfa Romeo|Pagani|Koenigsegg|Bugatti|Valkyrie|P1 |Ford GT|AMG GT|AMG One|SSC|Czinger|Gordon Murray|Zenvo|Hennessey|E-Type|GTO|300SL|Gullwing|240Z|LFA|Sports 800|AE86|Senna|Daytona|Continental GT|DB12|DB5|MC20|F-Type|DeLorean|Genesis X|Evija/i.test(n)) return 'sport';
   return 'sedan';
 }
 const wheel = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#212121"/><circle cx="${x}" cy="${y}" r="${(r * .43).toFixed(1)}" fill="#b0bec5"/>`;
