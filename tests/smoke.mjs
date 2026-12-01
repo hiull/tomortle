@@ -15,6 +15,15 @@ async function open(path, ctxOpts = {}, init, ready = () => window.__room) {
   return page;
 }
 const cases = {
+  async arcadeScrollAndPresence() {
+    const s = await open('arcade.html?g=shop&demo', {}, undefined, () => window.__arcade && window.__arcade.id === 'shop' && window.__arcade.game);
+    assert.notEqual(await s.evaluate(() => getComputedStyle(document.querySelector('#agame')).touchAction), 'none', 'khung trò không được chặn cuộn (Siêu thị dài hơn màn hình)');
+    const p = await open('arcade.html?g=guess&demo', {}, undefined, () => window.__arcade && window.__arcade.id === 'guess' && window.__arcade.game);
+    await p.waitForFunction(() => document.querySelector('#gStart') && !document.querySelector('#gStart').disabled);
+    await p.$eval('#gStart', e => e.click()); await p.waitForSelector('[data-word]');
+    await p.evaluate(() => window.__arcade.game.partnerGone()); // máy kia mất kết nối khi mới đang chọn từ
+    await p.waitForFunction(() => document.body.innerText.includes('đã rời') && document.querySelector('#gStart'), null, { timeout: 5000 });
+  },
   async arcadeBackFlow() {
     const p = await open('arcade.html?demo', {}, undefined, () => window.__arcade);
     for (const id of ['puzzle', 'fishing', 'delivery', 'shop', 'guess']) {

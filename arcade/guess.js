@@ -1,14 +1,14 @@
 // Vẽ & đoán: hai người chơi realtime. Một người chọn từ rồi vẽ, người kia đoán; đổi vai mỗi lượt.
-import { pickWords, normalizeGuess, maskWord, scoreGuess } from './logic.js';
+import { pickWords, normalizeGuess, maskWord, scoreGuess, resolveDrawerTie, cleanPts } from './logic.js';
 
 const TOTAL = 90, COLORS = ['#222222', '#ff5c8a', '#e53935', '#ff9800', '#43a047', '#1e88e5', '#8e44ad'], SIZES = [3, 7, 14];
 
 export function start(root, api) {
   const ME = api.me.id, PA = api.partner.id, ch = api.channel();
   const S = { phase: 'lobby', round: 0, drawer: null, word: '', mask: '', left: TOTAL, streak: 0, pts: 0, words: [], used: new Set(), seen: 0, color: COLORS[0], size: SIZES[1], eraser: false };
-  const sent = []; let closed = false, hello = 0, tick = 0, cv = null, g = null;
-  const send = p => { const m = Object.assign({ from: ME }, p); sent.push(m); if (!closed) ch.send(m) };
-  const here = () => api.demo || Date.now() - S.seen < 7000;
+  const sent = []; let gone = false, closed = false, hello = 0, tick = 0, cv = null, g = null;
+  const send = p => { const m = Object.assign({ from: ME }, p); if (api.demo) sent.push(m); if (!closed) ch.send(m) };
+  const here = () => api.demo ? !gone : Date.now() - S.seen < 7000;
   const vnd = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
   /* ---- màn hình ---- */
@@ -57,7 +57,7 @@ export function start(root, api) {
     }
   }
   function result(ok, word, pts) {
-    S.phase = 'result'; stopTick();
+    ok = !!ok; pts = cleanPts(pts); S.phase = 'result'; stopTick();
     if (ok) { S.streak++; S.pts += S.drawer === ME ? Math.round(pts / 2) : pts; api.saveBest('guess', S.streak) } else S.streak = 0;
     root.innerHTML = `<div class="card center"><p style="font-size:44px;margin:0">${ok ? '🎉' : '⏰'}</p><p style="font-weight:800;font-size:20px">${ok ? `Đoán đúng! +${pts}` : 'Hết giờ rồi!'}</p><p>Từ là: <b>${vnd(word)}</b></p><p>Điểm: <b>${S.pts}</b> · Chuỗi đúng: <b>${S.streak}</b></p><div class="row" style="justify-content:center"><button class="btn primary" id="gNext">Lượt tiếp (đổi vai)</button><button class="btn" id="gLobby">Nghỉ</button></div></div>`;
     root.querySelector('#gNext').onclick = () => newRound(S.drawer === ME ? PA : ME);
@@ -116,7 +116,9 @@ export function start(root, api) {
     switch (m.ev) {
       case 'hello': S.seen = Date.now(); if (S.phase === 'lobby') syncLobby(); break;
       case 'bye': leave(); break;
-      case 'round': if (m.r > S.round) { S.round = m.r; S.drawer = m.drawer; S.left = TOTAL; if (m.drawer === ME) choose(); else waitWord() } break;
+      case 'round':
+        if (m.r === S.round && S.drawer === ME && m.drawer === PA && S.phase === 'choose' && resolveDrawerTie(ME, PA) === 'yield') { S.drawer = PA; waitWord(); break } // cả hai cùng bấm Bắt đầu
+        if (m.r > S.round) { S.round = m.r; S.drawer = m.drawer; S.left = TOTAL; if (m.drawer === ME) choose(); else waitWord() } break;
       case 'word': if (S.drawer !== ME && S.phase !== 'draw') { S.mask = m.mask; S.phase = 'draw'; board(); startTick() } break;
       case 'mask': if (S.drawer !== ME) { S.mask = m.mask; const el = root.querySelector('#gMask'); if (el) el.textContent = m.mask } break;
       case 'stroke': if (S.drawer !== ME) paint(m); break;
@@ -125,14 +127,15 @@ export function start(root, api) {
       case 'result': if (S.drawer !== ME && S.phase === 'draw') { S.pts += 0; result(m.ok, m.word, m.pts) } break;
     }
   });
-  hello = setInterval(() => { send({ ev: 'hello' }); if (S.phase === 'lobby') syncLobby() }, 2000); send({ ev: 'hello' });
+  hello = setInterval(() => { send({ ev: 'hello' }); if (S.phase === 'lobby') syncLobby(); else if (!here()) leave() }, 2000); send({ ev: 'hello' });
 
   if (api.demo) window.__arcade.game = {
     sent: () => sent.slice(), word: () => S.word, closed: () => closed, timers: () => (hello ? 1 : 0) + (tick ? 1 : 0),
     draw: () => { send({ ev: 'stroke', pts: [.1, .1, .5, .5, .9, .2], c: '#222222', w: 7 }); paint({ pts: [.1, .1, .5, .5, .9, .2], c: '#222222', w: 7 }) },
     guessAs: t => { send({ ev: 'guess', t }); if (S.drawer === ME && S.phase === 'draw' && normalizeGuess(t) === normalizeGuess(S.word)) endRound(true) },
-    partnerLeft: () => leave(),
+    partnerLeft: () => leave(), partnerGone: () => { gone = true },
   };
+  const onHide = () => send({ ev: 'bye' }); addEventListener('pagehide', onHide);
   lobby();
-  return () => { send({ ev: 'bye' }); closed = true; clearInterval(hello); hello = 0; stopTick(); try { ch.close() } catch (e) { } };
+  return () => { removeEventListener('pagehide', onHide); send({ ev: 'bye' }); closed = true; clearInterval(hello); hello = 0; stopTick(); try { ch.close() } catch (e) { } };
 }

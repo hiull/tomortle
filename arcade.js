@@ -1,5 +1,5 @@
 // Góc chơi: hub + khung nạp các trò trong arcade/<id>.js (mỗi trò export start(root, api) → hàm dọn).
-import { GAMES, isNewRecord, fmtRecord } from './arcade/logic.js';
+import { GAMES, isNewRecord, fmtRecord, safeLoad } from './arcade/logic.js';
 const Q = new URLSearchParams(location.search), DEMO = Q.has('demo');
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const root = $('#arcade');
@@ -16,11 +16,15 @@ if (DEMO) {
 /* kỷ lục: { [khoá]: số } theo từng người */
 const REC = { me: {}, partner: {} };
 const rk = id => 'arcade-' + id;
+let recsOk = true; // false khi lần đọc kỷ lục trên server thất bại: không được ghi đè
 async function loadRecs() {
   if (DEMO) { for (const [w, u] of [['me', ME], ['partner', PA]]) { try { REC[w] = JSON.parse(localStorage.getItem('demo-' + rk(u.id)) || '{}') } catch (e) { REC[w] = {} } } return }
-  try { const [a, b] = await Promise.all([C.loadState(rk(ME.id), {}), C.loadState(rk(PA.id), {})]); REC.me = a || {}; REC.partner = b || {} } catch (e) { }
+  const row = id => safeLoad(() => C.sb.from('shared_state').select('data').eq('key', rk(id)).maybeSingle());
+  const [a, b] = await Promise.all([row(ME.id), row(PA.id)]);
+  REC.me = a.data; REC.partner = b.data; recsOk = a.ok;
 }
 async function saveBest(key, value, lowerIsBetter = false) {
+  if (!DEMO && !recsOk) { await loadRecs(); if (!recsOk) { toast('Mạng yếu nên chưa lưu được kỷ lục, thử lại sau nhé'); return false } }
   if (!isNewRecord(REC.me[key], value, lowerIsBetter)) return false;
   const other = REC.partner[key]; REC.me[key] = value;
   if (DEMO) localStorage.setItem('demo-' + rk(ME.id), JSON.stringify(REC.me)); else C.saveState(rk(ME.id), REC.me);

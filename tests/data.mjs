@@ -118,3 +118,12 @@ assert.equal(normalizeGuess('  Con  Mèo '), 'conmeo'); assert.equal(normalizeGu
 assert.equal(maskWord('con mèo', [0]), 'c__ ___'); assert.equal(maskWord('cá', []), '__'); assert.equal(maskWord('cá', [0, 1]), 'cá');
 assert.equal(scoreGuess(90, 90), 100); assert.equal(scoreGuess(0, 90), 50); assert(scoreGuess(60, 90) > scoreGuess(30, 90));
 console.log('guess logic ok');
+// --- sửa sau review cuối ---
+import { resolveDrawerTie, safeLoad, cleanPts } from '../arcade/logic.js';
+assert.equal(resolveDrawerTie('a', 'b'), 'keep'); assert.equal(resolveDrawerTie('b', 'a'), 'yield');
+assert.equal(cleanPts('<img src=x onerror=1>'), 0); assert.equal(cleanPts(72.6), 73); assert.equal(cleanPts(1e9), 100); assert.equal(cleanPts(-5), 0); assert.equal(cleanPts(undefined), 0);
+assert.deepEqual(await safeLoad(async () => ({ data: null, error: { message: 'x' } })), { ok: false, data: {} });
+assert.deepEqual(await safeLoad(async () => { throw new Error('net') }), { ok: false, data: {} });
+assert.deepEqual(await safeLoad(async () => ({ data: null, error: null })), { ok: true, data: {} });
+assert.deepEqual(await safeLoad(async () => ({ data: { data: { a: 1 } }, error: null })), { ok: true, data: { a: 1 } });
+console.log('review fixes logic ok');

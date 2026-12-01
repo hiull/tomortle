@@ -103,3 +103,10 @@ export function maskWord(word, revealed = []) {
   return [...word].map((ch, i) => ch === ' ' ? ' ' : revealed.includes(i) ? ch : '_').join('');
 }
 export const scoreGuess = (left, total) => Math.round(50 + 50 * Math.max(0, Math.min(1, left / total)));
+/* ---- sửa sau review ---- */
+export const resolveDrawerTie = (meId, paId) => meId < paId ? 'keep' : 'yield'; // hai người cùng bấm Bắt đầu: id nhỏ hơn giữ vai vẽ
+export function cleanPts(v) { const n = Math.round(+v); return Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : 0 } // điểm nhận từ máy kia: chỉ nhận số
+export async function safeLoad(fetchRow) { // đọc kỷ lục; lỗi mạng thì ok=false để không ghi đè dữ liệu cũ
+  try { const { data, error } = await fetchRow(); if (error) return { ok: false, data: {} }; return { ok: true, data: (data && data.data) || {} } }
+  catch (e) { return { ok: false, data: {} } }
+}
