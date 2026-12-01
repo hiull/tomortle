@@ -65,3 +65,8 @@ Nghe chung một bài, nhiệm vụ mỗi ngày cho hai đứa, thành tựu/huy
 
 ## Môi trường đám mây
 Môi trường `tomortle` có setup script: tự tóm tắt ở 50% (`CLAUDE_AUTOCOMPACT_PCT_OVERRIDE=50`) và cài plugin caveman (`JuliusBrussee/caveman`). Mạng được phép vào thêm: wikimedia và supabase của project.
+
+## Chuyển phòng liền mạch
+- `nav()` tới room.html: xe chạy ở trang cũ, chuyển trang khi xe đi nửa đường (0,5×loadMs), lưu `sessionStorage.carNav` {t,ms,ty,png}.
+- Script ở `<head>` của room.html dựng lại `#carLoad` ngay (xe tiếp nối nhờ animation-delay âm); `window.__carDone()` gọi sau khi `__room` sẵn sàng, chờ xe chạy đủ ms rồi mới mờ lớp phủ. Có timer an toàn 9 giây.
+- Đích không phải room.html (watch, call, booth...) vẫn chạy hết xe rồi mới chuyển.

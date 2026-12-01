@@ -95,6 +95,9 @@ const cases = {
     const svg = await p.evaluate(() => document.querySelector('#carLoad svg')?.outerHTML || '');
     assert(/cars\/[a-z]+-[0-9a-f]{6}\.png/.test(svg), 'không có xe trong loading');
     await p.waitForURL(/r=mall7/, { timeout: 4000 });
+    await p.waitForSelector('#carLoad', { timeout: 2000 }); // trang mới dựng lại xe ngay, không có khoảng trắng
+    assert(await p.evaluate(() => !!document.querySelector('#carLoad .cl-car img')), 'trang mới thiếu xe tiếp nối');
+    await p.waitForFunction(() => !document.getElementById('carLoad'), null, { timeout: 5000 }); // phòng sẵn sàng + xe chạy xong thì mở màn
     await p.goBack();
     await p.waitForTimeout(1500);
     assert.equal(await p.evaluate(() => document.querySelectorAll('#carLoad').length), 0, 'lớp phủ còn sau khi Back');

@@ -197,6 +197,17 @@ h4.sub{margin:12px 0 4px;font-size:13px;color:var(--muted);text-transform:upperc
 .lv-form input{color:#222}.lv-sum{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}.lv-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;width:100%}.lv-grid div{background:rgba(255,255,255,.2);border-radius:12px;padding:6px 2px;font-size:10px}.lv-grid b{display:block;font-size:13px}
 #lvMsg{color:#222;background:#fff}
 </style>
+<script>
+/* Chuyển phòng liền mạch: trang cũ chuyển sớm khi xe đang chạy, trang mới dựng lại lớp phủ xe ngay lập tức,
+   xe chạy nốt rồi lớp phủ chỉ mờ đi khi phòng đã sẵn sàng (window.__carDone gọi ở cuối module) */
+(()=>{try{const raw=sessionStorage.getItem('carNav');if(!raw)return;sessionStorage.removeItem('carNav');const n=JSON.parse(raw),el=Date.now()-n.t;
+if(!(el>=0&&el<8000&&n.ms>0&&n.ms<10000)||!/^cars\/[a-z]+-[0-9a-f]{6}\.png$/.test(n.png||'')||!/^[a-z]+$/.test(n.ty||''))return;
+const d=document.createElement('div');d.id='carLoad';d.style.animation='none';d.style.setProperty('--ms',n.ms+'ms');
+d.innerHTML='<div class="cl-road"></div><div class="cl-car" data-t="'+n.ty+'" style="animation-delay:-'+el+'ms"><img src="'+n.png+'" alt=""></div><div class="cl-t">🚗 Đang đến nơi…</div>';
+document.documentElement.appendChild(d);let done=false;
+window.__carDone=()=>{if(done)return;done=true;setTimeout(()=>{d.style.transition='opacity .25s';d.style.opacity=0;setTimeout(()=>d.remove(),280)},Math.max(0,n.ms-(Date.now()-n.t)))};
+setTimeout(()=>window.__carDone(),9000)}catch(e){}})();
+</script>
 </head>
 <body>
 <div class="app">
@@ -295,7 +306,7 @@ h4.sub{margin:12px 0 4px;font-size:13px;color:var(--muted);text-transform:upperc
 #carLoad .cl-road{position:absolute;left:0;right:0;top:55%;bottom:0;background:repeating-linear-gradient(90deg,#fff 0 40px,transparent 40px 90px) 0 62%/180px 5px repeat-x,#59636e;animation:clroad .5s linear infinite}
 #carLoad .cl-car{position:absolute;top:calc(55% - var(--w,140px)*.5);left:0;width:var(--w,140px);animation:cldrive var(--ms,1200ms) ease-in forwards}
 #carLoad .cl-car[data-t=moto],#carLoad .cl-car[data-t=scooter]{--w:96px}#carLoad .cl-car[data-t=suv],#carLoad .cl-car[data-t=ev],#carLoad .cl-car[data-t=sport],#carLoad .cl-car[data-t=super],#carLoad .cl-car[data-t=roadster],#carLoad .cl-car[data-t=pickup],#carLoad .cl-car[data-t=classic],#carLoad .cl-car[data-t=van]{--w:150px}#carLoad .cl-car[data-t=limo]{--w:190px}
-#carLoad .cl-car svg{width:100%;display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+#carLoad .cl-car svg,#carLoad .cl-car img{width:100%;display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
 #carLoad .cl-t{position:absolute;top:30%;left:0;right:0;text-align:center;font-weight:800;font-size:20px;color:#2a6f97}
 @keyframes cldrive{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 20px))}}
 @keyframes clroad{to{background-position:-180px 62%,0 0}}
@@ -1533,7 +1544,10 @@ function setCarPref(w){try{localStorage['car-'+ME]=w.slice(4,11);localStorage['c
 async function syncCarColor(){try{const cl=await loadS('closet',{})||{},cs=(cl[ME]||[]).map(wearOf).filter(w=>/^car:#[0-9a-f]{6}/i.test(w)),cp=carPref(),typeOf=w=>carTypeOf(w.slice(12));if(!cs.length){localStorage.removeItem('car-'+ME);localStorage.removeItem('cartype-'+ME)}else setCarPref(cs.find(w=>w.slice(4,11)===cp.c&&typeOf(w)===cp.t)||cs.find(w=>w.slice(4,11)===cp.c)||cs[cs.length-1])}catch(e){}}
 syncCarColor();
 window.addEventListener('pageshow',e=>{if(e.persisted){NAVING=false;const c=document.getElementById('carLoad');if(c)c.parentNode.removeChild(c)}});
-function nav(url){if(NAVING)return;NAVING=true;UM.pos={x:me.x,y:me.y};saveS(UK(ME),UM);const quick=homeKind(location.href)!==null&&homeKind(url)!==null,ms=quick?0:loadMs();showCarLoading(ms);setTimeout(()=>location.href=url,ms||(DEMO?0:150))}
+function nav(url){if(NAVING)return;NAVING=true;UM.pos={x:me.x,y:me.y};saveS(UK(ME),UM);const quick=homeKind(location.href)!==null&&homeKind(url)!==null,ms=quick?0:loadMs();showCarLoading(ms);
+ // đích là room.html: chuyển sớm khi xe mới chạy nửa đường, trang mới dựng lại xe và chỉ mở màn khi phòng sẵn sàng; trang khác thì xe chạy hết mới chuyển
+ let early=false;if(ms&&new URL(url,location.href).pathname.endsWith('/room.html')){try{const cp=carPref();sessionStorage.setItem('carNav',JSON.stringify({t:Date.now(),ms,ty:cp.t,png:carPngUrl(cp.c,cp.t)}));early=true}catch(e){}}
+ setTimeout(()=>location.href=url,early?Math.round(ms*.5):ms||(DEMO?0:150))}
 function boothInvite(){const base=location.origin+location.pathname.replace(/[^/]*$/,'')+'booth.html';if(ctx.main)ctx.main.send({type:'broadcast',event:'booth',payload:{url:base+'?go=1'}});nav(base+'?go=1&host=me')}
 function itemMenu(it,sx,sy){const c=CAT[it.t];const B=[];let sub='';
  const goUse=(label,fn,pri)=>B.push([label,()=>useItem(it,fn),pri]);
@@ -2572,6 +2586,7 @@ calcLove();
 if(!UM.av){setTimeout(openAvatar,500)}else afterSetup();
 setInterval(()=>{if(!DEMO&&livePa()===false&&!me.path.length){}},10000);
 window.__room={R,me,pa,pet,CH,tap,inviteP,setEditing,iso,itemMenu,get HITS(){return HITS},openAvatar,doAct,toPartner};
+requestAnimationFrame(()=>requestAnimationFrame(()=>window.__carDone&&window.__carDone()));
 /* ================= 🏷️ Chợ Pass: đăng bán lại đồ đã mua · khách ảo hỏi mua, trả giá, ép giá, boom hàng · lướt chợ mua đồ pass (cẩn thận hàng fake) · người ấy đổi đồ bằng ôm/hôn ================= */
 // dùng var để các hàm gọi sớm (vẽ icon điện thoại) không dính lỗi TDZ
 var PS=null,PSP={L:[],offers:[]},PSUB='mkt',PCH=null,PSEL=null,PS_DAY=null;
