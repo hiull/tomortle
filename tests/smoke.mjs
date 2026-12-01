@@ -4,8 +4,9 @@ const { chromium, devices } = createRequire(import.meta.url)('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/';
 const browser = await chromium.launch();
 const errs = [];
-async function open(path, ctxOpts = {}) {
+async function open(path, ctxOpts = {}, init) {
   const ctx = await browser.newContext({ ...devices['iPhone 14'], ...ctxOpts });
+  if (init) await ctx.addInitScript(init);
   const page = await ctx.newPage();
   page.on('pageerror', e => errs.push(path + ': ' + e.message));
   await page.goto(BASE + path);
@@ -100,6 +101,24 @@ const cases = {
     const p = await open('room.html?r=mall6&demo&loadms=1200', { reducedMotion: 'reduce' });
     await p.evaluate(() => window.__dbg.nav('room.html?r=mall7&demo&loadms=1200'));
     await p.waitForURL(/r=mall7/, { timeout: 900 });
+  },
+  async homeTabs() {
+    for (const r of ['room', 'living', 'kitchen', 'bath', 'office', 'spa', 'balcony', 'garage']) {
+      const p = await open('room.html?' + (r === 'room' ? '' : 'r=' + r + '&') + 'demo');
+      const t = await p.evaluate(() => [...document.querySelectorAll('#roomTabs .ftabs button')].map(b => b.dataset.r + (b.classList.contains('on') ? '*' : '')));
+      assert.equal(t.length, 8, r + ' số tab: ' + t);
+      assert(t.includes(r + '*'), r + ' không có tab đang chọn: ' + t);
+      assert.equal(await p.evaluate(() => document.querySelectorAll('#dock button').length), 4, r + ' dock');
+    }
+    for (const r of ['mall7', 'market']) {
+      const p = await open('room.html?r=' + r + '&demo');
+      assert.equal(await p.evaluate(() => document.querySelectorAll('#roomTabs button[data-r="living"]').length), 0, r + ' không được có tab nhà');
+    }
+  },
+  async homeKeepsData() {
+    const seed = () => localStorage.setItem('demo-room-kitchen', JSON.stringify({ v: 1, kind: 'kitchen', wall: { c: '#fff1e6', p: 'gingham' }, floor: { c: '#f6f0e8', p: 'tiles' }, light: true, music: true, rain: false, items: [{ id: 'a1', t: 'stove', x: 0, y: 0, r: 0, c: '#fdf6f0' }, { id: 'a2', t: 'fridge', x: 3, y: 0, r: 0, c: '#fdf6f0' }, { id: 'a3', t: 'vase', x: 7, y: 7, r: 0, c: '#ffafcc' }], walls: [{ id: 'w1', t: 'door', w: 'B', p: 5 }], pet: null, plant: { w: 0, at: 0, by: null } }));
+    const p = await open('room.html?r=kitchen&demo', {}, seed);
+    assert.deepEqual(await p.evaluate(() => window.__dbg.items()), ['stove', 'fridge', 'vase'], 'tab ghi đè dữ liệu bếp cũ');
   },
   async mall6StillOpens() {
     const p = await open('room.html?r=mall6&demo');
