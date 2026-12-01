@@ -79,3 +79,14 @@ assert.deepEqual(PUZZLE_SIZES, [3, 4, 5]);
 for (const n of PUZZLE_SIZES) { let k = 7; const r = () => (k = (k * 9301 + 49297) % 233280) / 233280; const a = shuffleSolvable(n, r); assert.deepEqual([...a].sort((x, y) => x - y), Array.from({ length: n * n }, (_, i) => i)); assert.equal(isSolved(a), false); assert.equal(shuffleSolvable(n, () => 0).length, n * n); assert.equal(isSolved(shuffleSolvable(n, () => 0)), false, 'rnd=0 vẫn phải xáo') }
 assert.equal(isSolved([0, 1, 2, 3]), true); const o = [0, 1, 2]; assert.deepEqual(swap(o, 0, 2), [2, 1, 0]); assert.deepEqual(o, [0, 1, 2]);
 console.log('puzzle logic ok');
+// --- Câu cá ---
+import { FISH, rollFish, catchProgress } from '../arcade/logic.js';
+assert(FISH.length >= 14 && new Set(FISH.map(f => f.id)).size === FISH.length, 'FISH thiếu/trùng id');
+assert(FISH.filter(f => f.rarity >= 4).length >= 3, 'cần ít nhất 3 loài hiếm');
+assert(FISH.some(f => f.name === 'Ủng cũ' && f.rarity === 1));
+for (const f of FISH) assert(f.name && f.emoji && f.rarity >= 1 && f.rarity <= 5, 'cá lỗi ' + f.id);
+assert(FISH.includes(rollFish(() => 0)) && FISH.includes(rollFish(() => 0.999999)));
+{ const c = [0, 0, 0, 0, 0, 0]; for (let i = 0; i < 20000; i++) c[rollFish().rarity]++; assert(c[1] > c[4] && c[4] > c[5], 'tỉ lệ hiếm sai ' + c) }
+assert(catchProgress(.5, .4, .6, .1, .5) > .5); assert(catchProgress(.9, .4, .6, .1, .5) < .5);
+assert.equal(catchProgress(.5, .4, .6, 100, .5), 1); assert.equal(catchProgress(.9, .4, .6, 100, .5), 0);
+console.log('fishing logic ok');

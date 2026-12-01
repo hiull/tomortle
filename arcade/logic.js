@@ -28,3 +28,31 @@ export function shuffleSolvable(n, rnd = Math.random) { // đổi chỗ 2 mảnh
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t }
   return isSolved(a) ? swap(a, 0, 1) : a;
 }
+/* ---- Câu cá ---- */
+export const FISH = [
+  { id: 'boot', name: 'Ủng cũ', emoji: '🥾', rarity: 1 },
+  { id: 'carp', name: 'Cá chép', emoji: '🐟', rarity: 1 },
+  { id: 'ro', name: 'Cá rô', emoji: '🐟', rarity: 1 },
+  { id: 'tilapia', name: 'Cá rô phi', emoji: '🐟', rarity: 1 },
+  { id: 'snake', name: 'Cá lóc', emoji: '🐍', rarity: 2 },
+  { id: 'shrimp', name: 'Tôm hùm đất', emoji: '🦞', rarity: 2 },
+  { id: 'crab', name: 'Cua đồng', emoji: '🦀', rarity: 2 },
+  { id: 'gold', name: 'Cá vàng', emoji: '🐠', rarity: 3 },
+  { id: 'puffer', name: 'Cá nóc', emoji: '🐡', rarity: 3 },
+  { id: 'squid', name: 'Mực ống', emoji: '🦑', rarity: 3 },
+  { id: 'koi', name: 'Cá koi', emoji: '🎏', rarity: 4 },
+  { id: 'turtle', name: 'Rùa nhỏ', emoji: '🐢', rarity: 4 },
+  { id: 'dolphin', name: 'Cá heo', emoji: '🐬', rarity: 4 },
+  { id: 'shark', name: 'Cá mập mini', emoji: '🦈', rarity: 5 },
+  { id: 'octopus', name: 'Bạch tuộc', emoji: '🐙', rarity: 5 },
+];
+export function rollFish(rnd = Math.random) { // hiếm càng nhiều thì càng ít ra: trọng số (6 - độ hiếm)²
+  const w = FISH.map(f => (6 - f.rarity) ** 2), total = w.reduce((a, b) => a + b, 0);
+  let r = Math.min(rnd(), 0.999999) * total;
+  for (let i = 0; i < FISH.length; i++) { r -= w[i]; if (r < 0) return FISH[i] }
+  return FISH[FISH.length - 1];
+}
+export function catchProgress(pos, zoneStart, zoneEnd, dt, p) { // thanh kéo: trong vùng xanh thì đầy dần, ngoài vùng thì cạn dần
+  const inside = pos >= zoneStart && pos <= zoneEnd;
+  return Math.max(0, Math.min(1, p + (inside ? 0.35 : -0.25) * dt));
+}

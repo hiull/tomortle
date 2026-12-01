@@ -15,6 +15,22 @@ async function open(path, ctxOpts = {}, init, ready = () => window.__room) {
   return page;
 }
 const cases = {
+  async arcadeFishing() {
+    const p = await open('arcade.html?g=fishing&demo', {}, undefined, () => window.__arcade && window.__arcade.id === 'fishing');
+    await p.click('#fCast');
+    await p.click('#fReel'); // giật cần quá sớm, chưa có cá cắn
+    assert(await p.evaluate(() => document.body.innerText.includes('Cá chạy mất')), 'giật sớm phải thấy "Cá chạy mất"');
+    await p.click('#fCast');
+    await p.evaluate(() => window.__arcade.game.cheat());
+    await p.waitForSelector('#fResult', { timeout: 3000 });
+    assert((await p.evaluate(() => document.querySelector('#fResult').innerText)).length > 3, 'popup cá trống');
+    assert(await p.evaluate(() => window.__arcade.game.book().length) >= 1, 'sổ cá trống');
+    assert(await p.evaluate(() => window.__arcade.api.best('fishing')) >= 1, 'chưa lưu kỷ lục');
+    await p.click('#fBook');
+    assert((await p.evaluate(() => document.querySelectorAll('#agame [data-fish]').length)) >= 14, 'sổ cá thiếu ô loài');
+    await p.evaluate(() => window.__arcade.api.exit()); await p.waitForTimeout(300);
+    assert.equal(await p.evaluate(() => window.__arcade.game), null, 'thoát phải dọn game');
+  },
   async arcadePuzzle() {
     const p = await open('arcade.html?g=puzzle&demo', {}, undefined, () => window.__arcade && window.__arcade.id === 'puzzle');
     await p.click('[data-size="3"]');
