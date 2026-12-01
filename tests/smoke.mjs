@@ -135,6 +135,17 @@ const cases = {
     await w.waitForTimeout(300);
     assert.equal(await w.evaluate(() => document.querySelectorAll('#carLoad').length), 1, 'sang trang khác phải có xe chạy');
   },
+  async livingBath() {
+    const l = await open('room.html?r=living&demo');
+    const li = await l.evaluate(() => window.__dbg.items());
+    assert(li.includes('tv') && li.includes('sofa') && !li.includes('bed'), 'phòng khách sai đồ (phải có tv, sofa, không có giường): ' + li);
+    const b = await open('room.html?r=bath&demo');
+    const bi = await b.evaluate(() => window.__dbg.items());
+    assert(bi.includes('bathtub') && bi.includes('basin'), 'phòng tắm thiếu bồn: ' + bi);
+    await b.evaluate(() => window.__dbg.bathe());
+    await b.waitForTimeout(300);
+    assert(await b.evaluate(() => (window.__dbg.av().freshT || 0) > Date.now()), 'tắm xong chưa có hiệu ứng thơm tho');
+  },
   async mall6StillOpens() {
     const p = await open('room.html?r=mall6&demo');
     const t = await p.evaluate(() => document.querySelector('.ftabs')?.textContent || '');

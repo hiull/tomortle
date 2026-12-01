@@ -468,6 +468,7 @@ const CAT={
  desk:{n:'Bàn học',e:'📚',w:1,d:1,h:52,c:'#e9c9a8'},
  fridge:{n:'Tủ lạnh',e:'❄️',w:1,d:1,h:66,c:'#fdf6f0'},
  plant:{n:'Cây chung',e:'🌿',w:1,d:1,h:56,c:'#e07a5f'},
+ bathtub:{n:'Bồn tắm',e:'🛁',w:2,d:1,h:28,c:'#ffffff',lie:[[.5,.5]]},
  lamp:{n:'Đèn cây',e:'💡',w:1,d:1,h:62,c:'#ffe08a'},
  shelf:{n:'Kệ sách',e:'📖',w:1,d:1,h:62,c:'#c99b74'},
  wardrobe:{n:'Tủ quần áo',e:'👗',w:1,d:1,h:70,c:'#f6e1ea'},
@@ -556,9 +557,15 @@ function defKitchen(){return{v:1,kind:'kitchen',wall:{c:'#fff1e6',p:'gingham'},f
  items:[{t:'counter',x:0,y:0,r:0},{t:'stove',x:2,y:0,r:0},{t:'fridge',x:3,y:0,r:0},{t:'shelf',x:4,y:0,r:0},{t:'plant',x:7,y:0,r:0},
   {t:'ktable',x:3,y:4,r:0},{t:'chair',x:3,y:3,r:0},{t:'chair',x:4,y:5,r:2},{t:'lamp',x:7,y:3,r:3},{t:'rug',x:2,y:3,r:0},{t:'vase',x:7,y:7,r:0}].map(o=>Object.assign({id:nid(),c:CAT[o.t].c},o)),
  walls:[{t:'door',w:'B',p:5},{t:'window',w:'A',p:5},{t:'clock',w:'B',p:2},{t:'garland',w:'A',p:0}].map(o=>Object.assign({id:nid()},o)),pet:null,plant:{w:0,at:0,by:null}}}
+function defLiving(){return{v:1,kind:'living',wall:{c:'#e9e4ef',p:'panel'},floor:{c:'#d9b99b',p:'wood'},light:true,music:true,rain:false,
+ items:[{t:'tv',x:2,y:0,r:0},{t:'shelf',x:5,y:0,r:0},{t:'plant',x:7,y:0,r:0},{t:'rug',x:2,y:2,r:0},{t:'sofa',x:2,y:5,r:2},{t:'record',x:7,y:3,r:3},{t:'gametable',x:5,y:4,r:0},{t:'lamp',x:0,y:0,r:0},{t:'teddy',x:0,y:6,r:0},{t:'vase',x:7,y:7,r:0}].map(o=>Object.assign({id:nid(),c:CAT[o.t].c},o)),
+ walls:[{t:'door',w:'B',p:5},{t:'window',w:'A',p:5},{t:'clock',w:'B',p:2},{t:'frame',w:'A',p:1}].map(o=>Object.assign({id:nid()},o)),pet:null,plant:{w:0,at:0,by:null}}}
+function defBath(){return{v:1,kind:'bath',wall:{c:'#e3f2f6',p:'tiles'},floor:{c:'#f2f6f8',p:'tiles'},light:true,music:false,rain:false,
+ items:[{t:'bathtub',x:0,y:0,r:0},{t:'basin',x:3,y:0,r:0},{t:'plant',x:7,y:0,r:0},{t:'rug',x:3,y:3,r:0},{t:'lamp',x:7,y:3,r:3},{t:'vase',x:7,y:7,r:0}].map(o=>Object.assign({id:nid(),c:CAT[o.t].c},o)),
+ walls:[{t:'door',w:'B',p:5},{t:'window',w:'A',p:5},{t:'mirror',w:'A',p:2},{t:'clock',w:'B',p:2}].map(o=>Object.assign({id:nid()},o)),pet:null,plant:{w:0,at:0,by:null}}}
 const UK=id=>'room-u-'+id;
 let [R,UM,UP]=await Promise.all([loadS(RK,null),loadS(UK(ME),{}),loadS(UK(PA),{})]);
-if(!R||!R.items||((IS_MK&&(R.mv|0)<(KIND==='mall7'?7:KIND==='mall6'?6:5))||(IS_RT&&(R.mv|0)<(KIND==='resto'?5:4))))R=KIND==='balcony'?defBalcony():IS_MK?defMarket():IS_RT?defResto():KIND==='kitchen'?defKitchen():KIND==='spa'?defSpa():defRoom();R.kind=KIND;
+if(!R||!R.items||((IS_MK&&(R.mv|0)<(KIND==='mall7'?7:KIND==='mall6'?6:5))||(IS_RT&&(R.mv|0)<(KIND==='resto'?5:4))))R=KIND==='balcony'?defBalcony():IS_MK?defMarket():IS_RT?defResto():KIND==='kitchen'?defKitchen():KIND==='spa'?defSpa():KIND==='living'?defLiving():KIND==='bath'?defBath():defRoom();R.kind=KIND;
 R.items=R.items.filter(i=>CAT[i.t]);
 UM=UM||{};UP=UP||{};if(!UM.av){const bk=lsGet('roomU-'+ME,null);if(bk&&bk.av)UM=bk}
 
@@ -923,6 +930,7 @@ function drawItem(it){
  switch(it.t){
  case'bed':parts(it,[[0,1,.86,1,0,44,shade(WOOD,.15)],[0,1,0,.86,0,14,'#e8c9a9',.5,.45],[.03,.97,.03,.84,14,8,'#fffaf5',.5,.45],[.07,.47,.62,.82,22,5,'#ffffff',.5,.45],[.53,.93,.62,.82,22,5,'#ffffff',.5,.45],[.03,.97,.02,.56,22,3,c,.5,.45],[.03,.97,.5,.58,22,4,shade(c,.35),.5,.45]]);
   if(frontVis(it)){const q=[lp3(it,.05,1,40),lp3(it,.95,1,40)];}break;
+ case'bathtub':{parts(it,[[0,1,.08,.92,0,24,'#fafcfd'],[.07,.93,.17,.83,24,3,'#bfe6f5',.5,.5]]);for(const[a,b,r]of[[.25,.4,5],[.5,.6,6],[.7,.35,5],[.4,.72,4]]){const q=lp3(it,a,b,28);circ(q[0],q[1],r,'rgba(255,255,255,.92)')}break}
  case'sofa':parts(it,[[0,1,.72,1,0,40,shade(c,-.04)],[0,.12,0,.72,0,25,c],[.88,1,0,.72,0,25,c],[.12,.88,0,.72,0,12,shade(c,.08)],[.13,.49,.02,.7,12,5,shade(c,.2)],[.51,.87,.02,.7,12,5,shade(c,.2)]]);
   {const p=lp3(it,.5,.86,30);heart(p[0],p[1],7,'#fff')}break;
  case'chair':parts(it,[[.2,.8,.2,.8,0,16,c]]);{const p=lp3(it,.5,.5,16);ell(p[0],p[1],13,6.5,shade(c,.3))}break;
@@ -1356,7 +1364,7 @@ function drawProj(){for(let i=PROJ.length-1;i>=0;i--){const p=PROJ[i],T=THROWS[p
 
 /* ================= scene compose ================= */
 let HITS=[],OVER=[];
-if(DEMO)window.__npcSay=(i,t)=>NPCS[i]&&npcSay(NPCS[i],t);if(DEMO)window.__dbg={auto:()=>({auto:me.auto,hidden:document.hidden,editing,modal:!!document.querySelector('.modal.on'),ctxm:!!document.querySelector('.ctxm'),idle:Math.round(NOW-lastInput),err:window.__autoErr||null}),amb:()=>AMB&&{key:AMB.key,n:AMB.nodes.length,ac:AC&&AC.state},wx:k=>{WX_AUTO=false;WX={k,t:wxTemp(Date.now(),k)};$("#wxChip").textContent=WXT[k][0]+" "+WX.t+"°"},free:()=>freeTiles(),nav:u=>nav(u),bag:async()=>{await openBag()},items:()=>R.items.map(i=>i.t),avatar:async()=>{await openAvatar()},roles:()=>NPCS.map(n=>n.role),id:()=>ME,shop:k=>openShop(k),cash:n=>{MK.budget=n;drawMk()},pay:()=>{checkout()},scr:(x,y)=>{const r=cv.getBoundingClientRect(),[a,b]=iso(x+.5,y+.5);return[r.x+a*r.width/W,r.y+b*r.width/W]},me:()=>[me.x,me.y,me.path.length],reach:(x,y)=>!!bfs(me.x,me.y,(a,b)=>a===x&&b===y),close:()=>closeMenu(),hit:(x,y)=>{const r=cv.getBoundingClientRect(),h=pickAt((x-r.x)*W/r.width,(y-r.y)*W/r.width);return h?h.kind+":"+(h.ref?.t||h.ref?.name||h.ref?.id||""):null}};
+if(DEMO)window.__npcSay=(i,t)=>NPCS[i]&&npcSay(NPCS[i],t);if(DEMO)window.__dbg={auto:()=>({auto:me.auto,hidden:document.hidden,editing,modal:!!document.querySelector('.modal.on'),ctxm:!!document.querySelector('.ctxm'),idle:Math.round(NOW-lastInput),err:window.__autoErr||null}),amb:()=>AMB&&{key:AMB.key,n:AMB.nodes.length,ac:AC&&AC.state},wx:k=>{WX_AUTO=false;WX={k,t:wxTemp(Date.now(),k)};$("#wxChip").textContent=WXT[k][0]+" "+WX.t+"°"},free:()=>freeTiles(),nav:u=>nav(u),bag:async()=>{await openBag()},bathe:()=>bathe(),av:()=>UM.av,items:()=>R.items.map(i=>i.t),avatar:async()=>{await openAvatar()},roles:()=>NPCS.map(n=>n.role),id:()=>ME,shop:k=>openShop(k),cash:n=>{MK.budget=n;drawMk()},pay:()=>{checkout()},scr:(x,y)=>{const r=cv.getBoundingClientRect(),[a,b]=iso(x+.5,y+.5);return[r.x+a*r.width/W,r.y+b*r.width/W]},me:()=>[me.x,me.y,me.path.length],reach:(x,y)=>!!bfs(me.x,me.y,(a,b)=>a===x&&b===y),close:()=>closeMenu(),hit:(x,y)=>{const r=cv.getBoundingClientRect(),h=pickAt((x-r.x)*W/r.width,(y-r.y)*W/r.width);return h?h.kind+":"+(h.ref?.t||h.ref?.name||h.ref?.id||""):null}};
 if(DEMO)window.__meScreen=()=>{const r=cv.getBoundingClientRect(),[x,y]=charScreen(me);return[r.x+x*r.width/W,r.y+y*r.width/W]};
 function charScreen(c){const z=c.pose==='sit'?16:c.pose==='lie'?24:0;return iso(c.x,c.y,z)}
 function itemKey(it){const f=fp(it);return f.x+f.y+f.w+f.d-1}
@@ -1535,6 +1543,7 @@ function itemMenu(it,sx,sy){const c=CAT[it.t];const B=[];let sub='';
  case'stove':B.push(['🍳 Nấu ăn',()=>{useItem(it);openCook()},1]);break;
  case'counter':goUse('🧽 Rửa bát',()=>{me.emo={e:'🫧',t:NOW+2500};send('emo',{e:'🫧'});burst(me,'🫧',4)},1);B.push(['🧊 Xem nguyên liệu',openPantry]);break;
  case'vanity':sub=skinSub();B.push(['🧴 Làm skincare',()=>{useItem(it);openSkin()},1]);B.push(['💄 Trang điểm & thay đồ',()=>useItem(it,openAvatar)]);B.push(['🧖 Đắp mặt nạ',()=>useItem(it,()=>doMask())]);B.push(['✨ Tẩy trang',()=>useItem(it,cleanFace)]);break;
+ case'bathtub':goUse('🛁 Tắm bồn bong bóng',bathe,1);break;
  case'basin':goUse('💦 Rửa mặt',()=>skinAct('clean'),1);goUse('🪥 Đánh răng',()=>{me.emo={e:'🪥',t:NOW+2600};send('emo',{e:'🪥'});noise(1.2,.06,3000,'bandpass');burst(me,'🫧',3)});break;
  case'skinshelf':sub=`${skinItems().length} món skincare trong tủ của bạn`;B.push(['🧴 Xem & dùng',()=>{useItem(it);openSkin()},1]);B.push(['🛍️ Đi TTTM mua thêm',()=>nav('room.html?r=mall2'+(DEMO?'&demo':''))]);break;
  case'spabed':B.push(['💆 Nằm thư giãn',()=>sitOn(it,'lie'),1]);B.push(['🧖 Nằm đắp mặt nạ',()=>{sitOn(it,'lie');doMask()}]);break;
@@ -1828,6 +1837,7 @@ function skinAct(st){const[n,e]=SKSTEP[st],m=mySk(),mode=SKR[skMode].includes(st
  if(SKR[mode].every(x=>m[mode].includes(x))&&!m[mode+'Done']){m[mode+'Done']=1;if(!m.lastAll||m.lastAll!==today()){m.streak=(m.streak|0)+1;m.lastAll=today()}
   glowUp(3*3600e3);addLove(mode==='am'?4:5);toast(mode==='am'?'☀️ Xong skincare buổi sáng! Da căng bóng rồi nè ✨':'🌙 Xong skincare buổi tối! Ngủ ngon da đẹp 💤');tone(1047,.2,'sine',.06);tone(1568,.3,'sine',.05,.15);tone(2093,.4,'sine',.04,.3)}
  saveS('skincare',SK,400)}
+function bathe(){const H=3600e3;noise(1.6,.08,1200,'bandpass');burst(me,'🫧',10);me.emo={e:'🛁',t:NOW+2600};send('emo',{e:'🛁'});setAv({freshT:Date.now()+2*H});toast('🛁 Tắm bồn bong bóng xong, người thơm tho sạch sẽ 2 tiếng 🫧')}
 function setAv(p){UM.av=Object.assign({},UM.av,p);saveS(UK(ME),UM);send('av',{av:UM.av})}
 function glowUp(ms){setAv({glow:Date.now()+ms});burst(me,'✨',8)}
 const MASKC={'Mặt nạ':'#f8f9fa',Teatree:'#d8f3dc',Matcha:'#b7e4c7','Than':'#495057',Vàng:'#f6d365',Mediheal:'#e3f2fd',Innisfree:'#c7f9cc',Sulwhasoo:'#f1e3c8',Laneige:'#bde0fe'};
@@ -2355,7 +2365,7 @@ const beepBoop=()=>{tone(880,.06,'square',.02);tone(660,.06,'square',.02,.08);to
 function stepSnd(c){const near=c===me?1:(c.npc?.25:.45);if(near<.3&&Math.random()<.5)return;const p=(R.floor&&R.floor.p)||'wood',v=.05*near;
  if(R.kind==='balcony'||p==='deck'){noise(.05,v,700,'lowpass')}else if(p==='marble'||p==='tiles'||p==='checker'){noise(.03,v*.9,2600,'highpass');noise(.04,v*.6,300,'lowpass')}else if(p==='carpet'||p==='grass'){noise(.06,v*.5,450,'lowpass')}else if(p==='herring'||p==='wood'){noise(.05,v,900,'lowpass');tone(140,.04,'sine',v*.25)}else noise(.05,v,900,'lowpass')}
 // tiếng khi dùng đồ vật
-const ITEM_SND={tv:()=>{noise(.25,.05,4000,'bandpass');[523,659,784].forEach((f,i)=>tone(f,.12,'sine',.04,.25+i*.1))},fridge:()=>{noise(.12,.08,300,'lowpass');tone(60,.5,'sine',.03,.1)},record:()=>{sweep(300,900,.35,'sawtooth',.02,0,1200);noise(.4,.02,3000,'highpass',.3)},
+const ITEM_SND={bathtub:()=>{noise(.5,.05,1800,'bandpass');tone(880,.06,'sine',.03,.2)},tv:()=>{noise(.25,.05,4000,'bandpass');[523,659,784].forEach((f,i)=>tone(f,.12,'sine',.04,.25+i*.1))},fridge:()=>{noise(.12,.08,300,'lowpass');tone(60,.5,'sine',.03,.1)},record:()=>{sweep(300,900,.35,'sawtooth',.02,0,1200);noise(.4,.02,3000,'highpass',.3)},
  piano:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.5,'triangle',.05,i*.12)),camera:()=>{noise(.04,.25,4000,'highpass');tone(1800,.03,'square',.03,.06)},phone:()=>{for(let i=0;i<3;i++)tone(1318,.08,'sine',.05,i*.12)},
  plant:()=>sfx.water(),flowerbed:()=>sfx.water(),shelf:()=>{noise(.15,.05,2500,'bandpass');noise(.12,.04,2000,'bandpass',.15)},desk:()=>{for(let i=0;i<6;i++)noise(.02,.05,3000,'highpass',i*.07)},
  gift:()=>{noise(.3,.06,3500,'bandpass');tone(1568,.15,'sine',.04,.3)},mailbox:()=>{noise(.08,.15,500,'lowpass');tone(1047,.12,'sine',.04,.12)},lamp:()=>noise(.02,.2,3000,'highpass'),
