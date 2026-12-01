@@ -57,7 +57,9 @@ export async function boot() {
 
 /* header with back button + partner presence */
 // thoát một hoạt động thì về phòng chung; riêng phòng chung thì về trang Nhà
-export function header(title, back = 'room.html') {
+// nút quay lại: vào từ phòng chung thì về phòng chung, còn lại (trang chủ, link mời...) về trang Nhà
+const cameFromRoom = () => { try { const u = new URL(document.referrer); return u.origin === location.origin && u.pathname.endsWith('/room.html') } catch (e) { return false } };
+export function header(title, back = cameFromRoom() ? 'room.html' : './') {
   const h = document.createElement('header');
   const lbl = back === './' ? 'Về trang Nhà' : 'Về phòng chung';
   h.innerHTML = `<a class="btn small hback" href="${back}" title="${lbl}" aria-label="${lbl}" style="text-decoration:none;color:inherit">‹ ${back === './' ? 'Nhà' : '🏠'}</a><div class="logo htitle" style="font-size:20px"><span>${esc(title)}</span></div><span class="pchip" id="pchip"><i class="pdot"></i><span id="pchipName"></span></span>`;
