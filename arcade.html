@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script src="nozoom.js"></script>
+<title>Góc chơi – Tomortle × Molly</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Be+Vietnam+Pro:wght@400;600;800&family=Patrick+Hand&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=17">
+<style>
+.agrp{margin:4px 0 14px}.agrp h3{margin:0 0 8px}
+.agrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.agame{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:12px 10px;text-align:center;font:inherit;color:inherit;cursor:pointer;display:block;text-decoration:none}
+.agame i{font-style:normal;font-size:30px;display:block}.agame b{display:block;margin-top:2px}.agame small{display:block;opacity:.7;font-size:12px;margin-top:2px}
+.agame .rec{font-size:11.5px;margin-top:6px;opacity:.85}
+.abar{display:flex;align-items:center;gap:8px;margin-bottom:10px}.abar b{font-size:17px}
+#agame{touch-action:none}
+</style>
+</head>
+<body>
+<div class="app"><div id="arcade"></div></div>
+<div id="toast"></div>
+<script type="module" src="arcade.js"></script>
+</body>
+</html>

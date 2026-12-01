@@ -4,17 +4,33 @@ const { chromium, devices } = createRequire(import.meta.url)('playwright');
 const BASE = process.env.BASE || 'http://localhost:8765/';
 const browser = await chromium.launch();
 const errs = [];
-async function open(path, ctxOpts = {}, init) {
+async function open(path, ctxOpts = {}, init, ready = () => window.__room) {
   const ctx = await browser.newContext({ ...devices['iPhone 14'], ...ctxOpts });
   if (init) await ctx.addInitScript(init);
   const page = await ctx.newPage();
-  page.on('pageerror', e => { if (/room\.html/.test(page.url())) errs.push(path + ': ' + e.message); }); // trang khác (watch.html…) cần mạng thật, bỏ qua
+  page.on('pageerror', e => { if (/room\.html|arcade\.html/.test(page.url())) errs.push(path + ': ' + e.message); }); // trang khác (watch.html…) cần mạng thật, bỏ qua
   await page.goto(BASE + path);
-  await page.waitForFunction(() => window.__room, null, { timeout: 15000 }).catch(() => {}); // module chạy xong
+  await page.waitForFunction(ready, null, { timeout: 15000 }).catch(() => {}); // module chạy xong
   await page.waitForTimeout(800);
   return page;
 }
 const cases = {
+  async arcadeHub() {
+    const p = await open('arcade.html?demo', {}, undefined, () => window.__arcade);
+    const txt = await p.evaluate(() => document.body.innerText);
+    assert(txt.includes('Chơi cùng nhau') && txt.includes('Chơi một mình'), 'thiếu nhóm: ' + txt.slice(0, 120));
+    assert.equal(await p.evaluate(() => document.querySelectorAll('[data-game]').length), 9, 'số thẻ game');
+    assert.equal(await p.evaluate(() => document.querySelector('.hback')?.getAttribute('href')), './', 'nút ‹ phải về trang Nhà');
+    assert.equal(await p.evaluate(() => window.__arcade.api.saveBest('x', 5)), true);
+    assert.equal(await p.evaluate(() => window.__arcade.api.best('x')), 5);
+    assert.equal(await p.evaluate(() => window.__arcade.api.saveBest('x', 3)), false, 'thấp hơn không phải kỷ lục');
+    await p.click('[data-game=fishing]');
+    await p.waitForTimeout(400);
+    assert(p.url().includes('g=fishing'), 'url: ' + p.url());
+    assert(await p.evaluate(() => document.body.innerText.includes('Sắp có')), 'mô-đun chưa có phải hiện Sắp có');
+    await p.goBack(); await p.waitForTimeout(300);
+    assert(!p.url().includes('g='), 'Back phải về hub: ' + p.url());
+  },
   async mall7Opens() {
     const p = await open('room.html?r=mall7&demo');
     const t = await p.evaluate(() => document.querySelector('.ftabs')?.textContent || '');

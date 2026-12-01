@@ -64,3 +64,12 @@ for (const t of TYPES) for (const c of CAR_COLORS) assert(existsSync(new URL('..
 assert.equal(carPngUrl('#e53935', 'sedan'), 'cars/sedan-e53935.png'); assert.equal(carPngUrl('e63a36', 'moto'), 'cars/moto-e53935.png', 'màu lạ lấy màu gần nhất'); assert.equal(carPngUrl('e53935', 'xyz'), 'cars/sedan-e53935.png');
 for (const p of MD.ALL.filter(p => /^car:/.test(p.w || ''))) { const [, h, , ty] = p.e.slice(1).split('/'); assert(CAR_COLORS.includes(h.toLowerCase()), 'màu xe ngoài bảng: ' + p.n + ' ' + h) }
 console.log('car looks ok');
+// --- Góc chơi: khung hub ---
+import { GAMES, isNewRecord, fmtRecord } from '../arcade/logic.js';
+assert.equal(isNewRecord(null, 5), true); assert.equal(isNewRecord(10, 12), true); assert.equal(isNewRecord(10, 10), false);
+assert.equal(isNewRecord(10, 12, true), false); assert.equal(isNewRecord(12, 10, true), true); assert.equal(isNewRecord(undefined, 0, true), true);
+assert.equal(fmtRecord(null, 'giây'), '—'); assert.equal(fmtRecord(12.5, 'giây'), '12,5 giây'); assert.equal(fmtRecord(7, 'lượt'), '7 lượt');
+assert.equal(new Set(GAMES.map(g => g.id)).size, GAMES.length, 'id game trùng');
+for (const id of ['caro', 'quiz', 'cards', 'draw', 'guess', 'puzzle', 'fishing', 'delivery', 'shop']) assert(GAMES.some(g => g.id === id), 'thiếu game ' + id);
+for (const g of GAMES.filter(g => g.group === 'duo' && g.id !== 'guess')) assert(g.href, g.id + ' thiếu href');
+console.log('arcade hub ok');
