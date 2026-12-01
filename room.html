@@ -1509,7 +1509,7 @@ function showCarLoading(ms){if(!ms||document.getElementById('carLoad'))return;le
 async function syncCarColor(){try{const cl=await loadS('closet',{})||{},cs=(cl[ME]||[]).map(wearOf).filter(w=>/^car:#[0-9a-f]{6}/i.test(w)).map(w=>w.slice(4,11)),cur=localStorage.getItem('car-'+ME);if(!cs.length)localStorage.removeItem('car-'+ME);else if(!cs.includes(cur))localStorage['car-'+ME]=cs[cs.length-1]}catch(e){}}
 syncCarColor();
 window.addEventListener('pageshow',e=>{if(e.persisted){NAVING=false;const c=document.getElementById('carLoad');if(c)c.parentNode.removeChild(c)}});
-function nav(url){if(NAVING)return;NAVING=true;UM.pos={x:me.x,y:me.y};saveS(UK(ME),UM);const ms=loadMs();showCarLoading(ms);setTimeout(()=>location.href=url,ms||(DEMO?0:150))}
+function nav(url){if(NAVING)return;NAVING=true;UM.pos={x:me.x,y:me.y};saveS(UK(ME),UM);const quick=homeKind(location.href)!==null&&homeKind(url)!==null,ms=quick?0:loadMs();showCarLoading(ms);setTimeout(()=>location.href=url,ms||(DEMO?0:150))}
 function boothInvite(){const base=location.origin+location.pathname.replace(/[^/]*$/,'')+'booth.html';if(ctx.main)ctx.main.send({type:'broadcast',event:'booth',payload:{url:base+'?go=1'}});nav(base+'?go=1&host=me')}
 function itemMenu(it,sx,sy){const c=CAT[it.t];const B=[];let sub='';
  const goUse=(label,fn,pri)=>B.push([label,()=>useItem(it,fn),pri]);

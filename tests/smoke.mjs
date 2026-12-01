@@ -8,7 +8,7 @@ async function open(path, ctxOpts = {}, init) {
   const ctx = await browser.newContext({ ...devices['iPhone 14'], ...ctxOpts });
   if (init) await ctx.addInitScript(init);
   const page = await ctx.newPage();
-  page.on('pageerror', e => errs.push(path + ': ' + e.message));
+  page.on('pageerror', e => { if (/room\.html/.test(page.url())) errs.push(path + ': ' + e.message); }); // trang khác (watch.html…) cần mạng thật, bỏ qua
   await page.goto(BASE + path);
   await page.waitForTimeout(2000);
   return page;
@@ -119,6 +119,21 @@ const cases = {
     const seed = () => localStorage.setItem('demo-room-kitchen', JSON.stringify({ v: 1, kind: 'kitchen', wall: { c: '#fff1e6', p: 'gingham' }, floor: { c: '#f6f0e8', p: 'tiles' }, light: true, music: true, rain: false, items: [{ id: 'a1', t: 'stove', x: 0, y: 0, r: 0, c: '#fdf6f0' }, { id: 'a2', t: 'fridge', x: 3, y: 0, r: 0, c: '#fdf6f0' }, { id: 'a3', t: 'vase', x: 7, y: 7, r: 0, c: '#ffafcc' }], walls: [{ id: 'w1', t: 'door', w: 'B', p: 5 }], pet: null, plant: { w: 0, at: 0, by: null } }));
     const p = await open('room.html?r=kitchen&demo', {}, seed);
     assert.deepEqual(await p.evaluate(() => window.__dbg.items()), ['stove', 'fridge', 'vase'], 'tab ghi đè dữ liệu bếp cũ');
+  },
+  async homeNavQuick() {
+    const p = await open('room.html?r=kitchen&demo&loadms=1200');
+    await p.evaluate(() => window.__dbg.nav('room.html?r=living&demo&loadms=1200'));
+    await p.waitForTimeout(300);
+    assert(p.url().includes('r=living'), 'chuyển trong nhà vẫn chờ: ' + p.url());
+    assert.equal(await p.evaluate(() => document.querySelectorAll('#carLoad').length), 0, 'trong nhà không được có xe chạy');
+    const q = await open('room.html?demo&loadms=1200');
+    await q.evaluate(() => window.__dbg.nav('room.html?r=mall7&demo&loadms=1200'));
+    await q.waitForTimeout(300);
+    assert.equal(await q.evaluate(() => document.querySelectorAll('#carLoad').length), 1, 'ra ngoài phải có xe chạy');
+    const w = await open('room.html?r=kitchen&demo&loadms=1200');
+    await w.evaluate(() => window.__dbg.nav('watch.html?demo&loadms=1200'));
+    await w.waitForTimeout(300);
+    assert.equal(await w.evaluate(() => document.querySelectorAll('#carLoad').length), 1, 'sang trang khác phải có xe chạy');
   },
   async mall6StillOpens() {
     const p = await open('room.html?r=mall6&demo');
