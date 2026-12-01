@@ -15,6 +15,28 @@ async function open(path, ctxOpts = {}, init, ready = () => window.__room) {
   return page;
 }
 const cases = {
+  async arcadeShop() {
+    const p = await open('arcade.html?g=shop&demo', {}, undefined, () => window.__arcade && window.__arcade.id === 'shop' && window.__arcade.game);
+    assert((await p.evaluate(() => [...document.querySelectorAll('#agame .sIc')].every(e => e.innerHTML.trim().length > 0))), 'icon món trống');
+    const cu = await p.evaluate(() => window.__arcade.game.customer());
+    assert(cu.paid >= cu.total && cu.change === cu.paid - cu.total, 'khách lỗi ' + JSON.stringify(cu));
+    const notes = await p.evaluate(async c => (await import('/arcade/logic.js')).changeNotes(c), cu.change);
+    const tap = sel => p.$eval(sel, e => e.click()); // nút nằm dưới lớp nhắc cài app nên bấm bằng DOM
+    for (const n of notes) await tap(`#agame [data-note="${n}"]`);
+    await tap("#sPay");
+    let s = await p.evaluate(() => window.__arcade.game.state());
+    assert.equal(s.correct, 1, 'thối đúng phải được tính: ' + JSON.stringify(s)); assert.equal(s.lives, 3); assert.equal(s.served, 1);
+    await tap("#sPay"); // khay trống = sai (trừ khi khách vừa đủ tiền)
+    s = await p.evaluate(() => window.__arcade.game.state());
+    assert(s.served === 2 && (s.lives === 2 || s.correct === 2), 'đưa sai phải mất tim: ' + JSON.stringify(s));
+    await p.evaluate(() => { const g = window.__arcade.game; for (let i = 0; i < 2000 && !g.state().over; i++) g.step(1000) }); // hết kiên nhẫn dần
+    s = await p.evaluate(() => window.__arcade.game.state());
+    assert(s.over, 'ca làm phải kết thúc: ' + JSON.stringify(s));
+    assert(await p.evaluate(() => document.body.innerText.includes('Ca làm kết thúc')), 'thiếu màn kết quả');
+    assert.equal(typeof await p.evaluate(() => window.__arcade.api.best('shop')), 'number', 'chưa lưu kỷ lục');
+    await p.evaluate(() => window.__arcade.api.exit()); await p.waitForTimeout(300);
+    assert.equal(await p.evaluate(() => window.__arcade.game), null, 'thoát phải dọn game');
+  },
   async arcadeDelivery() {
     const ready = () => window.__arcade && window.__arcade.id === 'delivery' && window.__arcade.game;
     const a = await open('arcade.html?g=delivery&demo', {}, () => { localStorage.setItem('car-demo-a', '#1e88e5'); localStorage.setItem('cartype-demo-a', 'sport'); }, ready);

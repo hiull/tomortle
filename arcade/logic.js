@@ -68,3 +68,21 @@ export function spawnRow(rnd, level) { // luôn chừa ít nhất 1 làn đi đ�
   if (rnd() < .55) row[free[Math.min(free.length - 1, Math.floor(rnd() * free.length))]] = 'parcel';
   return row;
 }
+/* ---- Siêu thị ---- */
+export const NOTES = [1000, 2000, 5000, 10000, 20000, 50000, 100000, 200000, 500000];
+export const sumNotes = a => a.reduce((s, v) => s + v, 0);
+export function payNote(total) { // tờ khách đưa: tờ nhỏ nhất đủ trả, quá 500k thì gộp các tờ 500k
+  if (total > 500000) return Math.ceil(total / 500000) * 500000;
+  return NOTES.find(n => n >= total) || 500000;
+}
+export function changeNotes(change) { // đổi ra ít tờ nhất (hệ mệnh giá chuẩn nên tham lam là tối ưu)
+  const out = []; let r = change;
+  for (let i = NOTES.length - 1; i >= 0; i--) while (r >= NOTES[i]) { out.push(NOTES[i]); r -= NOTES[i] }
+  return out;
+}
+export function makeCustomer(products, rnd = Math.random) {
+  const pool = products.slice(), n = Math.min(pool.length, 2 + Math.floor(rnd() * 4)), items = [];
+  while (items.length < n) items.push(pool.splice(Math.min(pool.length - 1, Math.floor(rnd() * pool.length)), 1)[0]);
+  const total = Math.ceil(sumNotes(items.map(i => i.p)) / 1000) * 1000, paid = payNote(total);
+  return { items, total, paid, change: paid - total };
+}

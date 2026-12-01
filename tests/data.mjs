@@ -97,3 +97,13 @@ assert.equal(speedAt(0), 220); assert.equal(speedAt(1e9), 520);
 { let prev = 0; for (let d = 0; d <= 5000; d += 50) { const s = speedAt(d); assert(s >= prev, 'speedAt không đơn điệu'); prev = s } }
 { let k = 11; const r = () => (k = (k * 9301 + 49297) % 233280) / 233280; for (let i = 0; i < 2000; i++) { const row = spawnRow(r, i % 21); assert.equal(row.length, 3); assert(row.some(c => c === '' || c === 'parcel'), 'hàng chặn cả 3 làn: ' + row); for (const c of row) assert(['', 'parcel', 'cone', 'cat', 'car'].includes(c)) } }
 console.log('delivery logic ok');
+// --- Siêu thị ---
+import { NOTES, payNote, sumNotes, makeCustomer, changeNotes } from '../arcade/logic.js';
+assert.equal(payNote(1000), 1000); assert.equal(payNote(12000), 20000); assert.equal(payNote(499000), 500000); assert.equal(payNote(600000), 1000000);
+for (let c = 0; c <= 499000; c += 1000) assert.equal(sumNotes(changeNotes(c)), c, 'thối sai ' + c);
+assert.deepEqual(changeNotes(0), []); assert.deepEqual(changeNotes(7000), [5000, 2000]);
+{ const prods = Array.from({ length: 30 }, (_, i) => ({ n: 'sp' + i, e: '🍎', p: 3500 + i * 7300 }));
+  let k = 5; const r = () => (k = (k * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 500; i++) { const c = makeCustomer(prods, r); assert(c.items.length >= 2 && c.items.length <= 5, 'số món'); assert.equal(c.total % 1000, 0); assert(c.paid >= c.total); assert.equal(c.change, c.paid - c.total); assert(c.change >= 0); assert.equal(new Set(c.items.map(x => x.n)).size, c.items.length, 'món trùng') } }
+assert(NOTES.includes(500000));
+console.log('shop logic ok');
