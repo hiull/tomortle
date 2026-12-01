@@ -107,3 +107,14 @@ assert.deepEqual(changeNotes(0), []); assert.deepEqual(changeNotes(7000), [5000,
   for (let i = 0; i < 500; i++) { const c = makeCustomer(prods, r); assert(c.items.length >= 2 && c.items.length <= 5, 'số món'); assert.equal(c.total % 1000, 0); assert(c.paid >= c.total); assert.equal(c.change, c.paid - c.total); assert(c.change >= 0); assert.equal(new Set(c.items.map(x => x.n)).size, c.items.length, 'món trùng') } }
 assert(NOTES.includes(500000));
 console.log('shop logic ok');
+// --- Vẽ & đoán ---
+import { WORDS, pickWords, normalizeGuess, maskWord, scoreGuess } from '../arcade/logic.js';
+assert(WORDS.length >= 150 && new Set(WORDS).size === WORDS.length, 'WORDS thiếu/trùng: ' + WORDS.length);
+assert(WORDS.every(w => w === w.trim() && w.length >= 2 && w.split(' ').length <= 3), 'từ sai định dạng');
+assert.equal(new Set(pickWords(3)).size, 3);
+assert.deepEqual(new Set(pickWords(3, Math.random, new Set(WORDS.slice(0, -3)))), new Set(WORDS.slice(-3)));
+assert.equal(pickWords(3, Math.random, new Set(WORDS)).length, 3, 'dùng hết từ vẫn phải ra 3 từ');
+assert.equal(normalizeGuess('  Con  Mèo '), 'conmeo'); assert.equal(normalizeGuess('ĐÀ LẠT'), 'dalat'); assert.equal(normalizeGuess('đà lạt'), normalizeGuess('DA LAT'));
+assert.equal(maskWord('con mèo', [0]), 'c__ ___'); assert.equal(maskWord('cá', []), '__'); assert.equal(maskWord('cá', [0, 1]), 'cá');
+assert.equal(scoreGuess(90, 90), 100); assert.equal(scoreGuess(0, 90), 50); assert(scoreGuess(60, 90) > scoreGuess(30, 90));
+console.log('guess logic ok');

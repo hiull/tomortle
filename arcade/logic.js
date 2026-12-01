@@ -86,3 +86,20 @@ export function makeCustomer(products, rnd = Math.random) {
   const total = Math.ceil(sumNotes(items.map(i => i.p)) / 1000) * 1000, paid = payNote(total);
   return { items, total, paid, change: paid - total };
 }
+/* ---- Vẽ & đoán ---- */
+export const WORDS = ['con mèo', 'con chó', 'con gà', 'con vịt', 'con heo', 'con bò', 'con trâu', 'con ngựa', 'con dê', 'con thỏ', 'con chuột', 'con rùa', 'con ếch', 'con cá', 'con tôm', 'con cua', 'con voi', 'con hổ', 'con sư tử', 'con khỉ', 'con gấu', 'hươu cao cổ', 'con ngựa vằn', 'con cá heo', 'con cá mập', 'con bướm', 'con ong', 'con kiến', 'con nhện', 'con rắn', 'con cá sấu', 'con chim', 'con cú mèo', 'con vẹt', 'con thiên nga', 'chim cánh cụt', 'con ốc sên', 'con bọ rùa', 'con mực', 'con bạch tuộc',
+  'quả táo', 'quả chuối', 'quả cam', 'quả dưa hấu', 'quả xoài', 'quả dâu tây', 'quả nho', 'quả dứa', 'quả dừa', 'quả cà chua', 'củ cà rốt', 'củ khoai', 'bắp ngô', 'nấm', 'bánh mì', 'bánh chưng', 'bánh sinh nhật', 'kem', 'phở', 'bún chả', 'cơm tấm', 'trứng ốp la', 'pizza', 'hamburger', 'sushi', 'trà sữa', 'cà phê', 'kẹo mút', 'socola', 'bánh quy',
+  'cái bàn', 'cái ghế', 'cái giường', 'cái tủ lạnh', 'cái quạt', 'cái đèn', 'cái ô', 'cái nón', 'đôi giày', 'cái áo', 'cái kính', 'đồng hồ', 'cái chìa khóa', 'cái kéo', 'cái bút', 'quyển sách', 'cái cặp', 'điện thoại', 'máy tính', 'tai nghe', 'máy ảnh', 'cái gương', 'cái chổi', 'cái xô', 'cái nồi', 'cái chén', 'đôi đũa', 'cái thìa', 'bàn chải', 'xà phòng',
+  'xe đạp', 'xe máy', 'ô tô', 'xe buýt', 'máy bay', 'tàu hỏa', 'tàu thủy', 'xe tải', 'khinh khí cầu', 'tên lửa', 'ngôi nhà', 'cái cầu', 'ngọn hải đăng', 'tòa lâu đài', 'cái lều', 'ngọn núi', 'cái cây', 'bông hoa', 'mặt trời', 'mặt trăng', 'ngôi sao', 'đám mây', 'cầu vồng', 'bão tuyết', 'con sóng', 'ngọn lửa', 'cơn mưa', 'núi lửa',
+  'đánh răng', 'ngủ trưa', 'nấu ăn', 'chơi game', 'đá bóng', 'bơi lội', 'nhảy dây', 'câu cá', 'chụp ảnh', 'gọi video', 'ôm nhau', 'hôn má', 'cầm tay', 'xem phim', 'đi dạo', 'tập yoga', 'hát karaoke', 'đọc sách', 'tưới cây', 'giặt đồ',
+  'trái tim', 'bó hoa hồng', 'chiếc nhẫn', 'hộp quà', 'thiệp sinh nhật', 'bức thư tình', 'pháo hoa', 'bóng bay', 'cây thông noel', 'ông già noel', 'lồng đèn', 'cành đào', 'hà nội', 'đà lạt', 'biển', 'sân bay'];
+export function pickWords(n, rnd = Math.random, used = new Set()) {
+  let pool = WORDS.filter(w => !used.has(w)); if (pool.length < n) pool = WORDS.slice();
+  const out = []; while (out.length < n) out.push(pool.splice(Math.min(pool.length - 1, Math.floor(rnd() * pool.length)), 1)[0]);
+  return out;
+}
+export const normalizeGuess = s => String(s || '').toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '');
+export function maskWord(word, revealed = []) {
+  return [...word].map((ch, i) => ch === ' ' ? ' ' : revealed.includes(i) ? ch : '_').join('');
+}
+export const scoreGuess = (left, total) => Math.round(50 + 50 * Math.max(0, Math.min(1, left / total)));

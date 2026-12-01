@@ -36,7 +36,16 @@ async function photos() {
     return urls.filter(Boolean);
   } catch (e) { return [] }
 }
-const api = { demo: DEMO, me: ME, partner: PA, ctx, best, saveBest, toast, photos, exit: () => exitGame() };
+/* kênh realtime của trò hai người: một sự kiện 'g' mang {ev,...}; demo dùng vòng lặp trong trang */
+function channel() {
+  const hs = [], deliver = p => hs.forEach(h => h(p));
+  if (DEMO) { let closed = false; return { send: p => setTimeout(() => { if (!closed) deliver(JSON.parse(JSON.stringify(p))) }, 0), on: fn => hs.push(fn), close: () => { closed = true } } }
+  const ch = C.featureChannel(ctx, 'guess');
+  ch.on('broadcast', { event: 'g' }, ({ payload }) => deliver(payload)); ch.subscribe();
+  return { send: p => ch.send({ type: 'broadcast', event: 'g', payload: p }), on: fn => hs.push(fn), close: () => { try { C.sb.removeChannel(ch) } catch (e) { } } };
+}
+const inviteP = () => DEMO ? toast('Đã rủ ' + PA.name + ' ♡') : C.invite(ctx, 'arcade', 'Vẽ & đoán');
+const api = { demo: DEMO, me: ME, partner: PA, ctx, best, saveBest, toast, photos, channel, invite: inviteP, exit: () => exitGame() };
 if (DEMO) window.__arcade = { api, id: '' };
 let cleanup = null;
 const demoQ = DEMO ? '&demo' : '';

@@ -70,3 +70,9 @@ Môi trường `tomortle` có setup script: tự tóm tắt ở 50% (`CLAUDE_AUT
 - `nav()` tới room.html: xe chạy ở trang cũ, chuyển trang khi xe đi nửa đường (0,5×loadMs), lưu `sessionStorage.carNav` {t,ms,ty,png}.
 - Script ở `<head>` của room.html dựng lại `#carLoad` ngay (xe tiếp nối nhờ animation-delay âm); `window.__carDone()` gọi sau khi `__room` sẵn sàng, chờ xe chạy đủ ms rồi mới mờ lớp phủ. Có timer an toàn 9 giây.
 - Đích không phải room.html (watch, call, booth...) vẫn chạy hết xe rồi mới chuyển.
+
+## Góc chơi (arcade.html)
+- `arcade.js` là khung: hub từ `GAMES` (arcade/logic.js), nạp `arcade/<id>.js` theo `?g=<id>`, mỗi mô-đun `export function start(root, api)` trả về hàm dọn. `?demo` chạy không cần Supabase (ctx giả, kỷ lục trong localStorage `demo-arcade-<id>`) và đặt hook test `window.__arcade` (`api`, `id`, `game`).
+- Kỷ lục: `shared_state` khoá `arcade-<userId>` = `{ [gameId]: số }`; `api.saveBest(key, value, lowerIsBetter)` trả true nếu phá kỷ lục. Thêm trò mới: thêm vào `GAMES`, tạo `arcade/<id>.js`, thêm vào `SHELL` của `sw.js`, viết case `arcade<Id>` trong `tests/smoke.mjs`.
+- Trò: puzzle (Xếp tranh, ảnh Album hoặc tranh canvas sẵn), fishing (sổ cá lưu `localStorage arcade-fish-<id>`), delivery (xe từ `car-<id>`/`cartype-<id>`, ảnh `cars/`), shop (giá từ market.js quầy f<=3), guess (Vẽ & đoán realtime qua `api.channel()`, giao thức sự kiện `g` {ev: hello|bye|round|word|mask|stroke|clear|guess|result}).
+- Nút ‹ của trang phụ (common.js `header`) về trang Nhà, chỉ về phòng chung khi đi từ phòng chung.

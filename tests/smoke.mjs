@@ -15,6 +15,40 @@ async function open(path, ctxOpts = {}, init, ready = () => window.__room) {
   return page;
 }
 const cases = {
+  async arcadeBackFlow() {
+    const p = await open('arcade.html?demo', {}, undefined, () => window.__arcade);
+    for (const id of ['puzzle', 'fishing', 'delivery', 'shop', 'guess']) {
+      await p.click(`[data-game=${id}]`); await p.waitForFunction(i => window.__arcade.id === i && window.__arcade.game, id, { timeout: 4000 });
+      await p.click('#abBack'); await p.waitForSelector('[data-game]', { timeout: 3000 });
+      assert(!p.url().includes('g='), 'nút ‹ phải về hub: ' + p.url());
+      assert.equal(await p.evaluate(() => window.__arcade.game || null), null, id + ': phải dọn game khi thoát');
+    }
+    assert.equal(await p.evaluate(() => document.querySelector('.hback').getAttribute('href')), './', 'nút ‹ Nhà phải về trang chủ, không vào phòng chung');
+  },
+  async arcadeGuess() {
+    const p = await open('arcade.html?g=guess&demo', {}, undefined, () => window.__arcade && window.__arcade.id === 'guess' && window.__arcade.game);
+    const tap = sel => p.$eval(sel, e => e.click()); // nút nằm dưới lớp nhắc cài app nên bấm bằng DOM
+    await p.waitForFunction(() => document.querySelector('#gStart') && !document.querySelector('#gStart').disabled, null, { timeout: 4000 }); // demo: đối phương coi như có mặt
+    await p.evaluate(() => { window.__g = window.__arcade.game });
+    await tap('#gStart');
+    assert.equal(await p.evaluate(() => document.querySelectorAll('#agame [data-word]').length), 3, 'phải có 3 từ để chọn');
+    await tap('#agame [data-word="0"]');
+    await p.waitForSelector('#gCanvas'); assert(await p.evaluate(() => !!document.querySelector('#gTime')), 'thiếu đồng hồ');
+    await p.evaluate(() => window.__g.draw());
+    assert(await p.evaluate(() => window.__g.sent().some(m => m.ev === 'stroke')), 'nét vẽ phải được gửi sang máy kia');
+    const w = await p.evaluate(() => window.__g.word());
+    await p.evaluate(() => window.__g.guessAs('zzzz sai'));
+    assert(!(await p.evaluate(() => document.body.innerText.includes('Đoán đúng'))), 'đoán sai không được báo đúng');
+    await p.evaluate(t => window.__g.guessAs(t), w.toUpperCase());
+    await p.waitForFunction(() => document.body.innerText.includes('Đoán đúng'), null, { timeout: 3000 });
+    assert.equal(await p.evaluate(() => window.__arcade.api.best('guess')), 1, 'chuỗi đúng phải được lưu');
+    await p.evaluate(() => window.__g.partnerLeft());
+    await p.waitForFunction(() => document.body.innerText.includes('đã rời') && document.querySelector('#gStart'), null, { timeout: 3000 });
+    await p.evaluate(() => window.__arcade.api.exit()); await p.waitForTimeout(300);
+    assert.equal(await p.evaluate(() => window.__arcade.game), null, 'thoát phải dọn game');
+    assert.equal(await p.evaluate(() => window.__g.closed()), true, 'thoát phải đóng kênh');
+    assert.equal(await p.evaluate(() => window.__g.timers()), 0, 'còn timer sau khi thoát');
+  },
   async arcadeShop() {
     const p = await open('arcade.html?g=shop&demo', {}, undefined, () => window.__arcade && window.__arcade.id === 'shop' && window.__arcade.game);
     assert((await p.evaluate(() => [...document.querySelectorAll('#agame .sIc')].every(e => e.innerHTML.trim().length > 0))), 'icon món trống');
