@@ -41,3 +41,7 @@ assert.equal(carSvgInner('e53935'), carSvgInner('e53935', 'sedan'), 'mặc đị
 for (const [n, t] of [['Velox GT Coupe Đỏ', 'sport'], ['Zoomy Scooter 125 Đỏ', 'moto'], ['Aurelia Royal SUV Đen', 'suv'], ['Aurelia S Class Đen', 'limo'], ['Sunny City 1.5 Trắng', 'sedan'], ['Sunny Off-road 4x4 Rally Edition', 'suv'], ['Volta E1 Mini Xanh', 'ev'], ['Xe lạ', 'sedan']]) assert.equal(carTypeOf(n), t, n);
 for (const p of MD.ALL.filter(p => /^car:/.test(p.w || ''))) assert(p.e.endsWith('/' + carTypeOf(p.n)), 'icon thiếu kiểu xe: ' + p.n + ' ' + p.e);
 console.log('car types ok');
+// --- nhãn "người ấy đang ở đâu" cho mọi phòng ---
+const src = readFileSync(new URL('../room.html', import.meta.url), 'utf8');
+for (const k of ['room-living', 'room-bath', 'room-office', 'room-garage', 'room-spa', 'room-mall6', 'room-mall7']) assert(src.includes("'" + k + "':'đang"), 'thiếu nhãn trạng thái ' + k);
+console.log('status labels ok');
