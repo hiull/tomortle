@@ -154,6 +154,7 @@ const cases = {
     const g = await open('room.html?r=garage&demo', {}, () => localStorage.removeItem('car-x'));
     const gi = await g.evaluate(() => window.__dbg.items());
     assert(gi.includes('carpark') && gi.includes('washbucket'), 'gara thiếu đồ: ' + gi);
+    await g.waitForFunction(() => window.__dbg.carImgOk(), null, { timeout: 5000 }); // xe ở gara phải vẽ được ngay cả khi market.js không được nạp
     await g.evaluate(() => window.__dbg.washCar());
     assert((await g.evaluate(() => document.querySelector('#toast')?.innerText || '')).includes('Xe sạch bóng'), 'rửa xe không có toast');
   },
@@ -161,6 +162,20 @@ const cases = {
     const p = await open('room.html?demo');
     const m = await p.evaluate(() => window.__dbg.mapRooms());
     for (const k of ['room', 'living', 'kitchen', 'bath', 'office', 'spa', 'balcony', 'garage', 'market', 'mall', 'mall7', 'resto']) assert(m.includes(k), 'bản đồ thiếu ' + k + ': ' + m);
+  },
+  async carTypes() {
+    const init = () => { localStorage.setItem('car-x', '#1e88e5'); };
+    const p = await open('room.html?r=kitchen&demo&loadms=1200');
+    const id = await p.evaluate(() => window.__dbg.id());
+    await p.evaluate(id => { localStorage.setItem('demo-closet', JSON.stringify({ [id]: [{ n: 'Zoomy Scooter 125 Xanh', e: '@car/1e88e5/1e88e5/moto', w: 'car:#1e88e5:Zoomy Scooter 125' }] })); localStorage.setItem('car-' + id, '#1e88e5'); localStorage.setItem('cartype-' + id, 'moto'); }, id);
+    await p.evaluate(() => window.__dbg.nav('room.html?r=mall7&demo&loadms=1200'));
+    await p.waitForTimeout(300);
+    assert.equal(await p.evaluate(() => document.querySelector('#carLoad .cl-car')?.dataset.t), 'moto', 'loading không dùng kiểu xe đã chọn');
+    const q = await open('room.html?r=mall7&demo');
+    await q.evaluate(() => { window.__dbg.shop('carsport'); window.__dbg.cash(1e13); });
+    await q.click('#shopG button'); await q.evaluate(() => window.__dbg.pay());
+    await q.waitForFunction(() => Object.keys(localStorage).some(k => k.startsWith('cartype-')), null, { timeout: 15000 });
+    assert.equal(await q.evaluate(() => localStorage.getItem(Object.keys(localStorage).find(k => k.startsWith('cartype-')))), 'sport', 'mua xe Velox phải ra kiểu sport');
   },
   async mall6StillOpens() {
     const p = await open('room.html?r=mall6&demo');

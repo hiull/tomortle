@@ -76,10 +76,11 @@ export const NICHE = {
   caracc: [['🛞', 'Mâm xe rèn Carbon HRE', 380000000], ['🪑', 'Ghế da Nappa bọc thủ công', 85000000], ['🔊', 'Hệ thống âm thanh Bang & Olufsen 3D', 120000000], ['🎨', 'Sơn Chrome đổi màu theo ánh sáng', 250000000], ['🛡️', 'Gói chống đạn cấp B6', 1500000000], ['📡', 'Radar chống tên trộm vệ tinh', 24000000]],
 };
 
+import { carTypeOf } from './car.js';
 // Xe niche/xa xỉ cũng là xe thật: có icon @car và w 'car:#màu:tên' để vào kho đồ và dùng cho màn hình loading.
 const CAR_HEX = ['e53935', '1e88e5', 'fafafa', '212121', 'fdd835', '43a047', '8e24aa', 'c9a227'];
 for (const k of ['carcheap', 'carlux', 'carsport', 'carev', 'moto'])
-  NICHE[k] = NICHE[k].map(([, n, pr], i) => { const h = CAR_HEX[(i + k.length) % CAR_HEX.length]; return [`@car/${h}/${h}`, n, pr, '', `car:#${h}:${n}`]; });
+  NICHE[k] = NICHE[k].map(([, n, pr], i) => { const h = CAR_HEX[(i + k.length) % CAR_HEX.length]; return [`@car/${h}/${h}/${carTypeOf(n)}`, n, pr, '', `car:#${h}:${n}`]; });
 
 // Món nhà hàng niche & xa xỉ (gộp vào RESTO_MENU trong market.js).
 export const RESTO_NICHE = {

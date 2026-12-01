@@ -293,12 +293,13 @@ h4.sub{margin:12px 0 4px;font-size:13px;color:var(--muted);text-transform:upperc
 @keyframes scfade{from{opacity:0}to{opacity:1}}
 #carLoad{position:fixed;inset:0;z-index:99999;background:linear-gradient(#bfe3ff,#e8f6ff 55%,#7a8a99 55%);overflow:hidden;animation:scfade .2s}
 #carLoad .cl-road{position:absolute;left:0;right:0;top:55%;bottom:0;background:repeating-linear-gradient(90deg,#fff 0 40px,transparent 40px 90px) 0 62%/180px 5px repeat-x,#59636e;animation:clroad .5s linear infinite}
-#carLoad .cl-car{position:absolute;top:calc(55% - 70px);left:0;width:140px;animation:cldrive var(--ms,1200ms) ease-in forwards}
+#carLoad .cl-car{position:absolute;top:calc(55% - var(--w,140px)*.5);left:0;width:var(--w,140px);animation:cldrive var(--ms,1200ms) ease-in forwards}
+#carLoad .cl-car[data-t=moto]{--w:92px}#carLoad .cl-car[data-t=suv],#carLoad .cl-car[data-t=ev],#carLoad .cl-car[data-t=sport]{--w:150px}#carLoad .cl-car[data-t=limo]{--w:190px}
 #carLoad .cl-car svg{width:100%;display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
 #carLoad .cl-t{position:absolute;top:30%;left:0;right:0;text-align:center;font-weight:800;font-size:20px;color:#2a6f97}
 @keyframes cldrive{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 20px))}}
 @keyframes clroad{to{background-position:-180px 62%,0 0}}
-@media (prefers-reduced-motion:reduce){#carLoad .cl-car,#carLoad .cl-road{animation:none}#carLoad .cl-car{left:calc(50% - 70px)}}
+@media (prefers-reduced-motion:reduce){#carLoad .cl-car,#carLoad .cl-road{animation:none}#carLoad .cl-car{left:calc(50% - var(--w,140px)*.5)}}
 .btn.nty{background:#2b1d3a;color:#ffd6f0;border-color:#2b1d3a}
 .ntyl{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:56vh;overflow:auto}.ntyl button{position:relative;display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 10px;cursor:pointer;color:var(--ink);font-weight:800;font-size:13px}.ntyl button b{font-size:24px}.ntyl button small{display:block;font-weight:600;color:var(--muted);font-size:11px}.ntyl button i{position:absolute;top:4px;right:6px;font-style:normal;font-size:11px;color:#e0457b}.ntyl button.cd{opacity:.6}
 .closet{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;max-height:30vh;overflow:auto}.closet button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink)}.closet button small{font-size:10px;line-height:1.15;text-align:center;max-height:24px;overflow:hidden}.closet button.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;background:#fff0f6}.closet button.col{opacity:.65}
@@ -423,7 +424,7 @@ h4.sub{margin:12px 0 4px;font-size:13px;color:var(--muted);text-transform:upperc
 
 <div id="toast"></div><div class="fx" id="fx"></div>
 <script type="module">
-import {carIconSvg} from './car.js';
+import {carIconSvg,carTypeOf} from './car.js';
 const DEMO=new URLSearchParams(location.search).has('demo');
 const KIND=({balcony:'balcony',market:'market',market2:'market2',market3:'market3',mall:'mall',mall2:'mall2',mall3:'mall3',mall4:'mall4',mall5:'mall5',mall6:'mall6',mall7:'mall7',kitchen:'kitchen',spa:'spa',living:'living',bath:'bath',office:'office',garage:'garage',resto:'resto',resto2:'resto2'})[new URLSearchParams(location.search).get('r')]||'room';const RK=KIND==='room'?'room':'room-'+KIND;const PAGE=RK;const UNLOCK=0; // ban công đã mở cho cả hai
 // Nhà = các phòng có thanh tab chung; chuyển giữa chúng không hiện xe chạy
@@ -940,7 +941,7 @@ function drawItem(it){
  switch(it.t){
  case'bed':parts(it,[[0,1,.86,1,0,44,shade(WOOD,.15)],[0,1,0,.86,0,14,'#e8c9a9',.5,.45],[.03,.97,.03,.84,14,8,'#fffaf5',.5,.45],[.07,.47,.62,.82,22,5,'#ffffff',.5,.45],[.53,.93,.62,.82,22,5,'#ffffff',.5,.45],[.03,.97,.02,.56,22,3,c,.5,.45],[.03,.97,.5,.58,22,4,shade(c,.35),.5,.45]]);
   if(frontVis(it)){const q=[lp3(it,.05,1,40),lp3(it,.95,1,40)];}break;
- case'carpark':{parts(it,[[0,1,0,1,0,3,'#aab3bd'],[.04,.96,.04,.96,3,1,'#c9d1d9',.5,.5]]);const m=lp3(it,.5,.5,8),hx=(()=>{try{return(localStorage.getItem('car-'+ME)||'#e53935').replace('#','')}catch(e){return'e53935'}})();emj('@car/'+hx+'/'+hx,m[0],m[1]-14,86);break}
+ case'carpark':{parts(it,[[0,1,0,1,0,3,'#aab3bd'],[.04,.96,.04,.96,3,1,'#c9d1d9',.5,.5]]);const m=lp3(it,.5,.5,8);const cp=carPref(),im=carImg(cp.c,cp.t);if(im.complete&&im.naturalWidth)g.drawImage(im,m[0]-52,m[1]-66,104,104);break}
  case'washbucket':{parts(it,[[.2,.8,.2,.8,0,18,c]]);const q=lp3(it,.5,.5,20);ell(q[0],q[1],9,4,'#e1f5fe');circ(q[0]-3,q[1]-3,3,'rgba(255,255,255,.92)');circ(q[0]+3,q[1]-4,2.4,'rgba(255,255,255,.92)');break}
  case'bathtub':{parts(it,[[0,1,.08,.92,0,24,'#fafcfd'],[.07,.93,.17,.83,24,3,'#bfe6f5',.5,.5]]);for(const[a,b,r]of[[.25,.4,5],[.5,.6,6],[.7,.35,5],[.4,.72,4]]){const q=lp3(it,a,b,28);circ(q[0],q[1],r,'rgba(255,255,255,.92)')}break}
  case'sofa':parts(it,[[0,1,.72,1,0,40,shade(c,-.04)],[0,.12,0,.72,0,25,c],[.88,1,0,.72,0,25,c],[.12,.88,0,.72,0,12,shade(c,.08)],[.13,.49,.02,.7,12,5,shade(c,.2)],[.51,.87,.02,.7,12,5,shade(c,.2)]]);
@@ -1376,7 +1377,7 @@ function drawProj(){for(let i=PROJ.length-1;i>=0;i--){const p=PROJ[i],T=THROWS[p
 
 /* ================= scene compose ================= */
 let HITS=[],OVER=[];
-if(DEMO)window.__npcSay=(i,t)=>NPCS[i]&&npcSay(NPCS[i],t);if(DEMO)window.__dbg={auto:()=>({auto:me.auto,hidden:document.hidden,editing,modal:!!document.querySelector('.modal.on'),ctxm:!!document.querySelector('.ctxm'),idle:Math.round(NOW-lastInput),err:window.__autoErr||null}),amb:()=>AMB&&{key:AMB.key,n:AMB.nodes.length,ac:AC&&AC.state},wx:k=>{WX_AUTO=false;WX={k,t:wxTemp(Date.now(),k)};$("#wxChip").textContent=WXT[k][0]+" "+WX.t+"°"},free:()=>freeTiles(),nav:u=>nav(u),bag:async()=>{await openBag()},mapRooms:()=>MAP_ROOMS.map(r=>r[0]),washCar:()=>washCar(),bathe:()=>bathe(),av:()=>UM.av,items:()=>R.items.map(i=>i.t),avatar:async()=>{await openAvatar()},roles:()=>NPCS.map(n=>n.role),id:()=>ME,shop:k=>openShop(k),cash:n=>{MK.budget=n;drawMk()},pay:()=>{checkout()},scr:(x,y)=>{const r=cv.getBoundingClientRect(),[a,b]=iso(x+.5,y+.5);return[r.x+a*r.width/W,r.y+b*r.width/W]},me:()=>[me.x,me.y,me.path.length],reach:(x,y)=>!!bfs(me.x,me.y,(a,b)=>a===x&&b===y),close:()=>closeMenu(),hit:(x,y)=>{const r=cv.getBoundingClientRect(),h=pickAt((x-r.x)*W/r.width,(y-r.y)*W/r.width);return h?h.kind+":"+(h.ref?.t||h.ref?.name||h.ref?.id||""):null}};
+if(DEMO)window.__npcSay=(i,t)=>NPCS[i]&&npcSay(NPCS[i],t);if(DEMO)window.__dbg={auto:()=>({auto:me.auto,hidden:document.hidden,editing,modal:!!document.querySelector('.modal.on'),ctxm:!!document.querySelector('.ctxm'),idle:Math.round(NOW-lastInput),err:window.__autoErr||null}),amb:()=>AMB&&{key:AMB.key,n:AMB.nodes.length,ac:AC&&AC.state},wx:k=>{WX_AUTO=false;WX={k,t:wxTemp(Date.now(),k)};$("#wxChip").textContent=WXT[k][0]+" "+WX.t+"°"},free:()=>freeTiles(),nav:u=>nav(u),bag:async()=>{await openBag()},carImgOk:()=>{const p=carPref(),im=carImg(p.c,p.t);return im.complete&&im.naturalWidth>0},mapRooms:()=>MAP_ROOMS.map(r=>r[0]),washCar:()=>washCar(),bathe:()=>bathe(),av:()=>UM.av,items:()=>R.items.map(i=>i.t),avatar:async()=>{await openAvatar()},roles:()=>NPCS.map(n=>n.role),id:()=>ME,shop:k=>openShop(k),cash:n=>{MK.budget=n;drawMk()},pay:()=>{checkout()},scr:(x,y)=>{const r=cv.getBoundingClientRect(),[a,b]=iso(x+.5,y+.5);return[r.x+a*r.width/W,r.y+b*r.width/W]},me:()=>[me.x,me.y,me.path.length],reach:(x,y)=>!!bfs(me.x,me.y,(a,b)=>a===x&&b===y),close:()=>closeMenu(),hit:(x,y)=>{const r=cv.getBoundingClientRect(),h=pickAt((x-r.x)*W/r.width,(y-r.y)*W/r.width);return h?h.kind+":"+(h.ref?.t||h.ref?.name||h.ref?.id||""):null}};
 if(DEMO)window.__meScreen=()=>{const r=cv.getBoundingClientRect(),[x,y]=charScreen(me);return[r.x+x*r.width/W,r.y+y*r.width/W]};
 function charScreen(c){const z=c.pose==='sit'?16:c.pose==='lie'?24:0;return iso(c.x,c.y,z)}
 function itemKey(it){const f=fp(it);return f.x+f.y+f.w+f.d-1}
@@ -1523,10 +1524,13 @@ function menu(sx,sy,title,sub,btns){closeMenu();const born=Date.now();vib(8);con
  wrap.append(el);menuEl=el;const wr=wrap.getBoundingClientRect(),w=el.offsetWidth,hh=el.offsetHeight;let x=r.left-wr.left+sx*k,y=r.top-wr.top+sy*k;x=Math.max(w/2+6,Math.min(wr.width-w/2-6,x));y=Math.max(hh+6,Math.min(wr.height-6,y));el.style.left=x+'px';el.style.top=y+'px'}
 let NAVING=false;
 const loadMs=()=>{const q=new URLSearchParams(location.search).get('loadms'),ms=DEMO?(+q||0):1200;return matchMedia('(prefers-reduced-motion: reduce)').matches?Math.min(ms,300):ms};
-function showCarLoading(ms){if(!ms||document.getElementById('carLoad'))return;let col='#e53935';try{col=localStorage.getItem('car-'+ME)||col}catch(e){}
- const d=document.createElement('div');d.id='carLoad';d.style.setProperty('--ms',ms+'ms');d.innerHTML=`<div class="cl-road"></div><div class="cl-car">${carIconSvg(col)}</div><div class="cl-t">🚗 Đang đến nơi…</div>`;document.body.appendChild(d);
+function showCarLoading(ms){if(!ms||document.getElementById('carLoad'))return;const cp=carPref();
+ const d=document.createElement('div');d.id='carLoad';d.style.setProperty('--ms',ms+'ms');d.innerHTML=`<div class="cl-road"></div><div class="cl-car" data-t="${cp.t}">${carIconSvg(cp.c,cp.t)}</div><div class="cl-t">🚗 Đang đến nơi…</div>`;document.body.appendChild(d);
  try{ac();noise(.9,.07,260,'lowpass');tone(70,ms/1000,'sawtooth',.03);tone(110,ms/1000,'sawtooth',.02,.1)}catch(e){}}
-async function syncCarColor(){try{const cl=await loadS('closet',{})||{},cs=(cl[ME]||[]).map(wearOf).filter(w=>/^car:#[0-9a-f]{6}/i.test(w)).map(w=>w.slice(4,11)),cur=localStorage.getItem('car-'+ME);if(!cs.length)localStorage.removeItem('car-'+ME);else if(!cs.includes(cur))localStorage['car-'+ME]=cs[cs.length-1]}catch(e){}}
+function carImg(c,t){const C=carImg.C||(carImg.C={}),k=c+t;if(!C[k]){const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(carIconSvg(c,t));C[k]=im}return C[k]} // không phụ thuộc market.js (gara không nạp nó)
+function carPref(){let c='#e53935',t='sedan';try{c=localStorage.getItem('car-'+ME)||c;t=localStorage.getItem('cartype-'+ME)||t}catch(e){}return{c,t}}
+function setCarPref(w){try{localStorage['car-'+ME]=w.slice(4,11);localStorage['cartype-'+ME]=carTypeOf(w.slice(12))}catch(e){}}
+async function syncCarColor(){try{const cl=await loadS('closet',{})||{},cs=(cl[ME]||[]).map(wearOf).filter(w=>/^car:#[0-9a-f]{6}/i.test(w)),cp=carPref(),typeOf=w=>carTypeOf(w.slice(12));if(!cs.length){localStorage.removeItem('car-'+ME);localStorage.removeItem('cartype-'+ME)}else setCarPref(cs.find(w=>w.slice(4,11)===cp.c&&typeOf(w)===cp.t)||cs.find(w=>w.slice(4,11)===cp.c)||cs[cs.length-1])}catch(e){}}
 syncCarColor();
 window.addEventListener('pageshow',e=>{if(e.persisted){NAVING=false;const c=document.getElementById('carLoad');if(c)c.parentNode.removeChild(c)}});
 function nav(url){if(NAVING)return;NAVING=true;UM.pos={x:me.x,y:me.y};saveS(UK(ME),UM);const quick=homeKind(location.href)!==null&&homeKind(url)!==null,ms=quick?0:loadMs();showCarLoading(ms);setTimeout(()=>location.href=url,ms||(DEMO?0:150))}
@@ -1980,7 +1984,7 @@ $('#bagL').onclick=async e=>{const L=bagGroups()[BAGT];const u=e.target.closest(
    else if(cf==='body'){noise(1.6,.08,1200,'bandpass');burst(me,'🫧',10);setAv({freshT:Date.now()+2*H});toast(`🛁 Tắm với ${x.n}, người thơm tho sạch sẽ 2 tiếng 🫧`)}
    else if(cf==='teeth'){noise(1.2,.06,3000,'bandpass');burst(me,'✨',4);setAv({teethT:Date.now()+H});toast('🪥 Răng trắng sáng, cười tươi 1 tiếng 😁')}
    else{for(let k=0;k<4;k++)noise(.05,.18,900,'lowpass',k*.16);setAv({glow:Date.now()+H});burst(me,'✨',6);toast(`✨ Đã dùng ${x.n}, da căng bóng 1 tiếng`)}}
-  else if(x.w&&/^car:/.test(x.w)){try{localStorage['car-'+ME]=x.w.slice(4,11)}catch(e){}sfx.pop();toast(`🚗 Đã chọn ${x.n} làm xe của bạn, hiện khi đổi phòng`)}
+  else if(x.w&&/^car:/.test(x.w)){setCarPref(x.w);sfx.pop();toast(`🚗 Đã chọn ${x.n} làm xe của bạn, hiện khi đổi phòng`)}
   else if(x.w&&/^phone/.test(x.w)){AVD=Object.assign({},UM.av||avOf(ME));wearOn(x.w,true);setAv(AVD);$('#mBag').classList.remove('on');openPhone()}
   else if(x.w){AVD=Object.assign({},UM.av||avOf(ME));const on=!isWorn(x.w);wearOn(x.w,on);setAv(AVD);const mk=on&&MK_FX[x.w.split(':')[0]];
    if(mk){peekModal(1900);mkFx(me,x.w,x.e);send('mkup',{w:x.w,e:x.e})}else{burst(me,on?'✨':'👋',5);sfx.pop()}toast(on?`Đã ${/^scent/.test(x.w)?'xịt':/^(lip|blush|eye|lash|base|nail|contour|hl|brow|liner|gloss|lens|freck|glit)/.test(x.w)?'dùng':'mặc'} ${x.n} 💗`:`Đã tháo ${x.n}`)}
@@ -2473,7 +2477,7 @@ function drawPreview(){const old=g;g=pg;pg.setTransform(1,0,0,1,0,0);pg.clearRec
 function buildAvOpts(){$('#avOpts').innerHTML=AVO.map(o=>`<h4 class="sub">${o.n}</h4>`+(o.type==='col'?`<div class="sw" data-k="${o.k}">${o.v.map(c=>`<button data-v="${c}" style="background:${c}" class="${AVD[o.k]===c?'on':''}"></button>`).join('')}</div>`:`<div class="chips" data-k="${o.k}">${Object.entries(o.v).map(([k,v])=>`<button data-v="${k}" class="${AVD[o.k]===k?'on':''}">${v}</button>`).join('')}</div>`)).join('')}
 $('#avOpts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentElement.dataset.k;AVD[k]=b.dataset.v;buildAvOpts()};
 let CLOSET={};
-async function stockCloset(items){try{const c=Object.assign({},await loadS('closet',{}));for(const i of items){const a=MD&&MD.ALL.find(x=>x.n===i.n);const who=i.by||ME;if(a&&/^car:#[0-9a-f]{6}/i.test(a.w||'')&&who===ME)try{localStorage['car-'+ME]=a.w.slice(4,11)}catch(e){}c[who]=c[who]||[];for(let q=0;q<i.q;q++)c[who].push({n:i.n,e:i.e,w:(a&&a.w)||'',at:Date.now()})}await saveS('closet',c);CLOSET=c;
+async function stockCloset(items){try{const c=Object.assign({},await loadS('closet',{}));for(const i of items){const a=MD&&MD.ALL.find(x=>x.n===i.n);const who=i.by||ME;if(a&&/^car:#[0-9a-f]{6}/i.test(a.w||'')&&who===ME)setCarPref(a.w);c[who]=c[who]||[];for(let q=0;q<i.q;q++)c[who].push({n:i.n,e:i.e,w:(a&&a.w)||'',at:Date.now()})}await saveS('closet',c);CLOSET=c;
  const mine=items.filter(i=>(i.by||ME)===ME).length;if(items.every(i=>{const a=MD&&MD.ALL.find(x=>x.n===i.n);return a&&/^car:/.test(a.w||'')})){toast(mine?'🚗 Xe đã vào kho đồ của bạn · chọn xe ở 🎒 mục Khác':'🚗 Xe đã vào kho đồ của người ấy','🎒 Mở túi',openBag);return}toast(mine?'Đồ đã vào tủ đồ của bạn 👜 · ra 🪞 phòng thử đồ hoặc Thay đồ để mặc':'Đồ đã vào tủ đồ của người ấy 👜','👗 Mặc thử',openAvatar)}catch(e){console.warn(e)}}
 // áp một món lên nhân vật: son/má/nước hoa/áo/quần/phụ kiện/túi; bấm lại món đang mặc để tháo
 function wearOn(w,on){const[k,a,b]=w.split(':');if(WEAR_KEYS.includes(k)){AVD[k]=on?a:'';if(k==='phone')AVD.phoneN=on?(b||'Điện thoại'):''}else if(k==='top'){if(on){AVD.top=a;AVD.tc=b}else{AVD.top='tee';AVD.tc='#ffffff'}}else if(k==='bot'){if(on){AVD.bot=a;AVD.bc=b}else{AVD.bot='pants';AVD.bc='#3d5a80'}}else if(k==='acc'){AVD.acc=on?a:'none'}}

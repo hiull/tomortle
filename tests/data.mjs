@@ -33,3 +33,11 @@ const byName = n => MD.ALL.find(p => p.n === n);
 for (const [n, re] of [["Chanel N°5 L'Eau Parfum 200ml", /^scent:#/], ['Creed Aventus 100ml', /^scent:#/], ['YSL Rouge Pur Couture The Slim Set', /^lip:#/], ['Dior Rouge Dior Forever Mini Set', /^lip:#/]]) assert(re.test(byName(n)?.w || ''), 'thiếu hiệu ứng w cho ' + n);
 assert.equal((readFileSync(new URL('../room.html', import.meta.url), 'utf8').match(/location\.href\s*=/g) || []).length, 1, 'còn location.href ngoài nav()');
 console.log('audit ok');
+// --- nhiều kiểu xe ---
+import { carSvgInner, carTypeOf } from '../car.js';
+const TYPES = ['sedan', 'suv', 'sport', 'limo', 'ev', 'moto'];
+assert.equal(new Set(TYPES.map(t => carSvgInner('e53935', t))).size, 6, '6 kiểu xe phải khác nhau');
+assert.equal(carSvgInner('e53935'), carSvgInner('e53935', 'sedan'), 'mặc định là sedan');
+for (const [n, t] of [['Velox GT Coupe Đỏ', 'sport'], ['Zoomy Scooter 125 Đỏ', 'moto'], ['Aurelia Royal SUV Đen', 'suv'], ['Aurelia S Class Đen', 'limo'], ['Sunny City 1.5 Trắng', 'sedan'], ['Sunny Off-road 4x4 Rally Edition', 'suv'], ['Volta E1 Mini Xanh', 'ev'], ['Xe lạ', 'sedan']]) assert.equal(carTypeOf(n), t, n);
+for (const p of MD.ALL.filter(p => /^car:/.test(p.w || ''))) assert(p.e.endsWith('/' + carTypeOf(p.n)), 'icon thiếu kiểu xe: ' + p.n + ' ' + p.e);
+console.log('car types ok');
