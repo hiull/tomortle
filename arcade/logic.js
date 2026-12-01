@@ -19,3 +19,12 @@ export function fmtRecord(v, unit) {
   if (v == null) return '—';
   return String(+(+v).toFixed(1)).replace('.', ',') + ' ' + unit;
 }
+/* ---- Xếp tranh ---- */
+export const PUZZLE_SIZES = [3, 4, 5];
+export const isSolved = a => a.every((v, i) => v === i);
+export function swap(a, i, j) { const b = a.slice(); const t = b[i]; b[i] = b[j]; b[j] = t; return b }
+export function shuffleSolvable(n, rnd = Math.random) { // đổi chỗ 2 mảnh nên hoán vị nào cũng giải được
+  const a = Array.from({ length: n * n }, (_, i) => i);
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t }
+  return isSolved(a) ? swap(a, 0, 1) : a;
+}

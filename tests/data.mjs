@@ -73,3 +73,9 @@ assert.equal(new Set(GAMES.map(g => g.id)).size, GAMES.length, 'id game trùng')
 for (const id of ['caro', 'quiz', 'cards', 'draw', 'guess', 'puzzle', 'fishing', 'delivery', 'shop']) assert(GAMES.some(g => g.id === id), 'thiếu game ' + id);
 for (const g of GAMES.filter(g => g.group === 'duo' && g.id !== 'guess')) assert(g.href, g.id + ' thiếu href');
 console.log('arcade hub ok');
+// --- Xếp tranh ---
+import { shuffleSolvable, isSolved, swap, PUZZLE_SIZES } from '../arcade/logic.js';
+assert.deepEqual(PUZZLE_SIZES, [3, 4, 5]);
+for (const n of PUZZLE_SIZES) { let k = 7; const r = () => (k = (k * 9301 + 49297) % 233280) / 233280; const a = shuffleSolvable(n, r); assert.deepEqual([...a].sort((x, y) => x - y), Array.from({ length: n * n }, (_, i) => i)); assert.equal(isSolved(a), false); assert.equal(shuffleSolvable(n, () => 0).length, n * n); assert.equal(isSolved(shuffleSolvable(n, () => 0)), false, 'rnd=0 vẫn phải xáo') }
+assert.equal(isSolved([0, 1, 2, 3]), true); const o = [0, 1, 2]; assert.deepEqual(swap(o, 0, 2), [2, 1, 0]); assert.deepEqual(o, [0, 1, 2]);
+console.log('puzzle logic ok');

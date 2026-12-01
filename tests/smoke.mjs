@@ -15,6 +15,21 @@ async function open(path, ctxOpts = {}, init, ready = () => window.__room) {
   return page;
 }
 const cases = {
+  async arcadePuzzle() {
+    const p = await open('arcade.html?g=puzzle&demo', {}, undefined, () => window.__arcade && window.__arcade.id === 'puzzle');
+    await p.click('[data-size="3"]');
+    assert.equal(await p.evaluate(() => document.querySelectorAll('#agame [data-piece]').length), 9, 'số mảnh 3x3');
+    assert(await p.evaluate(() => [...document.querySelectorAll('#agame canvas')].every(c => c.width > 0)), 'canvas tranh trống');
+    const m0 = await p.evaluate(() => window.__arcade.game.moves());
+    await p.click('#agame [data-piece="0"]'); await p.click('#agame [data-piece="1"]');
+    assert.equal(await p.evaluate(() => window.__arcade.game.moves()), m0 + 1, 'chạm 2 mảnh phải tăng lượt');
+    await p.evaluate(() => window.__arcade.game.solve());
+    assert(await p.evaluate(() => document.body.innerText.includes('Xong rồi')), 'thiếu màn thắng');
+    const b = await p.evaluate(() => window.__arcade.api.best('puzzle3'));
+    assert(typeof b === 'number' && b >= 0, 'chưa lưu kỷ lục: ' + b);
+    await p.evaluate(() => window.__arcade.api.exit()); await p.waitForTimeout(300);
+    assert.equal(await p.evaluate(() => window.__arcade.game), null, 'thoát phải dọn game');
+  },
   async arcadeHub() {
     const p = await open('arcade.html?demo', {}, undefined, () => window.__arcade);
     const txt = await p.evaluate(() => document.body.innerText);
