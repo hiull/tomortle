@@ -15,6 +15,27 @@ async function open(path, ctxOpts = {}, init, ready = () => window.__room) {
   return page;
 }
 const cases = {
+  async arcadeDelivery() {
+    const ready = () => window.__arcade && window.__arcade.id === 'delivery' && window.__arcade.game;
+    const a = await open('arcade.html?g=delivery&demo', {}, () => { localStorage.setItem('car-demo-a', '#1e88e5'); localStorage.setItem('cartype-demo-a', 'sport'); }, ready);
+    assert((await a.evaluate(() => document.querySelector('#dCar')?.src || '')).endsWith('cars/sport-1e88e5.png'), 'sai ảnh xe đã chọn');
+    const b = await open('arcade.html?g=delivery&demo', {}, undefined, ready);
+    assert((await b.evaluate(() => document.querySelector('#dCar')?.src || '')).endsWith('cars/sedan-e53935.png'), 'mặc định phải là sedan đỏ');
+    const c = await open('arcade.html?g=delivery&demo', {}, () => { localStorage.setItem('car-demo-a', 'zzz'); localStorage.setItem('cartype-demo-a', 'xyz'); }, ready);
+    assert(/cars\/sedan-[0-9a-f]{6}\.png$/.test(await c.evaluate(() => document.querySelector('#dCar')?.src || '')), 'dữ liệu xe hỏng phải rơi về sedan');
+    const l0 = await b.evaluate(() => window.__arcade.game.state().lane);
+    await b.keyboard.press('ArrowUp');
+    assert.equal(await b.evaluate(() => window.__arcade.game.state().lane), l0 - 1, 'phím lên phải đổi làn');
+    await b.evaluate(() => { const cv = document.querySelector('#dCanvas'); const r = cv.getBoundingClientRect(); const x = r.left + 50; cv.dispatchEvent(new PointerEvent('pointerdown', { clientX: x, clientY: r.top + 200, pointerId: 1, bubbles: true })); cv.dispatchEvent(new PointerEvent('pointerup', { clientX: x, clientY: r.top + 300, pointerId: 1, bubbles: true })); });
+    assert.equal(await b.evaluate(() => window.__arcade.game.state().lane), l0, 'vuốt xuống phải đổi làn xuống');
+    await b.evaluate(() => { const g = window.__arcade.game; for (let i = 0; i < 6000 && !g.state().over; i++) g.step(16) });
+    const s = await b.evaluate(() => window.__arcade.game.state());
+    assert(s.over && s.lives === 0, 'đứng yên phải thua: ' + JSON.stringify(s));
+    assert(await b.evaluate(() => document.body.innerText.includes('Hết giờ giao')), 'thiếu màn kết thúc');
+    assert.equal(await b.evaluate(() => document.scrollingElement.scrollTop), 0, 'trang không được cuộn');
+    await b.evaluate(() => window.__arcade.api.exit()); await b.waitForTimeout(300);
+    assert.equal(await b.evaluate(() => window.__arcade.game), null, 'thoát phải dọn game');
+  },
   async arcadeFishing() {
     const p = await open('arcade.html?g=fishing&demo', {}, undefined, () => window.__arcade && window.__arcade.id === 'fishing');
     await p.click('#fCast');

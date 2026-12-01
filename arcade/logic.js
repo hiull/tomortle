@@ -56,3 +56,15 @@ export function catchProgress(pos, zoneStart, zoneEnd, dt, p) { // thanh kéo: t
   const inside = pos >= zoneStart && pos <= zoneEnd;
   return Math.max(0, Math.min(1, p + (inside ? 0.35 : -0.25) * dt));
 }
+/* ---- Giao hàng ---- */
+export const moveLane = (lane, dir) => Math.max(0, Math.min(2, lane + dir));
+export const speedAt = d => Math.min(520, 220 + Math.max(0, d) * 0.06); // px/giây theo quãng đường (px)
+export function spawnRow(rnd, level) { // luôn chừa ít nhất 1 làn đi được
+  const row = ['', '', ''], ob = ['cone', 'cat', 'car'];
+  const n = rnd() < Math.min(.85, .35 + level * .03) ? 2 : 1; // số vật cản
+  const blocked = new Set(); while (blocked.size < n) blocked.add(Math.min(2, Math.floor(rnd() * 3)));
+  for (const i of blocked) row[i] = ob[Math.min(2, Math.floor(rnd() * 3))];
+  const free = [0, 1, 2].filter(i => !blocked.has(i));
+  if (rnd() < .55) row[free[Math.min(free.length - 1, Math.floor(rnd() * free.length))]] = 'parcel';
+  return row;
+}

@@ -90,3 +90,10 @@ assert(FISH.includes(rollFish(() => 0)) && FISH.includes(rollFish(() => 0.999999
 assert(catchProgress(.5, .4, .6, .1, .5) > .5); assert(catchProgress(.9, .4, .6, .1, .5) < .5);
 assert.equal(catchProgress(.5, .4, .6, 100, .5), 1); assert.equal(catchProgress(.9, .4, .6, 100, .5), 0);
 console.log('fishing logic ok');
+// --- Giao hàng ---
+import { moveLane, speedAt, spawnRow } from '../arcade/logic.js';
+assert.equal(moveLane(0, -1), 0); assert.equal(moveLane(2, 1), 2); assert.equal(moveLane(1, 1), 2); assert.equal(moveLane(1, -1), 0);
+assert.equal(speedAt(0), 220); assert.equal(speedAt(1e9), 520);
+{ let prev = 0; for (let d = 0; d <= 5000; d += 50) { const s = speedAt(d); assert(s >= prev, 'speedAt không đơn điệu'); prev = s } }
+{ let k = 11; const r = () => (k = (k * 9301 + 49297) % 233280) / 233280; for (let i = 0; i < 2000; i++) { const row = spawnRow(r, i % 21); assert.equal(row.length, 3); assert(row.some(c => c === '' || c === 'parcel'), 'hàng chặn cả 3 làn: ' + row); for (const c of row) assert(['', 'parcel', 'cone', 'cat', 'car'].includes(c)) } }
+console.log('delivery logic ok');
