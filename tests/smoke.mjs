@@ -157,6 +157,11 @@ const cases = {
     await g.evaluate(() => window.__dbg.washCar());
     assert((await g.evaluate(() => document.querySelector('#toast')?.innerText || '')).includes('Xe sạch bóng'), 'rửa xe không có toast');
   },
+  async mapRooms() {
+    const p = await open('room.html?demo');
+    const m = await p.evaluate(() => window.__dbg.mapRooms());
+    for (const k of ['room', 'living', 'kitchen', 'bath', 'office', 'spa', 'balcony', 'garage', 'market', 'mall', 'mall7', 'resto']) assert(m.includes(k), 'bản đồ thiếu ' + k + ': ' + m);
+  },
   async mall6StillOpens() {
     const p = await open('room.html?r=mall6&demo');
     const t = await p.evaluate(() => document.querySelector('.ftabs')?.textContent || '');
