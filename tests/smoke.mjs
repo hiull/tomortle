@@ -10,7 +10,8 @@ async function open(path, ctxOpts = {}, init) {
   const page = await ctx.newPage();
   page.on('pageerror', e => { if (/room\.html/.test(page.url())) errs.push(path + ': ' + e.message); }); // trang khác (watch.html…) cần mạng thật, bỏ qua
   await page.goto(BASE + path);
-  await page.waitForTimeout(2000);
+  await page.waitForFunction(() => window.__room, null, { timeout: 15000 }).catch(() => {}); // module chạy xong
+  await page.waitForTimeout(800);
   return page;
 }
 const cases = {
@@ -145,6 +146,16 @@ const cases = {
     await b.evaluate(() => window.__dbg.bathe());
     await b.waitForTimeout(300);
     assert(await b.evaluate(() => (window.__dbg.av().freshT || 0) > Date.now()), 'tắm xong chưa có hiệu ứng thơm tho');
+  },
+  async officeGarage() {
+    const o = await open('room.html?r=office&demo');
+    const oi = await o.evaluate(() => window.__dbg.items());
+    assert(oi.filter(t => t === 'desk').length >= 2 && !oi.includes('bed'), 'phòng làm việc sai đồ: ' + oi);
+    const g = await open('room.html?r=garage&demo', {}, () => localStorage.removeItem('car-x'));
+    const gi = await g.evaluate(() => window.__dbg.items());
+    assert(gi.includes('carpark') && gi.includes('washbucket'), 'gara thiếu đồ: ' + gi);
+    await g.evaluate(() => window.__dbg.washCar());
+    assert((await g.evaluate(() => document.querySelector('#toast')?.innerText || '')).includes('Xe sạch bóng'), 'rửa xe không có toast');
   },
   async mall6StillOpens() {
     const p = await open('room.html?r=mall6&demo');
