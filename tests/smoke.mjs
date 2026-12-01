@@ -58,7 +58,11 @@ const cases = {
     await p.click('[data-game=fishing]');
     await p.waitForTimeout(400);
     assert(p.url().includes('g=fishing'), 'url: ' + p.url());
-    assert(await p.evaluate(() => document.body.innerText.includes('Sắp có')), 'mô-đun chưa có phải hiện Sắp có');
+    await p.waitForSelector('#fCast', { timeout: 3000 }); // mô-đun trò được nạp vào khung
+    await p.evaluate(() => { history.replaceState({ g: 'zzz' }, '', '?g=zzz&demo'); }); // id lạ phải rơi về hub, không lỗi
+    await p.evaluate(() => dispatchEvent(new PopStateEvent('popstate')));
+    await p.waitForSelector('[data-game]', { timeout: 3000 });
+    await p.evaluate(() => { history.replaceState({}, '', '?g=fishing&demo'); });
     await p.goBack(); await p.waitForTimeout(300);
     assert(!p.url().includes('g='), 'Back phải về hub: ' + p.url());
   },
