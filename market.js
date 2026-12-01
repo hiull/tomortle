@@ -586,8 +586,8 @@ Object.assign(MALL_COUNTERS, {
   caruk: { n: 'Xe Ý · Pháp · Anh', e: '🇮🇹', w: 2, h: 62, c: '#fff3e0', s: 'tall', f: 10 }, carus: { n: 'Xe Mỹ nổi tiếng', e: '🇺🇸', w: 2, h: 62, c: '#e3f2fd', s: 'tall', f: 10 },
   carclassic: { n: 'Xe cổ điển & sưu tầm', e: '🕰️', w: 2, h: 30, c: '#efebe9', s: 'low', f: 10 }, carhyper: { n: 'Siêu xe · Hypercar', e: '💎', w: 2, h: 30, c: '#212121', s: 'low', f: 10 },
 });
-const CARCOL = [['e53935', 'Đỏ'], ['1e88e5', 'Xanh Dương'], ['fafafa', 'Trắng'], ['212121', 'Đen'], ['fdd835', 'Vàng'], ['43a047', 'Xanh Lá'], ['8e24aa', 'Tím'], ['90a4ae', 'Bạc']];
-const CARS = (brand, rows) => rows.flatMap(([model, price, cols], i) => cols.map(ci => { const [hex, nm] = CARCOL[ci]; const name = `${brand} ${model} ${nm}`; return [`@car/${hex}/${hex}/${carTypeOf(name)}`, name, price, '', `car:#${hex}:${brand} ${model}`]; }));
+const CARCOL = [['e53935', 'Đỏ'], ['1e88e5', 'Xanh Dương'], ['fafafa', 'Trắng'], ['212121', 'Đen'], ['fdd835', 'Vàng'], ['43a047', 'Xanh Lá'], ['8e24aa', 'Tím'], ['90a4ae', 'Bạc'], ['ff7043', 'Cam'], ['ec407a', 'Hồng'], ['00acc1', 'Xanh Ngọc'], ['6d4c41', 'Nâu'], ['1a237e', 'Xanh Navy'], ['c9a227', 'Vàng Champagne']];
+const CARS = (brand, rows) => rows.flatMap(([model, price, cols], i) => [...cols, 8 + (i * 2) % 6, 8 + (i * 2 + 1) % 6].map(ci => { const [hex, nm] = CARCOL[ci]; const name = `${brand} ${model} ${nm}`; return [`@car/${hex}/${hex}/${carTypeOf(name)}`, name, price, '', `car:#${hex}:${brand} ${model}`]; }));
 Object.assign(MALL_PROD, {
   carcheap: [...CARS('Sunny', [['City 1.5', 520e6, [2, 3, 0]], ['Hatch Mini', 380e6, [1, 4, 5]], ['Family 7 chỗ', 780e6, [7, 3]]])],
   carlux: [...CARS('Aurelia', [['S Class', 4200e6, [3, 7]], ['Grand Sedan', 2600e6, [2, 3, 6]], ['Royal SUV', 5800e6, [3, 2]]])],

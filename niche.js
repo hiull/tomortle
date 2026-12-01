@@ -82,7 +82,7 @@ import { FAMOUS, EXTRA } from './famous.js';
 for (const [k, l] of Object.entries(FAMOUS)) NICHE[k] = (NICHE[k] || []).concat(l);
 for (const [k, l] of Object.entries(EXTRA)) NICHE[k] = (NICHE[k] || []).concat(l);
 // Xe niche/xa xỉ cũng là xe thật: có icon @car và w 'car:#màu:tên' để vào kho đồ và dùng cho màn hình loading.
-const CAR_HEX = ['e53935', '1e88e5', 'fafafa', '212121', 'fdd835', '43a047', '8e24aa', 'c9a227'];
+const CAR_HEX = ['e53935', '1e88e5', 'fafafa', '212121', 'fdd835', '43a047', '8e24aa', 'c9a227', 'ff7043', 'ec407a', '00acc1', '6d4c41', '1a237e', '90a4ae'];
 for (const k of ['carcheap', 'carlux', 'carsport', 'carev', 'moto', 'carjp', 'carde', 'caruk', 'carus', 'carclassic', 'carhyper'])
   NICHE[k] = NICHE[k].map(([, n, pr], i) => { const h = CAR_HEX[(i + k.length) % CAR_HEX.length]; return [`@car/${h}/${h}/${carTypeOf(n)}`, n, pr, '', `car:#${h}:${n}`]; });
 

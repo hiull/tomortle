@@ -34,11 +34,11 @@ for (const [n, re] of [["Chanel N°5 L'Eau Parfum 200ml", /^scent:#/], ['Creed A
 assert.equal((readFileSync(new URL('../room.html', import.meta.url), 'utf8').match(/location\.href\s*=/g) || []).length, 1, 'còn location.href ngoài nav()');
 console.log('audit ok');
 // --- nhiều kiểu xe ---
-import { carSvgInner, carTypeOf } from '../car.js';
-const TYPES = ['sedan', 'suv', 'sport', 'limo', 'ev', 'moto'];
-assert.equal(new Set(TYPES.map(t => carSvgInner('e53935', t))).size, 6, '6 kiểu xe phải khác nhau');
+import { carSvgInner, carTypeOf, CAR_TYPES } from '../car.js';
+const TYPES = CAR_TYPES;
+assert.equal(new Set(TYPES.map(t => carSvgInner('e53935', t))).size, TYPES.length, 'các kiểu xe phải khác nhau');
 assert.equal(carSvgInner('e53935'), carSvgInner('e53935', 'sedan'), 'mặc định là sedan');
-for (const [n, t] of [['Velox GT Coupe Đỏ', 'sport'], ['Zoomy Scooter 125 Đỏ', 'moto'], ['Aurelia Royal SUV Đen', 'suv'], ['Aurelia S Class Đen', 'limo'], ['Sunny City 1.5 Trắng', 'sedan'], ['Sunny Off-road 4x4 Rally Edition', 'suv'], ['Volta E1 Mini Xanh', 'ev'], ['Xe lạ', 'sedan']]) assert.equal(carTypeOf(n), t, n);
+for (const [n, t] of [['Velox GT Coupe Đỏ', 'sport'], ['Zoomy Scooter 125 Đỏ', 'scooter'], ['Aurelia Royal SUV Đen', 'suv'], ['Aurelia S Class Đen', 'limo'], ['Sunny City 1.5 Trắng', 'sedan'], ['Sunny Off-road 4x4 Rally Edition', 'suv'], ['Volta E1 Mini Xanh', 'ev'], ['Xe lạ', 'sedan']]) assert.equal(carTypeOf(n), t, n);
 for (const p of MD.ALL.filter(p => /^car:/.test(p.w || ''))) assert(p.e.endsWith('/' + carTypeOf(p.n)), 'icon thiếu kiểu xe: ' + p.n + ' ' + p.e);
 console.log('car types ok');
 // --- nhãn "người ấy đang ở đâu" cho mọi phòng ---
@@ -51,9 +51,16 @@ const NEWC = ['carjp', 'carde', 'caruk', 'carus', 'carclassic', 'carhyper'];
 for (const k of NEWC) { assert(MD.COUNTERS[k]?.f === 10, 'quầy xe mới thiếu ' + k); assert(FAMOUS[k]?.length >= 10, k + ' ít xe'); assert(MD.PROD[k].length >= 10, k + ' PROD ít') }
 assert(FAMOUS.moto.length >= 10, 'xe máy nổi tiếng ít');
 for (const k of [...NEWC, 'moto']) for (const p of MD.PROD[k].filter(p => FAMOUS[k].some(f => f[1] === p[1]))) { assert(/^car:#[0-9a-f]{6}:/i.test(p[4]), k + ' xe thiếu w: ' + p[1]); assert(p[0].endsWith('/' + carTypeOf(p[1])), 'icon sai kiểu ' + p[1]) }
-for (const [n, t] of [['Ferrari SF90 Stradale Đỏ', 'sport'], ['Lamborghini Urus Vàng', 'suv'], ['Rolls-Royce Phantom Đen', 'limo'], ['Rolls-Royce Cullinan Trắng', 'suv'], ['Porsche Taycan Turbo S', 'ev'], ['Tesla Model S Plaid', 'ev'], ['Ducati Panigale V4', 'moto'], ['Harley-Davidson Fat Boy', 'moto'], ['Mercedes-Maybach S680', 'limo'], ['Toyota Camry 2.5Q', 'sedan'], ['Mercedes-Benz G63 AMG', 'suv'], ['Ford Mustang GT', 'sport'], ['Toyota Land Cruiser 300', 'suv'], ['Honda Civic Type R', 'sport'], ['Citroën 2CV', 'sedan']]) assert.equal(carTypeOf(n), t, n);
+for (const [n, t] of [['Ferrari SF90 Stradale Đỏ', 'super'], ['Lamborghini Urus Vàng', 'suv'], ['Rolls-Royce Phantom Đen', 'limo'], ['Rolls-Royce Cullinan Trắng', 'suv'], ['Porsche Taycan Turbo S', 'ev'], ['Tesla Model S Plaid', 'ev'], ['Ducati Panigale V4', 'moto'], ['Harley-Davidson Fat Boy', 'moto'], ['Mercedes-Maybach S680', 'limo'], ['Toyota Camry 2.5Q', 'sedan'], ['Mercedes-Benz G63 AMG', 'suv'], ['Ford Mustang GT', 'sport'], ['Toyota Land Cruiser 300', 'suv'], ['Honda Civic Type R', 'sport'], ['Citroën 2CV', 'classic']]) assert.equal(carTypeOf(n), t, n);
 for (const k of Object.keys(EXTRA)) { assert(MD.COUNTERS[k], 'EXTRA quầy lạ ' + k); assert(EXTRA[k].length >= 3, k + ' EXTRA ít') }
 for (const k of Object.keys(MD.COUNTERS).filter(k => !NEWC.includes(k) && !/^car|^moto$/.test(k))) assert(EXTRA[k]?.length >= 3, 'thiếu hàng đợt 2 ở ' + k);
 for (const k of Object.keys(EXTRA)) for (const p of EXTRA[k]) assert(MD.PROD[k].some(q => q[1] === p[1]), 'EXTRA chưa gộp: ' + p[1]);
 const all2 = MD.ALL.map(p => p.n); assert.equal(new Set(all2).size, all2.length, 'tên món trùng sau đợt 2');
 console.log('famous ok');
+// --- xe hoạt hình: ảnh dựng sẵn cars/<kiểu>-<màu>.png
+import { existsSync } from 'node:fs';
+import { CAR_COLORS, carPngUrl } from '../car.js';
+for (const t of TYPES) for (const c of CAR_COLORS) assert(existsSync(new URL('../' + carPngUrl(c, t), import.meta.url)), 'thiếu ảnh ' + t + ' ' + c);
+assert.equal(carPngUrl('#e53935', 'sedan'), 'cars/sedan-e53935.png'); assert.equal(carPngUrl('e63a36', 'moto'), 'cars/moto-e53935.png', 'màu lạ lấy màu gần nhất'); assert.equal(carPngUrl('e53935', 'xyz'), 'cars/sedan-e53935.png');
+for (const p of MD.ALL.filter(p => /^car:/.test(p.w || ''))) { const [, h, , ty] = p.e.slice(1).split('/'); assert(CAR_COLORS.includes(h.toLowerCase()), 'màu xe ngoài bảng: ' + p.n + ' ' + h) }
+console.log('car looks ok');

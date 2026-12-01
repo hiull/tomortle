@@ -25,7 +25,8 @@ const cases = {
     const p = await open('room.html?r=mall7&demo');
     await p.evaluate(() => { window.__dbg.shop('carcheap'); window.__dbg.cash(1e12); });
     const ico = await p.evaluate(() => [...document.querySelectorAll('#shopG button img.ico')].map(i => decodeURIComponent(i.src)).join('|'));
-    assert(ico.includes('<svg') && ico.includes('<circle'), 'icon xe không phải SVG xe: ' + ico.slice(0, 120));
+    assert(/cars\/[a-z]+-[0-9a-f]{6}\.png/.test(ico), 'icon xe không phải ảnh xe: ' + ico.slice(0, 120));
+    await p.waitForFunction(() => [...document.querySelectorAll('#shopG button img.ico')].every(i => i.complete && i.naturalWidth > 0), null, { timeout: 8000 }).catch(() => assert.fail('ảnh xe không tải được'));
     await p.click('#shopG button');
     await p.evaluate(() => window.__dbg.pay());
     await p.waitForFunction(() => Object.keys(localStorage).some(k => k.startsWith('car-')), null, { timeout: 15000 });
@@ -92,7 +93,7 @@ const cases = {
     assert.equal(n, 1, 'số lớp phủ #carLoad');
     assert(p.url().includes('r=mall6'), 'chuyển trang quá sớm: ' + p.url());
     const svg = await p.evaluate(() => document.querySelector('#carLoad svg')?.outerHTML || '');
-    assert(svg.includes('<circle'), 'không có xe trong loading');
+    assert(/cars\/[a-z]+-[0-9a-f]{6}\.png/.test(svg), 'không có xe trong loading');
     await p.waitForURL(/r=mall7/, { timeout: 4000 });
     await p.goBack();
     await p.waitForTimeout(1500);
@@ -167,10 +168,10 @@ const cases = {
     const init = () => { localStorage.setItem('car-x', '#1e88e5'); };
     const p = await open('room.html?r=kitchen&demo&loadms=1200');
     const id = await p.evaluate(() => window.__dbg.id());
-    await p.evaluate(id => { localStorage.setItem('demo-closet', JSON.stringify({ [id]: [{ n: 'Zoomy Scooter 125 Xanh', e: '@car/1e88e5/1e88e5/moto', w: 'car:#1e88e5:Zoomy Scooter 125' }] })); localStorage.setItem('car-' + id, '#1e88e5'); localStorage.setItem('cartype-' + id, 'moto'); }, id);
+    await p.evaluate(id => { localStorage.setItem('demo-closet', JSON.stringify({ [id]: [{ n: 'Zoomy Scooter 125 Xanh', e: '@car/1e88e5/1e88e5/scooter', w: 'car:#1e88e5:Zoomy Scooter 125' }] })); localStorage.setItem('car-' + id, '#1e88e5'); localStorage.setItem('cartype-' + id, 'scooter'); }, id);
     await p.evaluate(() => window.__dbg.nav('room.html?r=mall7&demo&loadms=1200'));
     await p.waitForTimeout(300);
-    assert.equal(await p.evaluate(() => document.querySelector('#carLoad .cl-car')?.dataset.t), 'moto', 'loading không dùng kiểu xe đã chọn');
+    assert.equal(await p.evaluate(() => document.querySelector('#carLoad .cl-car')?.dataset.t), 'scooter', 'loading không dùng kiểu xe đã chọn');
     const q = await open('room.html?r=mall7&demo');
     await q.evaluate(() => { window.__dbg.shop('carsport'); window.__dbg.cash(1e13); });
     await q.click('#shopG button'); await q.evaluate(() => window.__dbg.pay());

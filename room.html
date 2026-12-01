@@ -294,7 +294,7 @@ h4.sub{margin:12px 0 4px;font-size:13px;color:var(--muted);text-transform:upperc
 #carLoad{position:fixed;inset:0;z-index:99999;background:linear-gradient(#bfe3ff,#e8f6ff 55%,#7a8a99 55%);overflow:hidden;animation:scfade .2s}
 #carLoad .cl-road{position:absolute;left:0;right:0;top:55%;bottom:0;background:repeating-linear-gradient(90deg,#fff 0 40px,transparent 40px 90px) 0 62%/180px 5px repeat-x,#59636e;animation:clroad .5s linear infinite}
 #carLoad .cl-car{position:absolute;top:calc(55% - var(--w,140px)*.5);left:0;width:var(--w,140px);animation:cldrive var(--ms,1200ms) ease-in forwards}
-#carLoad .cl-car[data-t=moto]{--w:92px}#carLoad .cl-car[data-t=suv],#carLoad .cl-car[data-t=ev],#carLoad .cl-car[data-t=sport]{--w:150px}#carLoad .cl-car[data-t=limo]{--w:190px}
+#carLoad .cl-car[data-t=moto],#carLoad .cl-car[data-t=scooter]{--w:96px}#carLoad .cl-car[data-t=suv],#carLoad .cl-car[data-t=ev],#carLoad .cl-car[data-t=sport],#carLoad .cl-car[data-t=super],#carLoad .cl-car[data-t=roadster],#carLoad .cl-car[data-t=pickup],#carLoad .cl-car[data-t=classic],#carLoad .cl-car[data-t=van]{--w:150px}#carLoad .cl-car[data-t=limo]{--w:190px}
 #carLoad .cl-car svg{width:100%;display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
 #carLoad .cl-t{position:absolute;top:30%;left:0;right:0;text-align:center;font-weight:800;font-size:20px;color:#2a6f97}
 @keyframes cldrive{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 20px))}}
@@ -424,7 +424,7 @@ h4.sub{margin:12px 0 4px;font-size:13px;color:var(--muted);text-transform:upperc
 
 <div id="toast"></div><div class="fx" id="fx"></div>
 <script type="module">
-import {carIconSvg,carTypeOf} from './car.js';
+import {carIconSvg,carTypeOf,carPngUrl} from './car.js';
 const DEMO=new URLSearchParams(location.search).has('demo');
 const KIND=({balcony:'balcony',market:'market',market2:'market2',market3:'market3',mall:'mall',mall2:'mall2',mall3:'mall3',mall4:'mall4',mall5:'mall5',mall6:'mall6',mall7:'mall7',kitchen:'kitchen',spa:'spa',living:'living',bath:'bath',office:'office',garage:'garage',resto:'resto',resto2:'resto2'})[new URLSearchParams(location.search).get('r')]||'room';const RK=KIND==='room'?'room':'room-'+KIND;const PAGE=RK;const UNLOCK=0; // ban công đã mở cho cả hai
 // Nhà = các phòng có thanh tab chung; chuyển giữa chúng không hiện xe chạy
@@ -640,7 +640,7 @@ function parts(it,list){const P=list.map(p=>{const[a0,a1,b0,b1,z,h,col,ka,kb]=p;
 function fquad(it,a0,a1,b,z0,z1,fill,stroke){if(!frontVis(it))return null;const q=[lp3(it,a0,b,z0),lp3(it,a1,b,z0),lp3(it,a1,b,z1),lp3(it,a0,b,z1)];poly(q,fill,stroke===undefined?EDGE:stroke);return q}
 
 /* biểu tượng tự vẽ: '@tên' hoặc '@kiểu/màu/…' (xem market.js) */
-const icoSrc=k=>{const M2=MD||window.__MD;return'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(M2?M2.iconSvg(k):'')};
+const icoSrc=k=>{if(k.startsWith('car/')){const p=k.split('/');return carPngUrl(p[1],p[3])}const M2=MD||window.__MD;return'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(M2?M2.iconSvg(k):'')};
 const icoImg={};function icoOf(k){if(!icoImg[k]){const im=new Image();im.src=icoSrc(k);icoImg[k]=im}return icoImg[k]}
 const icoH=(e,cls='ico')=>String(e).startsWith('@')?`<img class="${cls}" src="${icoSrc(e.slice(1))}" alt="">`:e;
 function emj(e,x,y,sz){if(String(e).startsWith('@')){const im=icoOf(e.slice(1));if(im.complete&&im.naturalWidth)g.drawImage(im,x-sz*.6,y-sz*.6,sz*1.2,sz*1.2);return}const k=e+'|'+sz;let c=EMJC[k];if(!c){const S=Math.ceil(sz*1.5*DPR);c=document.createElement('canvas');c.width=c.height=S;const x2=c.getContext('2d');x2.scale(DPR,DPR);x2.fillStyle='#222';x2.font=sz+'px sans-serif';x2.textAlign='center';x2.textBaseline='middle';x2.fillText(e,sz*.75,sz*.78);EMJC[k]=c}
@@ -1527,7 +1527,7 @@ const loadMs=()=>{const q=new URLSearchParams(location.search).get('loadms'),ms=
 function showCarLoading(ms){if(!ms||document.getElementById('carLoad'))return;const cp=carPref();
  const d=document.createElement('div');d.id='carLoad';d.style.setProperty('--ms',ms+'ms');d.innerHTML=`<div class="cl-road"></div><div class="cl-car" data-t="${cp.t}">${carIconSvg(cp.c,cp.t)}</div><div class="cl-t">🚗 Đang đến nơi…</div>`;document.body.appendChild(d);
  try{ac();noise(.9,.07,260,'lowpass');tone(70,ms/1000,'sawtooth',.03);tone(110,ms/1000,'sawtooth',.02,.1)}catch(e){}}
-function carImg(c,t){const C=carImg.C||(carImg.C={}),k=c+t;if(!C[k]){const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(carIconSvg(c,t));C[k]=im}return C[k]} // không phụ thuộc market.js (gara không nạp nó)
+function carImg(c,t){const C=carImg.C||(carImg.C={}),k=c+t;if(!C[k]){const im=new Image();im.src=carPngUrl(c,t);C[k]=im}return C[k]} // không phụ thuộc market.js (gara không nạp nó)
 function carPref(){let c='#e53935',t='sedan';try{c=localStorage.getItem('car-'+ME)||c;t=localStorage.getItem('cartype-'+ME)||t}catch(e){}return{c,t}}
 function setCarPref(w){try{localStorage['car-'+ME]=w.slice(4,11);localStorage['cartype-'+ME]=carTypeOf(w.slice(12))}catch(e){}}
 async function syncCarColor(){try{const cl=await loadS('closet',{})||{},cs=(cl[ME]||[]).map(wearOf).filter(w=>/^car:#[0-9a-f]{6}/i.test(w)),cp=carPref(),typeOf=w=>carTypeOf(w.slice(12));if(!cs.length){localStorage.removeItem('car-'+ME);localStorage.removeItem('cartype-'+ME)}else setCarPref(cs.find(w=>w.slice(4,11)===cp.c&&typeOf(w)===cp.t)||cs.find(w=>w.slice(4,11)===cp.c)||cs[cs.length-1])}catch(e){}}
