@@ -246,7 +246,7 @@ header .htitle{flex:1;min-width:0}header .htitle span{overflow:hidden;text-overf
 /* home tabs */
 #scrHome.active{padding-bottom:84px}
 #scrHome [data-tab]{display:none}
-#scrHome[data-on="today"] [data-tab="today"],#scrHome[data-on="touch"] [data-tab="touch"],#scrHome[data-on="send"] [data-tab="send"],#scrHome[data-on="together"] [data-tab="together"],#scrHome[data-on="memo"] [data-tab="memo"]{display:block}
+#scrHome[data-on="today"] [data-tab="today"],#scrHome[data-on="touch"] [data-tab="touch"],#scrHome[data-on="together"] [data-tab="together"],#scrHome[data-on="games"] [data-tab="games"],#scrHome[data-on="memo"] [data-tab="memo"]{display:block}
 .tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));z-index:50;display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:5px;box-shadow:0 8px 30px rgba(80,30,60,.18);width:min(560px,calc(100% - 20px))}
 #scrHome:not(.active) .tabbar{display:none}
 .tabbar button{flex:1;border:0;background:transparent;border-radius:16px;padding:6px 2px;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;position:relative;font-family:inherit}

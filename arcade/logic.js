@@ -110,3 +110,7 @@ export async function safeLoad(fetchRow) { // đọc kỷ lục; lỗi mạng th
   try { const { data, error } = await fetchRow(); if (error) return { ok: false, data: {} }; return { ok: true, data: (data && data.data) || {} } }
   catch (e) { return { ok: false, data: {} } }
 }
+/* ---- trang chủ ---- */
+export const gameHref = g => g.href || `arcade.html?g=${g.id}`;
+export const HOME_TABS = ['today', 'touch', 'together', 'games', 'memo'];
+export const homeTab = t => HOME_TABS.includes(t) ? t : t === 'send' ? 'touch' : 'today'; // 'send' cũ (đã gộp vào 'touch') và giá trị lạ không làm trống trang

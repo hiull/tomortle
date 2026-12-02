@@ -1,3 +1,4 @@
+import { GAMES, gameHref, homeTab } from './arcade/logic.js';
 import { sb, giftPopup, markGiftsSeen, mediaUrl, initBell, refreshBell, notifyPush, pushState, enablePush, testPush } from './common.js';
 
 const VERSION = 'Đợt 3 · 2026-11-17';
@@ -334,7 +335,8 @@ async function renderPushBox() {
 /* ---------- INBOX (đợt 3) ---------- */
 function setTab(t) { const h = document.getElementById('scrHome'); h.dataset.on = t; document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); try { localStorage.setItem('homeTab', t) } catch (e) { } window.scrollTo(0, 0) }
 document.getElementById('tabbar').onclick = e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.t) };
-setTab(new URLSearchParams(location.search).get('tab') || localStorage.getItem('homeTab') || 'today');
+for (const [id, grp] of [['gamesDuo', 'duo'], ['gamesSolo', 'solo']]) { const el = document.getElementById(id); if (el) el.innerHTML = GAMES.filter(g => g.group === grp).map(g => `<a class="tile" href="${gameHref(g)}"><i>${g.emoji}</i>${g.name}<small>${g.desc}</small></a>`).join('') }
+setTab(homeTab(new URLSearchParams(location.search).get('tab') || localStorage.getItem('homeTab')));
 function setBadge(id, n) { const el = document.getElementById(id); if (!el) return; el.textContent = n > 99 ? '99+' : n; el.classList.toggle('hidden', !n) }
 let greetShownId = null;
 async function loadInbox(first) {try{const t=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);sb.rpc('daily_status',{d:t}).then(({data})=>{const b=document.getElementById('bDaily');if(!b||!data)return;if(!data.me){b.textContent=data.partner?'💬':'!';b.classList.remove('hidden')}else b.classList.add('hidden');const tm=document.getElementById('tbMemo');if(tm){tm.textContent=data.me?'':'1';tm.classList.toggle('hidden',!!data.me)}})}catch(e){}

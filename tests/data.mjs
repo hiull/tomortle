@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import * as MD from '../market.js';
 import assert from 'node:assert';
 const ks=['carcheap','carlux','carsport','carev','moto','caracc'];
@@ -25,7 +26,7 @@ const seg = MD.SEGS.filter(s => s[0] !== 'all'); for (let i = 1; i < seg.length;
 assert(seg.at(-1)[3] >= 1e12 && seg.some(s => s[0] === 'ultra'), 'thiếu phân khúc siêu xa xỉ');
 console.log('resto+segs ok');
 // --- audit: tên duy nhất, phân khúc chợ, hiệu ứng mỹ phẩm, không còn location.href ngoài nav ---
-import { readFileSync } from 'node:fs';
+//
 const dupe = MD.ALL.map(p => p.n).filter((n, i, a) => a.indexOf(n) !== i); assert.deepEqual(dupe, [], 'tên món trùng giữa các quầy: ' + dupe);
 assert(Array.isArray(MD.MSEGS) && MD.MSEGS.length >= 4, 'thiếu MSEGS');
 const ms = MD.MSEGS.filter(s => s[0] !== 'all'); for (let i = 1; i < ms.length; i++) assert.equal(ms[i][2], ms[i - 1][3], 'MSEGS hở/chồng');
@@ -127,3 +128,22 @@ assert.deepEqual(await safeLoad(async () => { throw new Error('net') }), { ok: f
 assert.deepEqual(await safeLoad(async () => ({ data: null, error: null })), { ok: true, data: {} });
 assert.deepEqual(await safeLoad(async () => ({ data: { data: { a: 1 } }, error: null })), { ok: true, data: { a: 1 } });
 console.log('review fixes logic ok');
+// --- Trang chủ: gộp tab Chạm + Gửi gắm, tab Game riêng ---
+//
+import { gameHref, homeTab } from '../arcade/logic.js';
+{
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const bar = [...html.match(/<nav class="tabbar"[\s\S]*?<\/nav>/)[0].matchAll(/data-t="(\w+)"/g)].map(m => m[1]);
+  assert.deepEqual(bar, ['today', 'touch', 'together', 'games', 'memo'], 'thanh tab sai: ' + bar);
+  const used = new Set([...html.matchAll(/class="card"[^>]*data-tab="(\w+)"/g)].map(m => m[1]));
+  for (const t of used) assert(bar.includes(t), 'card thuộc tab không có trên thanh: ' + t);
+  assert(!html.includes('data-tab="send"') && !html.includes('data-t="send"'), 'còn tab send');
+  for (const t of bar) assert(used.has(t), 'tab rỗng: ' + t);
+  assert(!/<a class="tile" href="arcade\.html"/.test(html), 'ô Góc chơi phải chuyển sang tab Game');
+  assert(html.includes('id="gamesDuo"') && html.includes('id="gamesSolo"'));
+  const css = readFileSync(new URL('../app.css', import.meta.url), 'utf8');
+  assert(css.includes('[data-on="games"] [data-tab="games"]') && !css.includes('data-on="send"'), 'css tab games');
+}
+assert.equal(gameHref(GAMES.find(g => g.id === 'caro')), 'games.html?g=caro'); assert.equal(gameHref(GAMES.find(g => g.id === 'fishing')), 'arcade.html?g=fishing'); assert.equal(gameHref(GAMES.find(g => g.id === 'draw')), 'draw.html');
+assert.equal(homeTab('send'), 'touch'); assert.equal(homeTab('games'), 'games'); assert.equal(homeTab('zzz'), 'today'); assert.equal(homeTab(null), 'today');
+console.log('home tabs ok');

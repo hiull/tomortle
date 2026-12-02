@@ -144,7 +144,7 @@
       <div class="lampwrap"><div class="lamp" id="lamp"></div><div><div class="swatches" id="swatches"></div><p class="note" id="lampNote">Chọn một màu để bật đèn bên máy người ấy.</p></div></div>
     </div>
 
-    <div class="card" data-tab="send">
+    <div class="card" data-tab="touch">
       <h3>💝 Gửi gắm</h3>
       <div class="tiles">
         <a class="tile" href="letters.html" style="position:relative"><i>💌</i>Thư & quà<small>Hẹn giờ mở</small><span class="badge2 hidden" id="bLetters" style="position:absolute;top:6px;right:6px"></span></a>
@@ -164,11 +164,19 @@
         <a class="tile" id="tileBooth"><i>📸</i>Photobooth<small>Mời người ấy chụp</small></a>
         <a class="tile" href="watch.html"><i>🎬</i>Xem phim chung<small>YouTube đồng bộ</small></a>
         <a class="tile" href="watch.html?mode=music"><i>🎵</i>Nghe nhạc chung<small>Chung hàng chờ</small></a>
-        <a class="tile" href="arcade.html"><i>🎮</i>Góc chơi<small>Chơi đôi · chơi một mình</small></a>
         <a class="tile" href="study.html"><i>📚</i>Học cùng nhau<small>Pomodoro chung</small></a>
         <a class="tile" href="heart.html"><i>💓</i>Nhịp tim<small>Gửi nhịp đập cho nhau</small></a>
         <a class="tile" href="walk.html"><i>🚶</i>Dạo phố<small>Street View cùng nhau</small></a>
       </div>
+    </div>
+    <div class="card" data-tab="games">
+      <h3>💞 Chơi cùng nhau</h3>
+      <div class="tiles" id="gamesDuo"></div>
+    </div>
+    <div class="card" data-tab="games">
+      <h3>🎯 Chơi một mình</h3>
+      <div class="tiles" id="gamesSolo"></div>
+      <p class="note"><a href="arcade.html">Mở Góc chơi đầy đủ (kỷ lục của hai người)</a></p>
     </div>
     <div class="card" data-tab="memo">
       <h3>📒 Kỷ niệm & kế hoạch</h3>
@@ -185,9 +193,9 @@
     </div>
       <nav class="tabbar" id="tabbar">
       <button data-t="today" class="on"><i>🏠</i>Hôm nay</button>
-      <button data-t="touch"><i>🤲</i>Chạm</button>
-      <button data-t="send"><i>💝</i>Gửi gắm<b class="hidden" id="tbSend"></b></button>
+      <button data-t="touch"><i>🤲</i>Chạm & gửi<b class="hidden" id="tbSend"></b></button>
       <button data-t="together"><i>✨</i>Làm cùng</button>
+      <button data-t="games"><i>🎮</i>Game</button>
       <button data-t="memo"><i>📒</i>Kỷ niệm<b class="hidden" id="tbMemo"></b></button>
     </nav>
   </section>
@@ -250,6 +258,6 @@
   setTimeout(function(){box(errs.length?('Chi tiết lỗi: '+errs.slice(-2).join(' | ').replace(/[<>]/g,'')):'Có thể mạng chậm hoặc máy chủ đang bận. Thử tải lại nhé.')},12000);
 })();
 </script>
-<script type="module" src="app.js?v=15"></script>
+<script type="module" src="app.js?v=16"></script>
 </body>
 </html>
