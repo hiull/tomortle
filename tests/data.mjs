@@ -147,3 +147,12 @@ import { gameHref, homeTab } from '../arcade/logic.js';
 assert.equal(gameHref(GAMES.find(g => g.id === 'caro')), 'games.html?g=caro'); assert.equal(gameHref(GAMES.find(g => g.id === 'fishing')), 'arcade.html?g=fishing'); assert.equal(gameHref(GAMES.find(g => g.id === 'draw')), 'draw.html');
 assert.equal(homeTab('send'), 'touch'); assert.equal(homeTab('games'), 'games'); assert.equal(homeTab('zzz'), 'today'); assert.equal(homeTab(null), 'today');
 console.log('home tabs ok');
+// --- điện thoại đời mới (cập nhật 12/2026) ---
+{
+  const have = k => new Set(MD.PROD[k].map(p => (p[4] || '').split(':').slice(2).join(':')));
+  const want = { apple: ['iPhone 17e'], samsung: ['Galaxy S26 Ultra', 'Galaxy S26+', 'Galaxy S26', 'Galaxy S25 FE'], cnphone: ['Xiaomi 17 Pro Max', 'Xiaomi 17 Ultra', 'Xiaomi 17', 'OPPO Find X9 Pro', 'OPPO Find X9', 'vivo X300 Pro', 'vivo X300', 'OnePlus 15', 'realme GT 8 Pro', 'POCO F8 Pro', 'Redmi Note 15 Pro+', 'Pixel 10a', 'Honor Magic V6'] };
+  for (const [k, ms] of Object.entries(want)) for (const m of ms) assert(have(k).has(m), 'thiếu điện thoại ' + m + ' ở quầy ' + k);
+  for (const k of Object.keys(want)) for (const p of MD.PROD[k]) if ((p[4] || '').startsWith('phone:')) { assert(/^@phone\/[0-9a-f]{6}\/.+/.test(p[0]), 'icon sai: ' + p[1]); assert(/^phone:#[0-9a-f]{6}:.+/.test(p[4]), 'w sai: ' + p[1]); assert(p[2] >= 1e5, 'giá sai: ' + p[1]) }
+  const names = MD.ALL.map(p => p.n); assert.equal(new Set(names).size, names.length, 'tên sản phẩm trùng: ' + names.filter((n, i) => names.indexOf(n) !== i).slice(0, 3));
+}
+console.log('new phones ok');
