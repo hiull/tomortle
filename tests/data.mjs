@@ -156,3 +156,13 @@ console.log('home tabs ok');
   const names = MD.ALL.map(p => p.n); assert.equal(new Set(names).size, names.length, 'tên sản phẩm trùng: ' + names.filter((n, i) => names.indexOf(n) !== i).slice(0, 3));
 }
 console.log('new phones ok');
+// --- điện thoại ra mắt nửa cuối 2026 ---
+{
+  const have = k => new Set(MD.PROD[k].map(p => (p[4] || '').split(':').slice(2).join(':')));
+  const want = { apple: ['iPhone 18 Pro', 'iPhone 18 Pro Max'], samsung: ['Galaxy Z Fold8 Ultra', 'Galaxy Z Fold8', 'Galaxy Z Flip8'], cnphone: ['Pixel 11', 'Pixel 11 Pro', 'Pixel 11 Pro XL', 'Pixel 11 Pro Fold', 'Xiaomi 18 Pro', 'Xiaomi 18 Pro Max', 'vivo X500 Pro Max'] };
+  for (const [k, ms] of Object.entries(want)) for (const m of ms) assert(have(k).has(m), 'thiếu điện thoại ' + m + ' ở quầy ' + k);
+  const price = m => MD.ALL.find(p => (p.w || '').endsWith(':' + m)).p;
+  assert(price('iPhone 18 Pro Max') > price('iPhone 18 Pro') && price('iPhone 18 Pro') > price('iPhone 17 Pro'), 'giá iPhone 18 phải cao hơn đời trước');
+  assert(price('Galaxy Z Fold8 Ultra') > price('Galaxy Z Fold8'));
+}
+console.log('2026 H2 phones ok');
