@@ -10,6 +10,8 @@ export const GAMES = [
   { id: 'fishing', emoji: '🎣', name: 'Câu cá', desc: 'Sưu tầm sổ cá', group: 'solo', record: { key: 'fishing', unit: 'loài' } },
   { id: 'delivery', emoji: '📦', name: 'Giao hàng', desc: 'Lái xe của bạn giao đơn', group: 'solo', record: { key: 'delivery', unit: 'đơn' } },
   { id: 'shop', emoji: '🛒', name: 'Siêu thị', desc: 'Tính tiền, thối tiền đúng', group: 'solo', record: { key: 'shop', unit: 'khách' } },
+  { id: 'drive', emoji: '🚦', name: 'Sân tập lái', desc: 'Thi sa hình lấy bằng', group: 'solo', record: { key: 'drive', unit: 'điểm' } },
+  { id: 'runner', emoji: '🛣️', name: 'Đường đua vô tận', desc: 'Đổi làn, nhảy dốc, nhặt xu', group: 'solo', record: { key: 'runner', unit: 'điểm' } },
 ];
 export function isNewRecord(old, value, lowerIsBetter = false) {
   if (old == null) return true;
@@ -114,3 +116,38 @@ export async function safeLoad(fetchRow) { // đọc kỷ lục; lỗi mạng th
 export const gameHref = g => g.href || `arcade.html?g=${g.id}`;
 export const HOME_TABS = ['today', 'touch', 'together', 'games', 'memo'];
 export const homeTab = t => HOME_TABS.includes(t) ? t : t === 'send' ? 'touch' : 'today'; // 'send' cũ (đã gộp vào 'touch') và giá trị lạ không làm trống trang
+/* ---- Sân tập lái (sa hình): trục y đi lên, xe xuất phát ở dưới ---- */
+export const DRIVE_PASS = 80;
+export function roadCx(y) { // tim đường: đoạn zigzag (chữ S) ở y 2200-2800
+  return y > 2200 && y < 2800 ? 180 + 62 * Math.sin((y - 2200) / 600 * Math.PI * 2) : 180;
+}
+export const roadHw = y => (y > 2200 && y < 2800 ? 44 : 58); // nửa bề rộng đường
+export const BAY = { x0: 238, x1: 300, y0: 1160, y1: 1250 }; // ô ghép xe bên phải đường
+export function inBay(pts) { return pts.every(([x, y]) => x > BAY.x0 && x < BAY.x1 && y > BAY.y0 && y < BAY.y1) }
+export function onRoad(x, y) { // điểm nằm trên mặt đường (hoặc trong ô ghép xe, hoặc lối vào ô)
+  if (Math.abs(x - roadCx(y)) < roadHw(y)) return true;
+  return x >= BAY.x0 - 4 && x < BAY.x1 && y > BAY.y0 && y < BAY.y1;
+}
+export function carCorners(x, y, a, len = 46, wid = 24) { // a = 0 hướng lên
+  const c = Math.cos(a), s = Math.sin(a), hl = len / 2, hw = wid / 2;
+  return [[-hw, -hl], [hw, -hl], [hw, hl], [-hw, hl]].map(([u, v]) => [x + u * c - v * s, y + u * s + v * c]);
+}
+export const kmh = v => Math.round(Math.abs(v) / 6);
+/* ---- Đường đua vô tận: 3 làn, vật cản đến từ xa ---- */
+export const RUN_LANES = [-1, 0, 1];
+export const runSpeed = d => Math.min(900, 380 + d * 0.012); // đơn vị z/giây theo quãng đường
+export function project(z, horizon = 150, h = 560, near = 160) { // z = khoảng cách phía trước; trả về tỉ lệ thu nhỏ & y màn hình
+  const p = near / (near + Math.max(0, z));
+  return { p, y: horizon + (h - horizon) * p };
+}
+export function runRow(rnd, level) { // một hàng vật cản/xu: luôn chừa ít nhất 1 làn không có vật cao
+  const row = [null, null, null];
+  const n = rnd() < Math.min(0.7, 0.25 + level * 0.04) ? 2 : 1;
+  const lanes = [0, 1, 2].sort(() => rnd() - 0.5).slice(0, n);
+  for (const l of lanes) { const r = rnd(); row[l] = r < 0.35 ? 'truck' : r < 0.6 ? 'barrier' : r < 0.8 ? 'cone' : 'ramp' }
+  const free = [0, 1, 2].filter(l => !row[l]);
+  if (free.length && rnd() < 0.7) row[free[Math.floor(rnd() * free.length)]] = 'coins';
+  else if (free.length && rnd() < 0.12) row[free[Math.floor(rnd() * free.length)]] = rnd() < 0.34 ? 'magnet' : rnd() < 0.5 ? 'shield' : 'x2';
+  return row;
+}
+export const LOW = new Set(['cone', 'barrier']); // nhảy qua được

@@ -8,8 +8,9 @@ for(const k of ks.slice(0,5))for(const p of MD.PROD[k]){assert(/^@car\/[0-9a-f]{
 console.log('data ok');
 // --- niche & xa xỉ ---
 import { NICHE } from '../niche.js';
+import { PLUS_COUNTERS } from '../mallplus.js';
 const names = new Map();
-for (const k of Object.keys(MD.COUNTERS)) {
+for (const k of Object.keys(MD.COUNTERS).filter(k => !PLUS_COUNTERS[k])) { // tầng 8-11 có sẵn hàng xa xỉ trong mallplus.js
   assert(NICHE[k]?.length >= 6, 'thiếu hàng niche ở quầy ' + k);
   const hi = Math.max(...NICHE[k].map(p => p[2]));
   assert(hi > Math.max(...(MD.PROD[k].filter(p => !NICHE[k].includes(p)).map(p => p[2]))) * 0.99 || hi >= 1e6, 'không có món xa xỉ ở ' + k);
@@ -54,7 +55,7 @@ assert(FAMOUS.moto.length >= 10, 'xe máy nổi tiếng ít');
 for (const k of [...NEWC, 'moto']) for (const p of MD.PROD[k].filter(p => FAMOUS[k].some(f => f[1] === p[1]))) { assert(/^car:#[0-9a-f]{6}:/i.test(p[4]), k + ' xe thiếu w: ' + p[1]); assert(p[0].endsWith('/' + carTypeOf(p[1])), 'icon sai kiểu ' + p[1]) }
 for (const [n, t] of [['Ferrari SF90 Stradale Đỏ', 'super'], ['Lamborghini Urus Vàng', 'suv'], ['Rolls-Royce Phantom Đen', 'limo'], ['Rolls-Royce Cullinan Trắng', 'suv'], ['Porsche Taycan Turbo S', 'ev'], ['Tesla Model S Plaid', 'ev'], ['Ducati Panigale V4', 'moto'], ['Harley-Davidson Fat Boy', 'moto'], ['Mercedes-Maybach S680', 'limo'], ['Toyota Camry 2.5Q', 'sedan'], ['Mercedes-Benz G63 AMG', 'suv'], ['Ford Mustang GT', 'sport'], ['Toyota Land Cruiser 300', 'suv'], ['Honda Civic Type R', 'sport'], ['Citroën 2CV', 'classic']]) assert.equal(carTypeOf(n), t, n);
 for (const k of Object.keys(EXTRA)) { assert(MD.COUNTERS[k], 'EXTRA quầy lạ ' + k); assert(EXTRA[k].length >= 3, k + ' EXTRA ít') }
-for (const k of Object.keys(MD.COUNTERS).filter(k => !NEWC.includes(k) && !/^car|^moto$/.test(k))) assert(EXTRA[k]?.length >= 3, 'thiếu hàng đợt 2 ở ' + k);
+for (const k of Object.keys(MD.COUNTERS).filter(k => !NEWC.includes(k) && !/^car|^moto$/.test(k) && !PLUS_COUNTERS[k])) assert(EXTRA[k]?.length >= 3, 'thiếu hàng đợt 2 ở ' + k);
 for (const k of Object.keys(EXTRA)) for (const p of EXTRA[k]) assert(MD.PROD[k].some(q => q[1] === p[1]), 'EXTRA chưa gộp: ' + p[1]);
 const all2 = MD.ALL.map(p => p.n); assert.equal(new Set(all2).size, all2.length, 'tên món trùng sau đợt 2');
 console.log('famous ok');
@@ -166,3 +167,38 @@ console.log('new phones ok');
   assert(price('Galaxy Z Fold8 Ultra') > price('Galaxy Z Fold8'));
 }
 console.log('2026 H2 phones ok');
+// --- TTTM tầng 8-11: mua được, dùng được ---
+import { PLUS_FLOORS, PLUS_PROD, PLUS_LAYOUT, BLIND } from '../mallplus.js';
+{
+  assert.deepEqual(Object.keys(PLUS_FLOORS), ['mall8', 'mall9', 'mall10', 'mall11']);
+  for (const [k, f] of Object.entries(PLUS_FLOORS)) { assert.equal(MD.FLOORS[k].b, 'mall', k + ' phải thuộc TTTM'); assert.equal(f.s, 'T' + k.slice(4)) }
+  const fl = { 11: 'mall8', 12: 'mall9', 13: 'mall10', 14: 'mall11' };
+  for (const [k, c] of Object.entries(PLUS_COUNTERS)) { assert(fl[c.f], k + ' tầng lạ'); assert(PLUS_PROD[k]?.length >= 7, k + ' ít hàng'); assert(PLUS_LAYOUT[fl[c.f]].some(r => r[0] === k), k + ' chưa đặt lên tầng') }
+  const USE = /^(book|stat|toy|blind|fig|pet|home|appl|kit|sleep|gym|med|top|bot|shoe|acc|ring|neck|brace|watch):/;
+  for (const [k, list] of Object.entries(PLUS_PROD)) for (const p of list) {
+    assert(p[2] > 0 && p[1], k + ' món lỗi');
+    if (PLUS_COUNTERS[k].food) assert(!p[4], 'đồ ăn không cần w: ' + p[1]); else assert(USE.test(p[4]), 'món chưa dùng được (thiếu w): ' + p[1]);
+    if (/^blind:/.test(p[4])) assert(BLIND[p[4].slice(6)], 'dòng blind box lạ ' + p[1]);
+  }
+  const src = readFileSync(new URL('../room.html', import.meta.url), 'utf8');
+  for (const p of Object.values(PLUS_PROD).flat()) { const m = /^home:(\w+)/.exec(p[4] || ''); if (m) assert(new RegExp('\\n ' + m[1] + ':\\{n:').test(src), 'đồ nội thất không có trong CAT: ' + m[1]) }
+  for (const k of Object.keys(PLUS_FLOORS)) assert(src.includes("'room-" + k + "':'đang"), 'thiếu nhãn trạng thái ' + k);
+  for (const t of ['gamezone', 'cinema']) assert(src.includes(' ' + t + ':{n:'), 'thiếu quầy đặc biệt ' + t);
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  for (const f of ['./mallplus.js', './arcade/drive.js', './arcade/runner.js']) assert(sw.includes("'" + f + "'"), 'sw.js thiếu ' + f);
+}
+console.log('mall 8-11 ok');
+// --- Sân tập lái + Đường đua vô tận ---
+import { roadCx, roadHw, onRoad, inBay, carCorners, BAY, project, runRow, runSpeed, LOW } from '../arcade/logic.js';
+{
+  for (const id of ['drive', 'runner']) assert(GAMES.find(g => g.id === id)?.record, 'thiếu game ' + id);
+  for (let y = 100; y < 3900; y += 10) { assert(onRoad(roadCx(y), y), 'tim đường phải đi được ở y ' + y); assert(!onRoad(roadCx(y) + roadHw(y) + 30, y) || (y > BAY.y0 && y < BAY.y1), 'ngoài lề phải là cỏ ở y ' + y) }
+  assert(inBay(carCorners((BAY.x0 + BAY.x1) / 2, (BAY.y0 + BAY.y1) / 2, Math.PI / 2)), 'xe nằm ngang phải vừa ô ghép');
+  assert(!inBay(carCorners(180, 1205, 0)), 'xe trên đường không tính là đã ghép');
+  assert(project(0).p === 1 && project(1000).p < 0.2 && project(1000).y < project(100).y, 'phối cảnh');
+  assert(runSpeed(1e9) <= 900 && runSpeed(0) > 0);
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 2000; i++) { const r = runRow(rnd, i % 30); assert(r.some(x => !x || !['truck', 'barrier', 'cone', 'ramp'].includes(x)), 'hàng chặn kín 3 làn') }
+  assert(LOW.has('barrier') && !LOW.has('truck'), 'xe tải không nhảy qua được');
+}
+console.log('drive+runner logic ok');

@@ -13,7 +13,7 @@ Phiên mới đọc file này trước. Nếu file và code nói khác nhau, tin
 - Đây là PWA (web app cài lên điện thoại như app) cho một cặp đôi, viết bằng HTML/JS thuần, không có bước build. Repo `hiull/tomortle`, chạy trên **GitHub Pages**.
 - **Triển khai:**
   - Commit rồi push thẳng lên `main`. Chủ app đã đồng ý cách này.
-  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v88`).
+  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v102`).
   - Mỗi lần sửa `app.css`, tăng `?v=` của nó trong mọi trang `.html` và trong `sw.js` (hiện là `v=17`).
 - **Backend:** Supabase, project `yktkofupegtvrviynnjk`.
   - Bảng `shared_state(key, data jsonb, updated_by, updated_at)` có RLS (quy tắc quyền đọc/ghi) qua hàm `is_member()`.
@@ -76,3 +76,10 @@ Môi trường `tomortle` có setup script: tự tóm tắt ở 50% (`CLAUDE_AUT
 - Kỷ lục: `shared_state` khoá `arcade-<userId>` = `{ [gameId]: số }`; `api.saveBest(key, value, lowerIsBetter)` trả true nếu phá kỷ lục. Thêm trò mới: thêm vào `GAMES`, tạo `arcade/<id>.js`, thêm vào `SHELL` của `sw.js`, viết case `arcade<Id>` trong `tests/smoke.mjs`.
 - Trò: puzzle (Xếp tranh, ảnh Album hoặc tranh canvas sẵn), fishing (sổ cá lưu `localStorage arcade-fish-<id>`), delivery (xe từ `car-<id>`/`cartype-<id>`, ảnh `cars/`), shop (giá từ market.js quầy f<=3), guess (Vẽ & đoán realtime qua `api.channel()`, giao thức sự kiện `g` {ev: hello|bye|round|word|mask|stroke|clear|guess|result}).
 - Nút ‹ của trang phụ (common.js `header`) về trang Nhà, chỉ về phòng chung khi đi từ phòng chung.
+
+## TTTM tầng 8-11, phòng gym, sân tập lái, đường đua (12/2026)
+- **TTTM T8-T11** nằm ở `mallplus.js` (`PLUS_COUNTERS` f 11-14, `PLUS_FLOORS`, `PLUS_PROD`, `PLUS_LAYOUT`, `BLIND`); `market.js` gộp vào trước khi dựng `ALL` và re-export `BLIND`, `PLUS_LAYOUT`. T8 sách · đồ chơi · blind box · pet shop + quầy `gamezone` (mở Góc chơi). T9 nội thất · điện máy · đồ bếp · chăn ga. T10 khu ẩm thực (`food:1` → đồ vào `pantry`, không vào tủ đồ/Chợ Pass) + quầy `cinema` (xem phim chung, combo bắp nước 89k trừ ví). T11 đồ tập · dụng cụ gym · kính · trang sức · đồng hồ · nhà thuốc.
+- **Món dùng được** qua `w` trong 🎒 › 📦 Khác (`bagUse` trong `room.html`, `USE_RE`/`USE_LBL`): `book:` đọc, `stat:` viết thư, `toy:` chơi, `blind:<dòng>` mở hộp → `fig:` tượng (hộp ẩn 1/12), `pet:food|toy|acc|bath` (chỉ ở 🛏️ phòng ngủ có thú cưng), `home:<loại CAT>:#màu` đặt vào phòng trong nhà (`homePlace`), `appl:` bật đồ điện, `kit:` mang vào bếp, `sleep:`, `gym:<bài>`, `med:`. Quần áo/kính/trang sức dùng mã mặc có sẵn.
+- **Phòng gym** `room.html?r=gym` (không thuộc nhà): máy chạy, xe đạp, tạ, ghế đẩy, bao cát, thảm yoga, cây nước; NPC `coach`, `gymrat`. `workout(k)` lưu `gym-<id>` {xp, streak, last, kcal} (mỗi người một khoá, ngày theo giờ máy `ymd()`), cấp `gymLvl`. Demo có `__dbg.workout`.
+- **Góc chơi** thêm `arcade/drive.js` (Sân tập lái: sa hình 100 điểm, đạt từ 80; hook demo `__arcade.game.ctl/step/set/belt`) và `arcade/runner.js` (Đường đua vô tận 3 làn, hook `put/clear/act/step`). Logic thuần ở cuối `arcade/logic.js` (`roadCx`, `onRoad`, `inBay`, `project`, `runRow`…). Lối vào: bản đồ 🗺️ (mục `@arcade.html?...`), quầy 🕹️ T8, menu xe ở Gara.
+- Test mới: `node tests/data.mjs` (mall 8-11, drive+runner logic); smoke `mallNewFloors`, `mallBuyAndUse`, `gymWorkout`, `arcadeDrive`, `arcadeRunner`.

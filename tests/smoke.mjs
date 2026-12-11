@@ -26,7 +26,7 @@ const cases = {
   },
   async arcadeBackFlow() {
     const p = await open('arcade.html?demo', {}, undefined, () => window.__arcade);
-    for (const id of ['puzzle', 'fishing', 'delivery', 'shop', 'guess']) {
+    for (const id of ['puzzle', 'fishing', 'delivery', 'shop', 'guess', 'drive', 'runner']) {
       await p.click(`[data-game=${id}]`); await p.waitForFunction(i => window.__arcade.id === i && window.__arcade.game, id, { timeout: 4000 });
       await p.click('#abBack'); await p.waitForSelector('[data-game]', { timeout: 3000 });
       assert(!p.url().includes('g='), 'nút ‹ phải về hub: ' + p.url());
@@ -136,7 +136,7 @@ const cases = {
     const p = await open('arcade.html?demo', {}, undefined, () => window.__arcade);
     const txt = await p.evaluate(() => document.body.innerText);
     assert(txt.includes('Chơi cùng nhau') && txt.includes('Chơi một mình'), 'thiếu nhóm: ' + txt.slice(0, 120));
-    assert.equal(await p.evaluate(() => document.querySelectorAll('[data-game]').length), 9, 'số thẻ game');
+    assert.equal(await p.evaluate(() => document.querySelectorAll('[data-game]').length), 11, 'số thẻ game');
     assert.equal(await p.evaluate(() => document.querySelector('.hback')?.getAttribute('href')), './', 'nút ‹ phải về trang Nhà');
     assert.equal(await p.evaluate(() => window.__arcade.api.saveBest('x', 5)), true);
     assert.equal(await p.evaluate(() => window.__arcade.api.best('x')), 5);
@@ -302,7 +302,7 @@ const cases = {
   async mapRooms() {
     const p = await open('room.html?demo');
     const m = await p.evaluate(() => window.__dbg.mapRooms());
-    for (const k of ['room', 'living', 'kitchen', 'bath', 'office', 'spa', 'balcony', 'garage', 'market', 'mall', 'mall7', 'resto']) assert(m.includes(k), 'bản đồ thiếu ' + k + ': ' + m);
+    for (const k of ['room', 'living', 'kitchen', 'bath', 'office', 'spa', 'balcony', 'garage', 'market', 'mall', 'mall7', 'mall8', 'mall9', 'mall10', 'mall11', 'gym', 'resto']) assert(m.includes(k), 'bản đồ thiếu ' + k + ': ' + m);
   },
   async carTypes() {
     const init = () => { localStorage.setItem('car-x', '#1e88e5'); };
@@ -327,6 +327,70 @@ const cases = {
     await p.evaluate(() => { window.__dbg.shop('carde'); window.__dbg.cash(1e13); });
     const txt = await p.evaluate(() => document.querySelector('#shopG').innerText);
     assert(txt.includes('Mercedes-Benz G63 AMG') && txt.includes('Porsche 911'), 'quầy xe Đức thiếu xe nổi tiếng: ' + txt.slice(0, 120));
+  },
+  async mallNewFloors() {
+    const p = await open('room.html?r=mall8&demo');
+    const t = await p.evaluate(() => document.querySelector('.ftabs')?.textContent || '');
+    for (const f of ['T8', 'T9', 'T10', 'T11', 'T7']) assert(t.includes(f), 'ftabs thiếu ' + f + ': ' + t);
+    const it = await p.evaluate(() => window.__dbg.items());
+    for (const k of ['books', 'toys', 'blindbox', 'petshop', 'gamezone', 'checkout', 'lift']) assert(it.includes(k), 'T8 thiếu ' + k);
+    assert(await p.evaluate(() => window.__dbg.reach(5, 5)), 'T8 không tới được quầy thu ngân');
+    for (const [k, need] of [['mall9', 'furni'], ['mall10', 'cinema'], ['mall11', 'jewelry']]) { const q = await open('room.html?r=' + k + '&demo'); const i2 = await q.evaluate(() => window.__dbg.items()); assert(i2.includes(need), k + ' thiếu ' + need + ': ' + i2); assert(await q.evaluate(() => window.__dbg.reach(5, 5)), k + ' không tới được thu ngân') }
+  },
+  async mallBuyAndUse() {
+    const buy = async (floor, counter, name) => {
+      const p = await open('room.html?r=' + floor + '&demo');
+      await p.evaluate(() => window.__dbg.cash(1e9)); await p.evaluate(k => window.__dbg.shop(k), counter);
+      const ok = await p.evaluate(n => { const b = [...document.querySelectorAll('#shopG button')].find(x => x.innerText.includes(n)); if (b) b.click(); return !!b }, name);
+      assert(ok, 'không thấy món ' + name);
+      await p.evaluate(() => window.__dbg.pay()); await p.waitForTimeout(400);
+      return p;
+    };
+    const p = await buy('mall8', 'blindbox', 'Blind box Thỏ Mây');
+    await p.waitForFunction(() => JSON.stringify(JSON.parse(localStorage.getItem('demo-closet') || '{}')).includes('Blind box Thỏ Mây'), null, { timeout: 15000 });
+    await p.evaluate(() => window.__dbg.bag()); await p.evaluate(() => document.querySelector('[data-bt="other"]').click());
+    await p.evaluate(() => [...document.querySelectorAll('#bagL .cl')].find(r => r.innerText.includes('Blind box')).querySelector('[data-use]').click());
+    await p.waitForFunction(() => /fig:bunny/.test(localStorage.getItem('demo-closet') || ''), null, { timeout: 5000 }).catch(() => assert.fail('mở blind box không ra tượng'));
+    assert(!/Blind box Thỏ Mây/.test(await p.evaluate(() => localStorage.getItem('demo-closet'))), 'mở xong hộp phải mất');
+    const f = await buy('mall10', 'milktea', 'Trà sữa trân châu đường đen');
+    await f.waitForFunction(() => (localStorage.getItem('demo-pantry') || '').includes('Trà sữa trân châu đường đen'), null, { timeout: 15000 }).catch(() => assert.fail('đồ khu ẩm thực phải vào tủ lạnh'));
+    assert(!(await f.evaluate(() => localStorage.getItem('demo-closet') || '')).includes('Trà sữa trân châu'), 'đồ ăn không được vào tủ đồ');
+    const s = await buy('mall9', 'furni', 'Sofa hồng phấn 2 chỗ');
+    await s.waitForFunction(() => (localStorage.getItem('demo-closet') || '').includes('Sofa hồng phấn'), null, { timeout: 15000 });
+    const l = s; await l.goto(BASE + 'room.html?r=living&demo'); await l.waitForFunction(() => window.__room); await l.waitForTimeout(800); // cùng trình duyệt để giữ tủ đồ
+    const n0 = await l.evaluate(() => window.__dbg.items().filter(t => t === 'sofa').length);
+    await l.evaluate(() => window.__dbg.bag()); await l.evaluate(() => document.querySelector('[data-bt="other"]').click());
+    await l.evaluate(() => [...document.querySelectorAll('#bagL .cl')].find(r => r.innerText.includes('Sofa hồng')).querySelector('[data-use]').click());
+    await l.waitForTimeout(500);
+    assert.equal(await l.evaluate(() => window.__dbg.items().filter(t => t === 'sofa').length), n0 + 1, 'sofa mua về phải đặt được vào phòng khách');
+  },
+  async gymWorkout() {
+    const p = await open('room.html?r=gym&demo');
+    const it = await p.evaluate(() => window.__dbg.items());
+    for (const k of ['treadmill', 'dumbbell', 'benchpress', 'punchbag', 'gymbike', 'yogamat']) assert(it.includes(k), 'gym thiếu ' + k);
+    assert.deepEqual(await p.evaluate(() => window.__dbg.roles()), ['coach', 'gymrat']);
+    await p.evaluate(() => window.__dbg.workout('run')); await p.waitForTimeout(3300);
+    const g = await p.evaluate(id => JSON.parse(localStorage.getItem('demo-gym-' + id) || '{}'), await p.evaluate(() => window.__dbg.id()));
+    assert(g.xp === 120 && g.kcal === 120 && g.streak === 1, 'tập xong chưa lưu: ' + JSON.stringify(g));
+    assert((await p.evaluate(() => document.querySelector('#toast').innerText)).includes('kcal'), 'thiếu toast kcal');
+  },
+  async arcadeDrive() {
+    const p = await open('arcade.html?g=drive&demo', {}, undefined, () => window.__arcade && window.__arcade.game);
+    const r = await p.evaluate(() => { const G = window.__arcade.game; G.ctl.gas = true; for (let i = 0; i < 20; i++) G.step(40); const a = G.state(); return { v: a.v, score: a.score } });
+    assert(r.v > 0 && r.score === 95, 'đạp ga khi chưa thắt dây phải -5 và xe chạy: ' + JSON.stringify(r));
+    const r2 = await p.evaluate(() => { const G = window.__arcade.game; G.ctl.gas = false; G.set({ y: 3560, v: 120 }); for (let i = 0; i < 60; i++) G.step(40); return G.state() });
+    assert(r2.walkDone && r2.score === 90, 'không dừng trước vạch người đi bộ phải -5: ' + r2.score);
+    const r3 = await p.evaluate(() => { const G = window.__arcade.game; G.ctl.gas = false; G.set({ x: 20, v: 0 }); G.ctl.gas = true; for (let i = 0; i < 10; i++) G.step(40); return G.state() });
+    assert(r3.x === 20 || r3.score < 90, 'xe ngoài đường không được chạy bình thường');
+    await p.evaluate(() => window.__arcade.api.exit()); await p.waitForTimeout(200);
+    assert.equal(await p.evaluate(() => window.__arcade.game), null, 'thoát phải dọn game');
+  },
+  async arcadeRunner() {
+    const p = await open('arcade.html?g=runner&demo', {}, undefined, () => window.__arcade && window.__arcade.game);
+    const r = await p.evaluate(() => { const G = window.__arcade.game; G.clear(); for (let k = 0; k < 3; k++) G.put({ t: 'coin', lane: 1, z: 100 + k * 40 }); G.put({ t: 'truck', lane: 1, z: 600 }); for (let i = 0; i < 40; i++) G.step(20); const a = G.state(); G.act('right'); for (let i = 0; i < 100; i++) G.step(20); const b = G.state(); G.put({ t: 'truck', lane: 2, z: 200 }); for (let i = 0; i < 60 && !G.state().over; i++) G.step(20); return [a, b, G.state()] });
+    assert.equal(r[0].coins, 3, 'nhặt xu'); assert(!r[1].over && r[1].lane === 2, 'đổi làn né xe tải'); assert(r[2].over && r[2].crash === 'truck', 'đâm xe tải phải hết lượt');
+    await p.waitForFunction(() => document.querySelector('#rRetry'), null, { timeout: 3000 });
+    assert(await p.evaluate(() => window.__arcade.api.best('runner')) > 0, 'chưa lưu kỷ lục');
   },
   async mall6StillOpens() {
     const p = await open('room.html?r=mall6&demo');
