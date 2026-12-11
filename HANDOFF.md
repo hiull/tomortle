@@ -13,7 +13,7 @@ Phiên mới đọc file này trước. Nếu file và code nói khác nhau, tin
 - Đây là PWA (web app cài lên điện thoại như app) cho một cặp đôi, viết bằng HTML/JS thuần, không có bước build. Repo `hiull/tomortle`, chạy trên **GitHub Pages**.
 - **Triển khai:**
   - Commit rồi push thẳng lên `main`. Chủ app đã đồng ý cách này.
-  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v102`).
+  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v103`).
   - Mỗi lần sửa `app.css`, tăng `?v=` của nó trong mọi trang `.html` và trong `sw.js` (hiện là `v=17`).
 - **Backend:** Supabase, project `yktkofupegtvrviynnjk`.
   - Bảng `shared_state(key, data jsonb, updated_by, updated_at)` có RLS (quy tắc quyền đọc/ghi) qua hàm `is_member()`.
@@ -83,3 +83,4 @@ Môi trường `tomortle` có setup script: tự tóm tắt ở 50% (`CLAUDE_AUT
 - **Phòng gym** `room.html?r=gym` (không thuộc nhà): máy chạy, xe đạp, tạ, ghế đẩy, bao cát, thảm yoga, cây nước; NPC `coach`, `gymrat`. `workout(k)` lưu `gym-<id>` {xp, streak, last, kcal} (mỗi người một khoá, ngày theo giờ máy `ymd()`), cấp `gymLvl`. Demo có `__dbg.workout`.
 - **Góc chơi** thêm `arcade/drive.js` (Sân tập lái: sa hình 100 điểm, đạt từ 80; hook demo `__arcade.game.ctl/step/set/belt`) và `arcade/runner.js` (Đường đua vô tận 3 làn, hook `put/clear/act/step`). Logic thuần ở cuối `arcade/logic.js` (`roadCx`, `onRoad`, `inBay`, `project`, `runRow`…). Lối vào: bản đồ 🗺️ (mục `@arcade.html?...`), quầy 🕹️ T8, menu xe ở Gara.
 - Test mới: `node tests/data.mjs` (mall 8-11, drive+runner logic); smoke `mallNewFloors`, `mallBuyAndUse`, `gymWorkout`, `arcadeDrive`, `arcadeRunner`.
+- **T12 · Tổ Ấm Home** (cửa hàng nội thất, cuối `mallplus.js`, f 15): 7 quầy (phòng khách, phòng ngủ, đèn, cây, đồ treo tường, Noel & Tết, bể cá · nhà mèo). Đồ sàn mới trong `CAT`: armchair, beanbag, sidetable (nến), screen, fireplace (`it.on` lửa), hammock (nằm), monstera, cactus, xmastree (`it.off` đèn, quà dưới cây mỗi ngày `xmasGift` → ví), aquarium, cattree, grandclock. Đồ treo tường mới trong `WCAT` + `WBOX` (bắt buộc có vùng chạm, thiếu là lỗi render): painting, neon (`wi.off`), wallshelf, wallplant; màu ở `wi.c`. Món `wall:<loại>:#màu` → `wallPlace`.

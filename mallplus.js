@@ -161,3 +161,60 @@ export const PLUS_LAYOUT = {
   mall10: [['milktea', 0, 0, 0], ['cafe', 2, 0, 0], ['fastfood', 4, 0, 0], ['asianfood', 6, 0, 0], ['dessert', 0, 2, 1], ['cinema', 0, 4, 1], ['ktable', 3, 3, 0], ['chair', 3, 2, 0], ['chair', 4, 4, 2], ['checkout', 5, 6, 2], ['cartrack', 7, 7, 0], ['lift', 0, 7, 1]],
   mall11: [['sportwear', 0, 0, 0], ['gymgear', 2, 0, 0], ['eyewear', 4, 0, 0], ['jewelry', 6, 0, 0], ['watches', 0, 2, 1], ['drugstore', 0, 4, 1], ['fitting', 7, 3, 3], ['plant', 4, 3, 0], ['checkout', 5, 6, 2], ['cartrack', 7, 7, 0], ['lift', 0, 7, 1]],
 };
+/* ================= Tầng 12 · Tổ Ấm Home: cửa hàng nội thất & decor (kiểu showroom nội thất trong TTTM) ================= */
+// đồ đặt sàn: home:<loại CAT>:#màu · đồ treo tường: wall:<loại WCAT>:#màu (room.html wallPlace)
+Object.assign(PLUS_COUNTERS, {
+  homeliving: { n: 'Phòng khách · sofa · ghế', e: '🛋️', w: 2, h: 30, c: '#efebe9', s: 'low', f: 15 },
+  homebed: { n: 'Phòng ngủ · giường · tủ', e: '🛏️', w: 2, h: 30, c: '#fce4ec', s: 'low', f: 15 },
+  homelight: { n: 'Đèn trang trí', e: '💡', w: 2, h: 62, c: '#fff8e1', s: 'tall', f: 15 },
+  homeplant: { n: 'Cây xanh · chậu', e: '🪴', w: 2, h: 30, c: '#e8f5e9', s: 'low', f: 15 },
+  homewall: { n: 'Tranh · gương · đồ treo tường', e: '🖼️', w: 2, h: 62, c: '#f3e5f5', s: 'tall', f: 15 },
+  homexmas: { n: 'Trang trí Noel & Tết', e: '🎄', w: 2, h: 30, c: '#ffebee', s: 'low', f: 15 },
+  homepet: { n: 'Bể cá · nhà mèo', e: '🐠', w: 2, h: 30, c: '#e1f5fe', s: 'low', f: 15 },
+});
+PLUS_FLOORS.mall12 = { n: 'Tầng 12 · Tổ Ấm Home · nội thất & decor', s: 'T12' };
+Object.assign(PLUS_PROD, {
+  homeliving: F([
+    ['🪑', 'Ghế bành nhung hồng', 3490000, 'home:armchair:#f4a6c0'], ['🪑', 'Ghế bành da nâu cổ điển', 7900000, 'home:armchair:#8d5a3b'], ['🪑', 'Ghế bành vải lanh kem', 2990000, 'home:armchair:#efe3d0'],
+    ['🫘', 'Ghế lười hạt xốp xanh mint', 890000, 'home:beanbag:#80cbc4'], ['🫘', 'Ghế lười hình gấu', 1190000, 'home:beanbag:#d4a373'], ['🛋️', 'Sofa góc chữ L xám', 18900000, 'home:sofa:#9e9e9e'],
+    ['🛋️', 'Sofa băng nhung xanh navy', 11900000, 'home:sofa:#3d5a80'], ['☕', 'Bàn trà mặt đá tròn', 2490000, 'home:sidetable:#eceff1'], ['🪵', 'Bàn bên gỗ óc chó', 1390000, 'home:sidetable:#6d4c41'],
+    ['🔥', 'Lò sưởi điện giả củi', 6900000, 'home:fireplace:#efebe9'], ['🔥', 'Lò sưởi gạch đỏ cổ điển', 14900000, 'home:fireplace:#a1503a'], ['🎎', 'Bình phong gỗ chạm hoa', 3900000, 'home:screen:#c69c72'],
+    ['🎎', 'Bình phong mây tre đan', 1890000, 'home:screen:#e0c48c'], ['🛋️', 'Sofa Chesterfield da thật nhập Ý', 129000000, 'home:sofa:#5d2e1f'],
+  ]),
+  homebed: F([
+    ['🛏️', 'Giường bọc nhung hồng', 12900000, 'home:bed:#f4a6c0'], ['🛏️', 'Giường gỗ trắng Bắc Âu', 9900000, 'home:bed:#fafafa'], ['🛏️', 'Giường công chúa có rèm', 24900000, 'home:bed:#e1bee7'],
+    ['👗', 'Tủ quần áo gỗ sồi 3 cánh', 8900000, 'home:wardrobe:#d7b98e'], ['👗', 'Tủ quần áo trắng cánh lùa', 7490000, 'home:wardrobe:#fafafa'], ['🪵', 'Tab đầu giường có ngăn kéo', 990000, 'home:sidetable:#d9a87c'],
+    ['🏝️', 'Võng cotton treo trong nhà', 1590000, 'home:hammock:#ffcc80'], ['🏝️', 'Võng macrame boho', 2290000, 'home:hammock:#fff3e0'], ['🧸', 'Gấu bông trắng tuyết 1m2', 690000, 'home:teddy:#fafafa'],
+    ['🧶', 'Thảm lông cừu trắng', 2490000, 'home:rug:#fafafa'], ['🧶', 'Thảm hoa tulip', 1290000, 'home:rug:#f8bbd0'],
+  ]),
+  homelight: F([
+    ['💡', 'Đèn cây vòng cung', 2990000, 'home:lamp:#cfd8dc'], ['💡', 'Đèn cây giấy Nhật', 890000, 'home:lamp:#fff3e0'], ['💡', 'Đèn cây tulip hồng', 1490000, 'home:lamp:#f8bbd0'],
+    ['🏮', 'Đèn lồng Hội An đỏ', 350000, 'home:lantern:#e53935'], ['🏮', 'Đèn lồng Hội An vàng', 350000, 'home:lantern:#fdd835'], ['✨', 'Dây đèn đom đóm 10m', 190000, 'wall:fairy'],
+    ['💗', 'Đèn neon chữ “Love you”', 1290000, 'wall:neon:#ff4fd8'], ['💙', 'Đèn neon chữ “Home”', 1290000, 'wall:neon:#33e1ff'], ['💛', 'Đèn neon mặt trăng', 990000, 'wall:neon:#ffd600'],
+    ['💡', 'Đèn chùm pha lê mini', 18900000, 'home:lamp:#e1f5fe'],
+  ]),
+  homeplant: F([
+    ['🪴', 'Cây trầu bà lá xẻ Monstera', 790000, 'home:monstera:#c98b6b'], ['🪴', 'Cây Monstera khổng lồ chậu sứ', 2490000, 'home:monstera:#fafafa'], ['🌵', 'Chậu xương rồng tai thỏ', 120000, 'home:cactus:#e07a5f'],
+    ['🌵', 'Bộ 3 xương rồng mini', 190000, 'home:cactus:#ffccbc'], ['🌿', 'Cây lưỡi hổ', 350000, 'home:plant:#8d6e63'], ['🌿', 'Cây kim tiền', 450000, 'home:plant:#fafafa'],
+    ['🌷', 'Bồn hoa tulip', 690000, 'home:flowerbed:#9c6b4f'], ['💐', 'Bình hoa mẫu đơn', 890000, 'home:vase:#f8bbd0'], ['🌱', 'Giỏ cây trầu bà treo tường', 290000, 'wall:wallplant:#c69c72'],
+    ['🌳', 'Cây ô liu cổ thụ nhập khẩu', 35000000, 'home:monstera:#5d4037'],
+  ]),
+  homewall: F([
+    ['🖼️', 'Tranh sơn dầu hoa hướng dương', 1490000, 'wall:painting:#ffd54f'], ['🖼️', 'Tranh biển hoàng hôn', 1290000, 'wall:painting:#ff8a65'], ['🖼️', 'Tranh trừu tượng hồng tím', 990000, 'wall:painting:#ce93d8'],
+    ['🖼️', 'Tranh phố cổ Hà Nội', 2490000, 'wall:painting:#a1887f'], ['🪞', 'Gương tròn viền mây', 1190000, 'wall:mirror'], ['🕰️', 'Đồng hồ treo tường gỗ', 590000, 'wall:clock'],
+    ['🕰️', 'Đồng hồ quả lắc đứng', 8900000, 'home:grandclock:#6d4c41'], ['📚', 'Kệ treo tường gỗ thông', 450000, 'wall:wallshelf:#d9a87c'], ['📚', 'Kệ treo tường trắng', 390000, 'wall:wallshelf:#fafafa'],
+    ['🖼️', 'Khung ảnh đôi kỷ niệm', 250000, 'wall:frame'], ['🎏', 'Dây cờ tam giác', 99000, 'wall:garland'], ['🖼️', 'Tranh sơn mài danh hoạ (bản gốc)', 450000000, 'wall:painting:#c62828'],
+  ]),
+  homexmas: F([
+    ['🎄', 'Cây thông Noel 1m8 có đèn', 1990000, 'home:xmastree:#2e7d32'], ['🎄', 'Cây thông tuyết trắng', 2490000, 'home:xmastree:#e3f2fd'], ['🎄', 'Cây thông hồng', 1790000, 'home:xmastree:#f48fb1'],
+    ['🎁', 'Hộp quà Noel trang trí', 150000, 'home:gift:#e53935'], ['🎈', 'Chùm bóng bay đỏ vàng', 120000, 'home:balloon:#e53935'], ['🏮', 'Đèn lồng Tết đỏ', 250000, 'home:lantern:#c62828'],
+    ['🌸', 'Cành đào Nhật Tân', 690000, 'home:vase:#f48fb1'], ['🌼', 'Chậu mai vàng', 890000, 'home:vase:#ffd600'], ['🎏', 'Dây cờ Merry Christmas', 89000, 'wall:garland'], ['✨', 'Dây đèn nhấp nháy Noel', 150000, 'wall:fairy'],
+  ]),
+  homepet: F([
+    ['🐠', 'Bể cá cảnh 60cm', 1990000, 'home:aquarium:#4fc3f7'], ['🐠', 'Bể cá thuỷ sinh 1m2', 8900000, 'home:aquarium:#26a69a'], ['🐠', 'Bể cá Koi trong nhà', 29900000, 'home:aquarium:#1565c0'],
+    ['🐈', 'Nhà cây cho mèo 3 tầng', 1290000, 'home:cattree:#d7ccc8'], ['🐈', 'Nhà cây mèo hình xương rồng', 1690000, 'home:cattree:#81c784'], ['🛏️', 'Ổ nệm mây cho thú cưng', 450000, 'home:petbed:#e0c48c'],
+    ['🛏️', 'Ổ nệm hình bánh donut', 390000, 'home:petbed:#f8bbd0'],
+  ]),
+});
+PLUS_LAYOUT.mall12 = [['homeliving', 0, 0, 0], ['homebed', 2, 0, 0], ['homelight', 4, 0, 0], ['homewall', 6, 0, 0], ['homeplant', 0, 2, 1], ['homexmas', 0, 4, 1], ['homepet', 7, 2, 3],
+  ['armchair', 3, 3, 0], ['sidetable', 4, 3, 0], ['xmastree', 5, 3, 0], ['aquarium', 7, 5, 3], ['monstera', 3, 5, 0], ['checkout', 5, 6, 2], ['cartrack', 7, 7, 0], ['lift', 0, 7, 1]];

@@ -331,11 +331,11 @@ const cases = {
   async mallNewFloors() {
     const p = await open('room.html?r=mall8&demo');
     const t = await p.evaluate(() => document.querySelector('.ftabs')?.textContent || '');
-    for (const f of ['T8', 'T9', 'T10', 'T11', 'T7']) assert(t.includes(f), 'ftabs thiếu ' + f + ': ' + t);
+    for (const f of ['T8', 'T9', 'T10', 'T11', 'T12', 'T7']) assert(t.includes(f), 'ftabs thiếu ' + f + ': ' + t);
     const it = await p.evaluate(() => window.__dbg.items());
     for (const k of ['books', 'toys', 'blindbox', 'petshop', 'gamezone', 'checkout', 'lift']) assert(it.includes(k), 'T8 thiếu ' + k);
     assert(await p.evaluate(() => window.__dbg.reach(5, 5)), 'T8 không tới được quầy thu ngân');
-    for (const [k, need] of [['mall9', 'furni'], ['mall10', 'cinema'], ['mall11', 'jewelry']]) { const q = await open('room.html?r=' + k + '&demo'); const i2 = await q.evaluate(() => window.__dbg.items()); assert(i2.includes(need), k + ' thiếu ' + need + ': ' + i2); assert(await q.evaluate(() => window.__dbg.reach(5, 5)), k + ' không tới được thu ngân') }
+    for (const [k, need] of [['mall9', 'furni'], ['mall10', 'cinema'], ['mall11', 'jewelry'], ['mall12', 'homewall']]) { const q = await open('room.html?r=' + k + '&demo'); const i2 = await q.evaluate(() => window.__dbg.items()); assert(i2.includes(need), k + ' thiếu ' + need + ': ' + i2); assert(await q.evaluate(() => window.__dbg.reach(5, 5)), k + ' không tới được thu ngân') }
   },
   async mallBuyAndUse() {
     const buy = async (floor, counter, name) => {
@@ -363,6 +363,26 @@ const cases = {
     await l.evaluate(() => [...document.querySelectorAll('#bagL .cl')].find(r => r.innerText.includes('Sofa hồng')).querySelector('[data-use]').click());
     await l.waitForTimeout(500);
     assert.equal(await l.evaluate(() => window.__dbg.items().filter(t => t === 'sofa').length), n0 + 1, 'sofa mua về phải đặt được vào phòng khách');
+  },
+  async decorStore() {
+    const p = await open('room.html?r=mall12&demo');
+    await p.evaluate(() => window.__dbg.cash(1e10));
+    for (const [k, n] of [['homewall', 'Tranh biển hoàng hôn'], ['homeliving', 'Ghế bành nhung hồng'], ['homexmas', 'Cây thông Noel 1m8 có đèn']]) {
+      await p.evaluate(k => window.__dbg.shop(k), k);
+      assert(await p.evaluate(n => { const b = [...document.querySelectorAll('#shopG button')].find(x => x.innerText.includes(n)); if (b) b.click(); return !!b }, n), 'không thấy ' + n);
+    }
+    await p.evaluate(() => window.__dbg.pay());
+    await p.waitForFunction(() => (localStorage.getItem('demo-closet') || '').includes('Cây thông Noel 1m8'), null, { timeout: 20000 });
+    await p.goto(BASE + 'room.html?r=living&demo'); await p.waitForFunction(() => window.__room); await p.waitForTimeout(800);
+    const w0 = await p.evaluate(() => window.__room.R.walls.length), i0 = await p.evaluate(() => window.__dbg.items().length);
+    for (const n of ['Tranh biển', 'Ghế bành nhung', 'Cây thông Noel']) {
+      await p.evaluate(() => window.__dbg.bag()); await p.evaluate(() => document.querySelector('[data-bt="other"]').click());
+      await p.evaluate(n => [...document.querySelectorAll('#bagL .cl')].find(r => r.innerText.includes(n)).querySelector('[data-use]').click(), n);
+      await p.waitForTimeout(400);
+    }
+    const r = await p.evaluate(() => ({ walls: window.__room.R.walls.map(w => w.t), items: window.__dbg.items() }));
+    assert.equal(r.walls.length, w0 + 1, 'tranh phải treo lên tường'); assert(r.walls.includes('painting'));
+    assert(r.items.includes('armchair') && r.items.includes('xmastree') && r.items.length === i0 + 2, 'ghế bành + cây thông phải đặt vào phòng: ' + r.items);
   },
   async gymWorkout() {
     const p = await open('room.html?r=gym&demo');

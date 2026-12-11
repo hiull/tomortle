@@ -170,11 +170,11 @@ console.log('2026 H2 phones ok');
 // --- TTTM tầng 8-11: mua được, dùng được ---
 import { PLUS_FLOORS, PLUS_PROD, PLUS_LAYOUT, BLIND } from '../mallplus.js';
 {
-  assert.deepEqual(Object.keys(PLUS_FLOORS), ['mall8', 'mall9', 'mall10', 'mall11']);
+  assert.deepEqual(Object.keys(PLUS_FLOORS), ['mall8', 'mall9', 'mall10', 'mall11', 'mall12']);
   for (const [k, f] of Object.entries(PLUS_FLOORS)) { assert.equal(MD.FLOORS[k].b, 'mall', k + ' phải thuộc TTTM'); assert.equal(f.s, 'T' + k.slice(4)) }
-  const fl = { 11: 'mall8', 12: 'mall9', 13: 'mall10', 14: 'mall11' };
+  const fl = { 11: 'mall8', 12: 'mall9', 13: 'mall10', 14: 'mall11', 15: 'mall12' };
   for (const [k, c] of Object.entries(PLUS_COUNTERS)) { assert(fl[c.f], k + ' tầng lạ'); assert(PLUS_PROD[k]?.length >= 7, k + ' ít hàng'); assert(PLUS_LAYOUT[fl[c.f]].some(r => r[0] === k), k + ' chưa đặt lên tầng') }
-  const USE = /^(book|stat|toy|blind|fig|pet|home|appl|kit|sleep|gym|med|top|bot|shoe|acc|ring|neck|brace|watch):/;
+  const USE = /^(wall|book|stat|toy|blind|fig|pet|home|appl|kit|sleep|gym|med|top|bot|shoe|acc|ring|neck|brace|watch):/;
   for (const [k, list] of Object.entries(PLUS_PROD)) for (const p of list) {
     assert(p[2] > 0 && p[1], k + ' món lỗi');
     if (PLUS_COUNTERS[k].food) assert(!p[4], 'đồ ăn không cần w: ' + p[1]); else assert(USE.test(p[4]), 'món chưa dùng được (thiếu w): ' + p[1]);
@@ -182,6 +182,8 @@ import { PLUS_FLOORS, PLUS_PROD, PLUS_LAYOUT, BLIND } from '../mallplus.js';
   }
   const src = readFileSync(new URL('../room.html', import.meta.url), 'utf8');
   for (const p of Object.values(PLUS_PROD).flat()) { const m = /^home:(\w+)/.exec(p[4] || ''); if (m) assert(new RegExp('\\n ' + m[1] + ':\\{n:').test(src), 'đồ nội thất không có trong CAT: ' + m[1]) }
+  { const wc = src.match(/const WCAT=\{(.*?)\};/)[1]; for (const p of Object.values(PLUS_PROD).flat()) { const m = /^wall:(\w+)/.exec(p[4] || ''); if (m) assert(wc.includes(m[1] + ':{n:'), 'đồ treo tường không có trong WCAT: ' + m[1]) } }
+  assert(PLUS_PROD.homeliving.length + PLUS_PROD.homewall.length >= 20, 'cửa hàng nội thất ít hàng');
   for (const k of Object.keys(PLUS_FLOORS)) assert(src.includes("'room-" + k + "':'đang"), 'thiếu nhãn trạng thái ' + k);
   for (const t of ['gamezone', 'cinema']) assert(src.includes(' ' + t + ':{n:'), 'thiếu quầy đặc biệt ' + t);
   const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
