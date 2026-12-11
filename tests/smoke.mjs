@@ -250,7 +250,7 @@ const cases = {
       const t = await p.evaluate(() => [...document.querySelectorAll('#roomTabs .ftabs button')].map(b => b.dataset.r + (b.classList.contains('on') ? '*' : '')));
       assert.equal(t.length, 8, r + ' số tab: ' + t);
       assert(t.includes(r + '*'), r + ' không có tab đang chọn: ' + t);
-      assert.equal(await p.evaluate(() => document.querySelectorAll('#dock button').length), 4, r + ' dock');
+      assert.equal(await p.evaluate(() => document.querySelectorAll('#dock button').length), 6, r + ' dock (Nhà, Siêu thị, TTTM, Nhà hàng, Workshop, Gym)');
     }
     for (const r of ['mall7', 'market']) {
       const p = await open('room.html?r=' + r + '&demo');

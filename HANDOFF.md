@@ -13,7 +13,7 @@ Phiên mới đọc file này trước. Nếu file và code nói khác nhau, tin
 - Đây là PWA (web app cài lên điện thoại như app) cho một cặp đôi, viết bằng HTML/JS thuần, không có bước build. Repo `hiull/tomortle`, chạy trên **GitHub Pages**.
 - **Triển khai:**
   - Commit rồi push thẳng lên `main`. Chủ app đã đồng ý cách này.
-  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v104`).
+  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v105`).
   - Mỗi lần sửa `app.css`, tăng `?v=` của nó trong mọi trang `.html` và trong `sw.js` (hiện là `v=17`).
 - **Backend:** Supabase, project `yktkofupegtvrviynnjk`.
   - Bảng `shared_state(key, data jsonb, updated_by, updated_at)` có RLS (quy tắc quyền đọc/ghi) qua hàm `is_member()`.
@@ -84,7 +84,7 @@ Môi trường `tomortle` có setup script: tự tóm tắt ở 50% (`CLAUDE_AUT
 - **Góc chơi** thêm `arcade/drive.js` (Sân tập lái: sa hình 100 điểm, đạt từ 80; hook demo `__arcade.game.ctl/step/set/belt`) và `arcade/runner.js` (Đường đua vô tận 3 làn, hook `put/clear/act/step`). Logic thuần ở cuối `arcade/logic.js` (`roadCx`, `onRoad`, `inBay`, `project`, `runRow`…). Lối vào: bản đồ 🗺️ (mục `@arcade.html?...`), quầy 🕹️ T8, menu xe ở Gara.
 - Test mới: `node tests/data.mjs` (mall 8-11, drive+runner logic); smoke `mallNewFloors`, `mallBuyAndUse`, `gymWorkout`, `arcadeDrive`, `arcadeRunner`.
 - **T12 · Tổ Ấm Home** (cửa hàng nội thất, cuối `mallplus.js`, f 15): 7 quầy (phòng khách, phòng ngủ, đèn, cây, đồ treo tường, Noel & Tết, bể cá · nhà mèo). Đồ sàn mới trong `CAT`: armchair, beanbag, sidetable (nến), screen, fireplace (`it.on` lửa), hammock (nằm), monstera, cactus, xmastree (`it.off` đèn, quà dưới cây mỗi ngày `xmasGift` → ví), aquarium, cattree, grandclock. Đồ treo tường mới trong `WCAT` + `WBOX` (bắt buộc có vùng chạm, thiếu là lỗi render): painting, neon (`wi.off`), wallshelf, wallplant; màu ở `wi.c`. Món `wall:<loại>:#màu` → `wallPlace`.
-- **Phố Workshop** `room.html?r=workshop` (ngoài nhà): 12 bàn `wstation` (trường `ws`), dữ liệu `WS` (học phí, lựa chọn, 4 bước chạm, thành phẩm có `w` dùng được; món có cờ thứ 7 làm đôi, tặng người ấy 1 cái). Học phí trừ ví (`walletAdd`), đồ ăn vào pantry (`closetAddTo` cho đồ khác). Dùng modal `#mInfo`.
+- **Phố Workshop** `room.html?r=workshop` (ngoài nhà, nút 🛠️ trên dock + cửa ra vào; dock có 6 nút, Gym 🏋️ cũng ở đó): 12 bàn `wstation` (trường `ws`), dữ liệu `WS` (học phí, lựa chọn, 4 bước chạm, thành phẩm có `w` dùng được; món có cờ thứ 7 làm đôi, tặng người ấy 1 cái). Học phí trừ ví (`walletAdd`), đồ ăn vào pantry (`closetAddTo` cho đồ khác). Dùng modal `#mInfo`.
 - **Việc làm hằng ngày**: app 💼 trong điện thoại game. `JOBS` 12 việc, `jobsToday()` chọn 6 việc theo ngày (cố định trong ngày), mỗi việc 1 ca/ngày (`localStorage jobs-<id>-<ngày>`). Đến đúng phòng (`&job=<id>`) → 8 lượt chọn đúng món trong 5 giây, lương = lương × đúng/8 vào ví chung.
 - **Theo mùa** `season()`: tháng 12 Noel, 15/1–25/2 Tết; vào nhà mỗi ngày 1 gợi ý, nút mở T12 quầy `homexmas` (`&shop=<quầy>` tự mở quầy).
 - **Robot dọn nhà**: mua/bật `appl:robot` → `localStorage robot-<id>` → NPC robot ở mọi phòng trong nhà. **Bằng lái**: đậu sa hình ghi `license-<id>`, gara tự treo `WCAT license`. **Kệ tượng** `figshelf` (danh sách `figs-<id>`), tự đặt ở phòng ngủ khi có tượng. **Gym đôi**: người ấy cùng phòng (`livePa()`) thì điểm x2. **Xu Đường đua**: 1 xu = 500đ vào ví chung, tối đa 100.000đ/ngày (`coinPay`, `api.walletAdd` trong arcade.js).
