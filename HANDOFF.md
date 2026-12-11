@@ -13,7 +13,7 @@ Phiên mới đọc file này trước. Nếu file và code nói khác nhau, tin
 - Đây là PWA (web app cài lên điện thoại như app) cho một cặp đôi, viết bằng HTML/JS thuần, không có bước build. Repo `hiull/tomortle`, chạy trên **GitHub Pages**.
 - **Triển khai:**
   - Commit rồi push thẳng lên `main`. Chủ app đã đồng ý cách này.
-  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v105`).
+  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v106`).
   - Mỗi lần sửa `app.css`, tăng `?v=` của nó trong mọi trang `.html` và trong `sw.js` (hiện là `v=17`).
 - **Backend:** Supabase, project `yktkofupegtvrviynnjk`.
   - Bảng `shared_state(key, data jsonb, updated_by, updated_at)` có RLS (quy tắc quyền đọc/ghi) qua hàm `is_member()`.
@@ -88,3 +88,4 @@ Môi trường `tomortle` có setup script: tự tóm tắt ở 50% (`CLAUDE_AUT
 - **Việc làm hằng ngày**: app 💼 trong điện thoại game. `JOBS` 12 việc, `jobsToday()` chọn 6 việc theo ngày (cố định trong ngày), mỗi việc 1 ca/ngày (`localStorage jobs-<id>-<ngày>`). Đến đúng phòng (`&job=<id>`) → 8 lượt chọn đúng món trong 5 giây, lương = lương × đúng/8 vào ví chung.
 - **Theo mùa** `season()`: tháng 12 Noel, 15/1–25/2 Tết; vào nhà mỗi ngày 1 gợi ý, nút mở T12 quầy `homexmas` (`&shop=<quầy>` tự mở quầy).
 - **Robot dọn nhà**: mua/bật `appl:robot` → `localStorage robot-<id>` → NPC robot ở mọi phòng trong nhà. **Bằng lái**: đậu sa hình ghi `license-<id>`, gara tự treo `WCAT license`. **Kệ tượng** `figshelf` (danh sách `figs-<id>`), tự đặt ở phòng ngủ khi có tượng. **Gym đôi**: người ấy cùng phòng (`livePa()`) thì điểm x2. **Xu Đường đua**: 1 xu = 500đ vào ví chung, tối đa 100.000đ/ngày (`coinPay`, `api.walletAdd` trong arcade.js).
+- **Cây**: `isSharedPlant(it)` = cây chung lớn dần khi tưới (cây `plant` đầu tiên không có `buy`); cây mua về (`homePlace` gắn `buy:1`) và cây ở cửa hàng luôn vẽ xanh tốt. Danh mục 🎨 trang trí ẩn đồ nội bộ (`DECOR_HIDE`, quầy hàng, bằng lái).

@@ -1035,7 +1035,7 @@ function drawItem(it){
   fquad(it,.26,.74,.65,39,50,'#bde0fe');{const p=lp3(it,.82,.75,35);circ(p[0],p[1]-4,3,'#fff','#ccc');}break;
  case'fridge':parts(it,[[.08,.92,.1,.9,0,66,c]]);{fquad(it,.1,.9,.1,43,44,'rgba(0,0,0,.18)',null);fquad(it,.78,.83,.1,48,60,'#c8c8cf',null);fquad(it,.78,.83,.1,22,38,'#c8c8cf',null);
   const n1=fquad(it,.2,.42,.1,50,60,'#ffd166',null),n2=fquad(it,.45,.65,.1,26,36,'#ffb3c9',null);const m=lp3(it,.3,.1,58);circ(m[0],m[1],1.5,'#e63946')}break;
- case'plant':{parts(it,[[.28,.72,.28,.72,0,16,c],[.25,.75,.25,.75,16,4,shade(c,.1),.5,.5]]);const st=plantStage(),dry=plantDry();const top=lp3(it,.5,.5,20);const lc=dry?'#b5a26a':'#6ab04c',lc2=dry?'#c9b77c':'#8bd16a';
+ case'plant':{parts(it,[[.28,.72,.28,.72,0,16,c],[.25,.75,.25,.75,16,4,shade(c,.1),.5,.5]]);const own=!isSharedPlant(it),st=own?3:plantStage(),dry=own?false:plantDry();const top=lp3(it,.5,.5,20);const lc=dry?'#b5a26a':'#6ab04c',lc2=dry?'#c9b77c':'#8bd16a';
   const sz=[6,10,14,18,20][st];g.save();g.translate(top[0],top[1]);const sw=Math.sin(t*1.5)*.06;g.rotate(sw);
   if(st===0){g.strokeStyle=lc;g.lineWidth=2;g.beginPath();g.moveTo(0,0);g.lineTo(0,-8);g.stroke();ell(-3,-9,3.5,2,lc2);ell(3,-10,3.5,2,lc2)}
   else{g.strokeStyle=shade(lc,-.2);g.lineWidth=2;g.beginPath();g.moveTo(0,0);g.lineTo(0,-sz*1.6);g.stroke();for(let i=0;i<4+st*2;i++){const a=i*2.4,yy=-sz*.5-i*sz*.18;ell(Math.cos(a)*sz*.55,yy+(dry?4:0),sz*.42,sz*.24,i%2?lc:lc2)}
@@ -1688,7 +1688,8 @@ function itemMenu(it,sx,sy){const c=CAT[it.t];const B=[];let sub='';
  case'gametable':goUse('❌⭕ Chơi caro ở đây',()=>tttOpen(true),1);goUse('🎮 Game đôi khác',()=>nav('games.html'));break;
  case'record':goUse(R.music?'⏹ Tắt nhạc':'▶ Bật nhạc lofi',()=>{R.music=!R.music;saveRoom();updateAudio();if(R.music)burst(me,'🎵',5)},1);break;
  case'lamp':goUse(R.light?'🌙 Tắt đèn':'💡 Bật đèn',()=>{R.light=!R.light;saveRoom();syncHud()},1);break;
- case'plant':{const st=['Mầm non','Cây con','Cây nhỏ','Cây lớn','Ra hoa 🌸'][plantStage()];const last=R.plant.at?Math.round((Date.now()-R.plant.at)/36e5):null;sub=`${st} · tưới ${R.plant.w||0} lần${last!=null?` · lần cuối ${last}h trước`:''}${plantDry()?' · khát nước!':''}`;
+ case'plant':if(!isSharedPlant(it)){sub='Cây trang trí · xanh tốt';goUse('💧 Tưới cây',()=>{sfx.water();me.emo={e:'💧',t:NOW+2000};send('emo',{e:'💧'})},1);break}
+ {const st=['Mầm non','Cây con','Cây nhỏ','Cây lớn','Ra hoa 🌸'][plantStage()];const last=R.plant.at?Math.round((Date.now()-R.plant.at)/36e5):null;sub=`${st} · tưới ${R.plant.w||0} lần${last!=null?` · lần cuối ${last}h trước`:''}${plantDry()?' · khát nước!':''}`;
   goUse('💧 Tưới cây',waterPlant,1);break}
  case'petbed':if(R.pet){goUse('🍖 Cho '+R.pet.n+' ăn',feedPet,1)}else B.push(['🐾 Nhận nuôi thú cưng',()=>$('#mPet').classList.add('on'),1]);break;
  case'shelf':goUse('📖 Đọc sách',()=>{me.emo={e:'📖',t:NOW+3500};send('emo',{e:'📖'})},1);break;
@@ -2069,6 +2070,8 @@ function figsSync(){try{const L2=(BAG.cl[ME]||[]).filter(x=>/^fig:/.test(x.w||''
 function figShelfAuto(){if(KIND!=='room'||R.items.some(i=>i.t==='figshelf')||lsGet('figshelf-'+ME,0)||!lsGet('figs-'+ME,[]).length)return;if(homePlace('figshelf')){lsSet('figshelf-'+ME,1);toast('🧸 Đã đặt kệ trưng bày tượng blind box trong phòng ngủ')}}
 figShelfAuto();
 if(KIND==='garage'&&lsGet('license-'+ME,null)&&!R.walls.some(w=>w.t==='license'))wallPlace('license');
+// cây chung (lớn dần khi tưới) = cây đầu tiên không phải đồ mua về; cây mua về hoặc ở cửa hàng luôn xanh tốt
+function isSharedPlant(it){if(it.buy||(KIND!=='room'&&!IS_HOME))return false;return R.items.find(i=>i.t==='plant'&&!i.buy)===it}
 function hasCar(){try{return!!localStorage.getItem('car-'+ME)}catch(e){return false}} // function (hoisted) vì gọi sớm lúc khởi tạo
 function washCar(){noise(1.4,.07,1400,'bandpass');burst(me,'🫧',8);me.emo={e:'🧽',t:NOW+2600};send('emo',{e:'🧽'});toast('🧽 Xe sạch bóng ✨')}
 function carDate(){burst(me,'💞',8);me.emo={e:'💞',t:NOW+2600};send('emo',{e:'💞'});noise(.6,.05,400,'lowpass');toast(hasCar()?'💞 Cả hai lên xe đi hẹn hò, gió mát đường vắng 🚗':'💞 Chưa có xe nên đi bộ hẹn hò vậy, mua xe ở TTTM Tầng 7 nhé 🚶')}
@@ -2181,7 +2184,7 @@ const BOOKQ={novel:['“Khi bạn thật lòng mong muốn điều gì, cả vũ
 function bagTake(n){const L=BAG.cl[ME]||[];const i=L.findIndex(y=>y.n===n);if(i<0)return false;L.splice(i,1);return true}
 function wallPlace(t,c){if(!WCAT[t])return false;const wi={id:nid(),t,w:'A',p:0};if(c)wi.c=c;for(const w of['A','B'])for(let p=0;p<N;p++)if(wallFits(wi,w,p)){wi.w=w;wi.p=p;R.walls.push(wi);saveRoom();return true}return false}
 function xmasGift(){const k='xmas-'+ME+'-'+ymd();if(lsGet(k,0)){toast('🎅 Hôm nay mở quà rồi, mai quay lại nha');return}lsSet(k,1);const n=rnd1([20000,50000,50000,100000,200000]);walletAdd(n);burst(me,'🎁',6);[784,988,1175,1568].forEach((f,i)=>tone(f,.15,'triangle',.05,i*.1));toast(`🎁 Mở quà dưới cây thông: lì xì ${vnd(n)} vào ví chung 🎄`)}
-function homePlace(t,c){if(!CAT[t])return false;const it={id:nid(),t,x:0,y:0,r:0,c:c||CAT[t].c};const order=[];for(let x=0;x<N;x++)for(let y=0;y<N;y++)order.push([x,y]);order.sort((a,b2)=>Math.hypot(a[0]-3.5,a[1]-3.5)-Math.hypot(b2[0]-3.5,b2[1]-3.5));
+function homePlace(t,c){if(!CAT[t])return false;const it={id:nid(),t,x:0,y:0,r:0,c:c||CAT[t].c,buy:1};const order=[];for(let x=0;x<N;x++)for(let y=0;y<N;y++)order.push([x,y]);order.sort((a,b2)=>Math.hypot(a[0]-3.5,a[1]-3.5)-Math.hypot(b2[0]-3.5,b2[1]-3.5));
  for(const[x,y]of order)for(const r of[0,1])if(fits(it,x,y,r)&&!(Math.floor(me.x)===x&&Math.floor(me.y)===y&&!CAT[t].flat)){it.x=x;it.y=y;it.r=r;R.items.push(it);BM=blockedMap();saveRoom();return true}return false}
 async function bagUse(x){const[k,a,b]=x.w.split(':'),M2=MD||window.__MD,shut=()=>$('#mBag').classList.remove('on'),demoQ=DEMO?'&demo':'';
  if(k==='book'){const L=BOOKQ[a]||BOOKQ.novel;me.emo={e:'📖',t:NOW+4200};send('emo',{e:'📖'});for(let i=0;i<3;i++)noise(.08,.05,2500,'bandpass',i*.5);toast(`📖 ${x.n}: ${L[Math.floor(Math.random()*L.length)]}`);return}
@@ -2703,8 +2706,9 @@ $('#selSw').onclick=e=>{const b=e.target.closest('button');if(!b||!sel)return;se
 $('#wL').onclick=()=>{const wi=sel?.ref;if(wi&&wallFits(wi,wi.w,wi.p+(wi.w==='A'?-1:1)))wi.p+=wi.w==='A'?-1:1;saveRoom()};
 $('#wR').onclick=()=>{const wi=sel?.ref;if(wi&&wallFits(wi,wi.w,wi.p+(wi.w==='A'?1:-1)))wi.p+=wi.w==='A'?1:-1;saveRoom()};
 $('#wSide').onclick=()=>{const wi=sel?.ref;if(!wi)return;const w=wi.w==='A'?'B':'A';for(let p=0;p<N;p++)if(wallFits(wi,w,p)){wi.w=w;wi.p=p;saveRoom();return}toast('Bức tường bên kia hết chỗ rồi')};
-$('#dItems').innerHTML=Object.entries(CAT).map(([k,v])=>`<button data-k="${k}">${v.e}<small>${v.n}</small></button>`).join('');
-$('#dWall').innerHTML=Object.entries(WCAT).filter(([k,v])=>!v.fixed).map(([k,v])=>`<button data-k="${k}">${v.e}<small>${v.n}</small></button>`).join('');
+const DECOR_HIDE=new Set(['wstation','gamezone','cinema','checkout','cartrack','lift','consult','fitting','sample','promo','host','waiter','rtable','bar']);
+$('#dItems').innerHTML=Object.entries(CAT).filter(([k])=>!DECOR_HIDE.has(k)&&!(MD&&MD.COUNTERS[k])).map(([k,v])=>`<button data-k="${k}">${v.e}<small>${v.n}</small></button>`).join('');
+$('#dWall').innerHTML=Object.entries(WCAT).filter(([k,v])=>!v.fixed&&k!=='license').map(([k,v])=>`<button data-k="${k}">${v.e}<small>${v.n}</small></button>`).join('');
 $('#dItems').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.k;const it={id:nid(),t,x:0,y:0,r:0,c:CAT[t].c};const order=[];for(let x=0;x<N;x++)for(let y=0;y<N;y++)order.push([x,y]);order.sort((a,b2)=>Math.hypot(a[0]-3.5,a[1]-3.5)-Math.hypot(b2[0]-3.5,b2[1]-3.5));
  for(const[x,y]of order)for(const r of[0,1])if(fits(it,x,y,r)&&!(Math.floor(me.x)===x&&Math.floor(me.y)===y&&!CAT[t].flat)){it.x=x;it.y=y;it.r=r;R.items.push(it);sel={kind:'item',ref:it};BM=blockedMap();saveRoom();syncDecorUI();toast('Đã đặt '+CAT[t].n+' · kéo để dời chỗ');return}
  toast('Phòng hết chỗ rồi 😅 cất bớt đồ nhé')};
