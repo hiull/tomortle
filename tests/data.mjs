@@ -204,3 +204,6 @@ import { roadCx, roadHw, onRoad, inBay, carCorners, BAY, project, runRow, runSpe
   assert(LOW.has('barrier') && !LOW.has('truck'), 'xe tải không nhảy qua được');
 }
 console.log('drive+runner logic ok');
+import { coinPay } from '../arcade/logic.js';
+assert.equal(coinPay(10, 0), 5000); assert.equal(coinPay(1000, 0), 100000); assert.equal(coinPay(50, 90000), 10000); assert.equal(coinPay(5, 100000), 0);
+console.log('coin pay ok');

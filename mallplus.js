@@ -68,6 +68,7 @@ export const PLUS_PROD = {
     ['🎁', 'Blind box Thỏ Mây', 250000, 'blind:bunny'], ['🎁', 'Blind box Rừng Xanh', 280000, 'blind:forest'], ['🎁', 'Blind box Tiệm Bánh', 220000, 'blind:sweets'],
     ['🎁', 'Blind box Mèo Vũ Trụ', 320000, 'blind:space'], ['🎁', 'Blind box Hai Đứa Mình', 350000, 'blind:couple'], ['📦', 'Thùng blind box Thỏ Mây (6 hộp)', 1450000, 'blind:bunny'],
     ['🗿', 'Art toy phiên bản giới hạn 1000%', 32000000, 'toy:🗿'],
+    ['🧸', 'Kệ trưng bày tượng blind box', 990000, 'home:figshelf:#f6e1ea'],
   ]),
   petshop: F([
     ['🦴', 'Bánh thưởng xương gặm', 45000, 'pet:food'], ['🥫', 'Pate cá ngừ cho mèo', 25000, 'pet:food'], ['🍖', 'Hạt khô cao cấp 2kg', 390000, 'pet:food'], ['🐟', 'Súp thưởng Ciao', 30000, 'pet:food'],

@@ -48,8 +48,13 @@ function channel() {
   ch.on('broadcast', { event: 'g' }, ({ payload }) => deliver(payload)); ch.subscribe();
   return { send: p => ch.send({ type: 'broadcast', event: 'g', payload: p }), on: fn => hs.push(fn), close: () => { try { C.sb.removeChannel(ch) } catch (e) { } } };
 }
+/* cộng tiền vào ví chung (khoá market, cùng chỗ với room.html) */
+async function walletAdd(n) {
+  if (DEMO) { let W = {}; try { W = JSON.parse(localStorage.getItem('demo-market') || '{}') || {} } catch (e) { } W.budget = (W.budget ?? 500000) + n; localStorage.setItem('demo-market', JSON.stringify(W)); return W.budget }
+  const W = Object.assign({ budget: 500000 }, await C.loadState('market', {}) || {}); W.budget = (W.budget ?? 500000) + n; await C.saveState('market', W); return W.budget;
+}
 const inviteP = () => DEMO ? toast('Đã rủ ' + PA.name + ' ♡') : C.invite(ctx, 'arcade', 'Vẽ & đoán');
-const api = { demo: DEMO, me: ME, partner: PA, ctx, best, saveBest, toast, photos, channel, invite: inviteP, exit: () => exitGame() };
+const api = { demo: DEMO, me: ME, partner: PA, ctx, best, saveBest, walletAdd, toast, photos, channel, invite: inviteP, exit: () => exitGame() };
 if (DEMO) window.__arcade = { api, id: '' };
 let cleanup = null;
 const demoQ = DEMO ? '&demo' : '';

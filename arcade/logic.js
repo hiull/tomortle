@@ -151,3 +151,5 @@ export function runRow(rnd, level) { // một hàng vật cản/xu: luôn chừa
   return row;
 }
 export const LOW = new Set(['cone', 'barrier']); // nhảy qua được
+export const COIN_VND = 500, COIN_DAY_CAP = 100000; // 1 xu = 500đ vào ví chung, tối đa 100.000đ/ngày
+export const coinPay = (coins, paidToday) => Math.max(0, Math.min(coins * COIN_VND, COIN_DAY_CAP - (paidToday || 0)));

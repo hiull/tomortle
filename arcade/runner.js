@@ -1,6 +1,6 @@
 // Đường đua vô tận: phố đêm 3 làn nhìn từ sau xe. Vuốt trái/phải đổi làn, vuốt lên nhảy (qua 🚧 rào thấp), vuốt xuống đáp nhanh.
 // Xe tải cao thì phải né. Dốc nhảy tự bật lên cao. Nhặt xu, 🧲 hút xu, 🛡️ khiên đỡ 1 lần, ⚡ nhân đôi xu. Đâm là hết lượt.
-import { runSpeed, project, runRow, LOW } from './logic.js';
+import { runSpeed, project, runRow, LOW, coinPay } from './logic.js';
 
 const W = 360, H = 480, HOR = 130, SPAWN_Z = 1400, ROW_GAP = 260, JUMP_T = 0.75;
 
@@ -61,9 +61,13 @@ export function start(root, api) {
   async function finish() {
     S.over = true; cancelAnimationFrame(raf); raf = 0; draw(); buzz(120);
     const sc = score(), rec = await api.saveBest('runner', sc);
+    const d = new Date(), dk = 'runner-pay-' + api.me.id + '-' + d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    let paid = 0; try { paid = +localStorage.getItem(dk) || 0 } catch (e) { }
+    const pay = coinPay(S.coins, paid);
+    if (pay > 0) { try { localStorage.setItem(dk, paid + pay) } catch (e) { } try { await api.walletAdd(pay) } catch (e) { } }
     if (dead) return;
     const why = { truck: 'Đâm vào xe tải 🚛', barrier: 'Tông rào chắn 🚧', cone: 'Cán phải cọc 🔶' }[S.crash] || 'Va chạm';
-    over.innerHTML = `<div style="position:absolute;inset:0;background:rgba(10,5,30,.7);border-radius:14px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px"><b style="font-size:22px">${why}</b><span style="font-size:20px">${sc} điểm · 🪙 ${S.coins} xu</span><span>${Math.floor(S.dist / 10)} m${rec ? ' · 🏆 Kỷ lục mới!' : ''}</span><button class="btn primary" id="rRetry">Chạy lại</button></div>`;
+    over.innerHTML = `<div style="position:absolute;inset:0;background:rgba(10,5,30,.7);border-radius:14px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px"><b style="font-size:22px">${why}</b><span style="font-size:20px">${sc} điểm · 🪙 ${S.coins} xu</span><span>${Math.floor(S.dist / 10)} m${rec ? ' · 🏆 Kỷ lục mới!' : ''}</span><span style="font-size:13px">${pay > 0 ? '💰 +' + pay.toLocaleString('vi-VN') + 'đ vào ví chung' : S.coins ? '💰 Hôm nay đổi xu đủ 100.000đ rồi' : ''}</span><button class="btn primary" id="rRetry">Chạy lại</button></div>`;
     over.querySelector('#rRetry').onclick = begin;
   }
   /* ---------- âm thanh tự tổng hợp ---------- */

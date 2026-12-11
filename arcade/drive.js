@@ -96,10 +96,11 @@ export function start(root, api) {
   async function finish() {
     S.over = true; S.finished = true; cancelAnimationFrame(raf); raf = 0; draw();
     const pass = S.score >= DRIVE_PASS;
+    if (pass) try { const k = 'license-' + api.me.id, old = JSON.parse(localStorage.getItem(k) || 'null'); if (!old || old.score < S.score) localStorage.setItem(k, JSON.stringify({ score: S.score, at: Date.now() })) } catch (e) { }
     const rec = await api.saveBest('drive', S.score);
     if (dead) return;
     over.innerHTML = `<div style="position:absolute;inset:0;background:rgba(0,0,0,.62);border-radius:14px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;text-align:center"><b style="font-size:24px">${pass ? '🎉 ĐẠT' : '😢 Chưa đạt'}</b><span style="font-size:20px">${S.score}/100 điểm</span>`
-      + `<span style="font-size:13px;opacity:.9">${pass ? 'Chúc mừng! Bằng lái Tomortle đã về tay 🪪' : 'Cần từ ' + DRIVE_PASS + ' điểm, tập thêm chút nữa nha'}${rec ? ' · 🏆 Kỷ lục mới!' : ''}</span>`
+      + `<span style="font-size:13px;opacity:.9">${pass ? 'Chúc mừng! Bằng lái Tomortle đã về tay 🪪 · treo ở 🚗 Gara' : 'Cần từ ' + DRIVE_PASS + ' điểm, tập thêm chút nữa nha'}${rec ? ' · 🏆 Kỷ lục mới!' : ''}</span>`
       + `<div style="font-size:12px;max-height:120px;overflow:auto;text-align:left">${S.log.slice().reverse().map(l => '<div>' + l + '</div>').join('')}</div><button class="btn primary" id="vRetry">Thi lại</button></div>`;
     over.querySelector('#vRetry').onclick = begin;
   }

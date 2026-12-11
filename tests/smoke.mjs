@@ -384,6 +384,59 @@ const cases = {
     assert.equal(r.walls.length, w0 + 1, 'tranh phải treo lên tường'); assert(r.walls.includes('painting'));
     assert(r.items.includes('armchair') && r.items.includes('xmastree') && r.items.length === i0 + 2, 'ghế bành + cây thông phải đặt vào phòng: ' + r.items);
   },
+  async workshopMake() {
+    const p = await open('room.html?r=workshop&demo');
+    assert.equal((await p.evaluate(() => window.__dbg.items())).filter(t => t === 'wstation').length, 12, 'phải có 12 bàn workshop');
+    for (const [x, y] of [[0, 1], [3, 4], [6, 6]]) assert(await p.evaluate(([x, y]) => window.__dbg.reach(x, y), [x, y]), 'lối đi bị chặn ở ' + x + ',' + y);
+    await p.evaluate(() => localStorage.setItem('demo-market', JSON.stringify({ budget: 1e7 }))); // phòng workshop đọc ví từ khoá market
+    const make = async k => {
+      await p.evaluate(k => window.__dbg.ws(k), k); await p.click('#infoB [data-wsc="#90caf9"]').catch(() => { });
+      await p.$eval('#infoB [data-wsgo]', e => e.click()); await p.waitForSelector('#infoB [data-wstap]');
+      for (let i = 0; i < 20; i++) { const b = await p.$('#infoB [data-wstap]'); if (!b) break; await p.$eval('#infoB [data-wstap]', e => e.click()); await p.waitForTimeout(30) }
+      await p.waitForFunction(() => !document.querySelector('#infoB [data-wstap]'), null, { timeout: 4000 });
+    };
+    await make('bracelet');
+    await p.waitForFunction(() => (localStorage.getItem('demo-closet') || '').includes('Vòng tay'), null, { timeout: 5000 });
+    const cl = await p.evaluate(() => JSON.parse(localStorage.getItem('demo-closet')));
+    assert.equal(Object.values(cl).flat().filter(x => /^Vòng tay/.test(x.n) && x.w === 'brace:#90caf9').length, 2, 'vòng đôi: mình 1, người ấy 1 ' + JSON.stringify(cl));
+    await make('cake');
+    await p.waitForFunction(() => (localStorage.getItem('demo-pantry') || '').includes('Bánh kem'), null, { timeout: 5000 }).catch(() => assert.fail('bánh tự làm phải vào tủ lạnh'));
+    const W = await p.evaluate(() => JSON.parse(localStorage.getItem('demo-market')).budget);
+    assert.equal(W, 1e7 - 120000 - 300000, 'học phí phải trừ ví: ' + W);
+  },
+  async dailyJobs() {
+    const p = await open('room.html?r=mall10&demo&job=zzz');
+    const ids = await p.evaluate(() => window.__dbg.jobsToday());
+    assert.equal(ids.length, 6, 'mỗi ngày 6 việc');
+    await p.evaluate(() => window.__dbg.cash(0));
+    await p.evaluate(() => window.__dbg.job('milktea'));
+    await p.$eval('#infoB [data-jgo]', e => e.click());
+    for (let r = 0; r < 8; r++) { await p.waitForSelector('#infoB [data-jpick]'); await p.evaluate(() => { const want = document.querySelector('#jobBox div[style*="font-size:54px"]').textContent; [...document.querySelectorAll('#infoB [data-jpick]')].find(b => b.dataset.jpick === want).click() }); await p.waitForTimeout(320) }
+    await p.waitForFunction(() => document.querySelector('#infoT').textContent.includes('Hết ca'), null, { timeout: 4000 });
+    assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('demo-market')).budget), 120000, 'đúng 8/8 phải nhận đủ lương');
+    await p.evaluate(() => window.__dbg.job('milktea'));
+    assert(!(await p.evaluate(() => document.querySelector('#infoB').innerHTML.includes('data-jgo'))), 'một việc chỉ làm 1 ca/ngày');
+  },
+  async suggestions6() {
+    // robot dọn nhà, bằng lái ở gara, kệ tượng, tập gym x2
+    const id = 'me-demo';
+    const l = await open('room.html?r=living&demo', {}, () => { localStorage.setItem('robot-me-demo', '1'); localStorage.setItem('license-me-demo', JSON.stringify({ score: 90, at: Date.now() })); localStorage.setItem('figs-me-demo', JSON.stringify(['🐰', '🦊'])) });
+    assert((await l.evaluate(() => window.__dbg.roles())).includes('robot'), 'robot đã mua phải chạy ở phòng khách');
+    await l.goto(BASE + 'room.html?r=garage&demo'); await l.waitForFunction(() => window.__room); await l.waitForTimeout(600);
+    assert((await l.evaluate(() => window.__dbg.walls())).includes('license'), 'bằng lái phải treo ở gara');
+    await l.goto(BASE + 'room.html?demo'); await l.waitForFunction(() => window.__room); await l.waitForTimeout(600);
+    assert((await l.evaluate(() => window.__dbg.items())).includes('figshelf'), 'kệ tượng phải có ở phòng ngủ');
+    await l.goto(BASE + 'room.html?r=gym&demo'); await l.waitForFunction(() => window.__room); await l.waitForTimeout(600);
+    await l.evaluate(() => window.__dbg.invite()); await l.waitForTimeout(300);
+    await l.evaluate(() => window.__dbg.workout('yoga')); await l.waitForTimeout(3300);
+    const g = await l.evaluate(id => JSON.parse(localStorage.getItem('demo-gym-' + id) || '{}'), id);
+    assert.equal(g.xp, 100, 'tập cùng nhau phải x2 điểm: ' + JSON.stringify(g)); assert.equal(g.kcal, 50);
+    // xu đường đua vào ví
+    const r = await open('arcade.html?g=runner&demo', {}, () => localStorage.setItem('demo-market', JSON.stringify({ budget: 1000 })), () => window.__arcade && window.__arcade.game);
+    await r.evaluate(() => { const G = window.__arcade.game; G.clear(); for (let k = 0; k < 4; k++) G.put({ t: 'coin', lane: 1, z: 80 + k * 40 }); G.put({ t: 'truck', lane: 1, z: 400 }); for (let i = 0; i < 80 && !G.state().over; i++) G.step(20) });
+    await r.waitForFunction(() => document.querySelector('#rRetry'), null, { timeout: 3000 });
+    assert.equal(await r.evaluate(() => JSON.parse(localStorage.getItem('demo-market')).budget), 1000 + 4 * 500, 'xu phải đổi ra ví chung');
+  },
   async gymWorkout() {
     const p = await open('room.html?r=gym&demo');
     const it = await p.evaluate(() => window.__dbg.items());
