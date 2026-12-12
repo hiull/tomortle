@@ -248,7 +248,7 @@ const cases = {
     for (const r of ['room', 'living', 'kitchen', 'bath', 'office', 'spa', 'balcony', 'garage']) {
       const p = await open('room.html?' + (r === 'room' ? '' : 'r=' + r + '&') + 'demo');
       const t = await p.evaluate(() => [...document.querySelectorAll('#roomTabs .ftabs button')].map(b => b.dataset.r + (b.classList.contains('on') ? '*' : '')));
-      assert.equal(t.length, 8, r + ' số tab: ' + t);
+      assert.equal(t.length, 10, r + ' số tab: ' + t);
       assert(t.includes(r + '*'), r + ' không có tab đang chọn: ' + t);
       assert.equal(await p.evaluate(() => document.querySelectorAll('#dock button').length), 6, r + ' dock (Nhà, Siêu thị, TTTM, Nhà hàng, Workshop, Gym)');
     }
@@ -416,6 +416,62 @@ const cases = {
     assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('demo-market')).budget), 120000, 'đúng 8/8 phải nhận đủ lương');
     await p.evaluate(() => window.__dbg.job('milktea'));
     assert(!(await p.evaluate(() => document.querySelector('#infoB').innerHTML.includes('data-jgo'))), 'một việc chỉ làm 1 ca/ngày');
+  },
+  async plus11() {
+    const p = await open('room.html?r=living&demo', {}, () => { localStorage.setItem('demo-market', JSON.stringify({ budget: 9e6 })) }, () => window.__plus);
+    p.on('dialog', d => d.accept());
+    const { ME, PA } = await p.evaluate(() => ({ ME: window.__plus.ME, PA: window.__plus.PA }));
+    const ls = k => p.evaluate(k => JSON.parse(localStorage.getItem('demo-' + k) || 'null'), k);
+    const bud = async () => (await ls('market')).budget;
+    // 1 · Lịch Advent (chỉ chạy trong tháng 12)
+    if (new Date().getMonth() === 11) {
+      const b0 = await bud(); await p.evaluate(() => window.__plus.advOpen(1)); assert.equal(await bud(), b0 + 50000, 'ô 1 lì xì 50k');
+      await p.evaluate(() => window.__plus.advOpen(1)); assert.equal(await bud(), b0 + 50000, 'một ô chỉ mở 1 lần');
+      await p.evaluate(() => window.__plus.advOpen(2)); assert((await ls('closet'))[ME].some(x => x.n === 'Tượng Người Tuyết' && /^fig:/.test(x.w)), 'ô 2 tặng tượng');
+      assert(!(await p.evaluate(() => window.__plus.advCan(25))), 'không có ô 25');
+    }
+    // 3 · đổi quà Noel: gói món trong túi, quà của người ấy chưa mở được trước 24/12
+    await p.evaluate(([ME, PA, y]) => { localStorage.setItem('demo-closet', JSON.stringify({ [ME]: [{ n: 'Gấu bông', e: '🧸', w: 'toy:bear', at: 1 }] })); localStorage.setItem('demo-xgift-' + y, JSON.stringify({ [PA]: { n: 'Nhẫn bạc', e: '💍', w: 'ring:#ccc', at: 1 } })) }, [ME, PA, new Date().getFullYear()]);
+    await p.evaluate(() => window.__plus.xgWrap(0));
+    const xg = await ls('xgift-' + new Date().getFullYear());
+    assert.equal(xg[ME].n, 'Gấu bông', 'quà đã gói'); assert(!(await ls('closet'))[ME].some(x => x.n === 'Gấu bông'), 'gói rồi thì rời túi đồ');
+    await p.evaluate(() => window.__plus.xgOpen());
+    const xg2 = await ls('xgift-' + new Date().getFullYear()), d = new Date();
+    assert.equal(!!xg2[PA].opened, d.getMonth() === 11 && d.getDate() >= 24, 'quà chỉ mở từ đêm 24/12');
+    // 5 · rạp chung: thả cảm xúc hiện trên màn
+    await p.evaluate(() => window.__plus.openCinema()); await p.click('[data-cine="😂"]');
+    assert((await p.evaluate(() => window.__plus.CINE.fx.length)) > 0, 'cảm xúc phải hiện trên màn phim');
+    await p.evaluate(() => document.querySelector('#mInfo').classList.remove('on'));
+    // 6 · thử thách gym tuần: đủ 5 buổi mỗi người → huy chương cho cả hai
+    await p.evaluate(([ME, PA]) => localStorage.setItem('demo-gym-week', JSON.stringify({ wk: window.__plus.weekKey(), [ME]: 4, [PA]: 5 })), [ME, PA]);
+    await p.evaluate(() => window.__plus.gymWeekAdd());
+    const gw = await ls('gym-week'), cl = await ls('closet');
+    assert(gw.medal && gw[ME] === 5, 'tuần đủ thì nhận huy chương');
+    assert(cl[ME].some(x => x.w === 'wall:medal') && cl[PA].some(x => x.w === 'wall:medal'), 'cả hai có huy chương');
+    // 7 · nâng cấp nhà: mua sân vườn bằng ví
+    const b1 = await bud(); await p.evaluate(() => { localStorage.setItem('demo-house-up', '{}'); window.nav0 = 1 });
+    await p.evaluate(() => window.__plus.houseBuy('garden'));
+    assert.equal(await bud(), b1 - 3000000, 'trừ 3 triệu'); assert((await ls('house-up')).garden, 'đã mở sân vườn');
+    await p.waitForURL(/r=garden/, { timeout: 5000 });
+    await p.waitForFunction(() => window.__plus, null, { timeout: 15000 });
+    // 11 · heo đất
+    await p.evaluate(() => localStorage.setItem('demo-piggy', JSON.stringify({ goals: [{ id: 'g1', n: 'Mua sofa', e: '🛋️', target: 300000, saved: 0, log: [] }] })));
+    const b2 = await bud(); await p.evaluate(() => window.__plus.heoAct('heoadd', 'g1', 200000)); await p.evaluate(() => window.__plus.heoAct('heoadd', 'g1', 200000));
+    assert.equal((await ls('piggy')).goals[0].saved, 300000, 'góp không vượt mục tiêu'); assert.equal(await bud(), b2 - 300000, 'tiền góp trừ từ ví');
+    await p.evaluate(() => window.__plus.heoAct('heobreak', 'g1')); assert.equal(await bud(), b2, 'đập heo trả tiền về ví'); assert((await ls('piggy')).goals[0].used, 'heo đã đập');
+    // 9 · kỷ niệm có ảnh
+    await p.evaluate(() => window.__plus.kyAdd('🧪', 'thử'));
+    const ky = await p.evaluate(ME => JSON.parse(localStorage.getItem('ky-' + ME)), ME);
+    assert(ky[0].t === 'thử' && ky.some(k => /^data:image\/jpeg/.test(k.img)), 'kỷ niệm phải có ảnh chụp phòng');
+    // 8 · thú cưng từ phòng ngủ chạy sang phòng khác
+    await p.evaluate(() => { const r = JSON.parse(localStorage.getItem('demo-room') || 'null') || {}; r.pet = { k: 'cat', n: 'Mochi', fed: Date.now(), love: 0 }; if (!r.items) delete r.items; localStorage.setItem('demo-room', JSON.stringify(r)) });
+    const q = p; await p.goto(BASE + 'room.html?r=kitchen&demo'); await p.waitForFunction(() => window.__plus, null, { timeout: 15000 });
+    await q.waitForTimeout(500);
+    assert.equal(await q.evaluate(() => window.__room.R.pet && window.__room.R.pet.visit && window.__room.R.pet.n), 'Mochi', 'bé phải theo sang bếp');
+    // 10 · thăng chức
+    assert.deepEqual(await q.evaluate(() => [1, 2, 3, 6, 12].map(window.__plus.jobLvl)), [1, 1, 2, 3, 5]);
+    // 2 · app điện thoại mới mở không lỗi
+    for (const [a, t] of [['xmas', 'Đổi quà Noel'], ['heo', 'Heo đất'], ['house', 'Sân vườn'], ['fit', 'Thử thách'], ['ky', 'Kỷ niệm']]) assert((await q.evaluate(a => window.__plus.phone(a), a)).includes(t), 'app ' + a + ' phải hiện ' + t);
   },
   async suggestions6() {
     // robot dọn nhà, bằng lái ở gara, kệ tượng, tập gym x2

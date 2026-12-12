@@ -13,7 +13,7 @@ Phiên mới đọc file này trước. Nếu file và code nói khác nhau, tin
 - Đây là PWA (web app cài lên điện thoại như app) cho một cặp đôi, viết bằng HTML/JS thuần, không có bước build. Repo `hiull/tomortle`, chạy trên **GitHub Pages**.
 - **Triển khai:**
   - Commit rồi push thẳng lên `main`. Chủ app đã đồng ý cách này.
-  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v106`).
+  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v107`).
   - Mỗi lần sửa `app.css`, tăng `?v=` của nó trong mọi trang `.html` và trong `sw.js` (hiện là `v=17`).
 - **Backend:** Supabase, project `yktkofupegtvrviynnjk`.
   - Bảng `shared_state(key, data jsonb, updated_by, updated_at)` có RLS (quy tắc quyền đọc/ghi) qua hàm `is_member()`.
@@ -89,3 +89,16 @@ Môi trường `tomortle` có setup script: tự tóm tắt ở 50% (`CLAUDE_AUT
 - **Theo mùa** `season()`: tháng 12 Noel, 15/1–25/2 Tết; vào nhà mỗi ngày 1 gợi ý, nút mở T12 quầy `homexmas` (`&shop=<quầy>` tự mở quầy).
 - **Robot dọn nhà**: mua/bật `appl:robot` → `localStorage robot-<id>` → NPC robot ở mọi phòng trong nhà. **Bằng lái**: đậu sa hình ghi `license-<id>`, gara tự treo `WCAT license`. **Kệ tượng** `figshelf` (danh sách `figs-<id>`), tự đặt ở phòng ngủ khi có tượng. **Gym đôi**: người ấy cùng phòng (`livePa()`) thì điểm x2. **Xu Đường đua**: 1 xu = 500đ vào ví chung, tối đa 100.000đ/ngày (`coinPay`, `api.walletAdd` trong arcade.js).
 - **Cây**: `isSharedPlant(it)` = cây chung lớn dần khi tưới (cây `plant` đầu tiên không có `buy`); cây mua về (`homePlace` gắn `buy:1`) và cây ở cửa hàng luôn vẽ xanh tốt. Danh mục 🎨 trang trí ẩn đồ nội bộ (`DECOR_HIDE`, quầy hàng, bằng lái).
+
+## 11 tính năng gợi ý (12/2026)
+Khối code cuối `room.html` (tìm `11 tính năng`). Hook thử ở demo: `window.__plus`. Test: `node tests/smoke.mjs plus11`.
+- 🎄 App điện thoại `xmas`: Lịch Advent 24 ô (`ADV`, mở bù được, lưu `advent-<id>-<năm>`), đổi quà Noel (khoá chung `xgift-<năm>`, gói từ túi đồ, mở từ 24/12), nút tắt tuyết.
+- ❄️ `drawSnow`: tuyết + dây đèn trên mép tường các phòng trong nhà, chỉ tháng 12. Tắt bằng `snow-off-<id>`.
+- 👩‍🍳 Nấu chung: khi người kia ở bếp, họ nhận nút "Đảo chảo" (`cookhelp`) → món 8 phần + 5 điểm yêu thương.
+- 🍿 Rạp (tầng 10, đồ `cinema`): `openCinema` phim mini + thả cảm xúc (gửi qua `emo`, hiện trên màn của cả hai). Xem chung hết phim +3 điểm/ngày.
+- 🏅 Thử thách gym tuần: khoá chung `gym-week` {wk, id: số buổi}. Cả hai đủ 5 buổi → đồ tường `medal` vào túi cả hai. App `fit`.
+- 🏡 Nâng cấp nhà: phòng `garden` (3tr), `hobby` (2tr) trong `HOME_ROOMS`, khoá chung `house-up`. Chưa mua thì tab hiện 🔒. App `house`.
+- 🐾 Thú cưng nuôi ở phòng ngủ chạy sang mọi phòng trong nhà (`R.pet.visit`). `saveRoom` lưu bé về khoá `room`.
+- 📸 Kỷ niệm: `kyAdd(e,txt)` chụp canvas 220px vào localStorage `ky-<id>` (tối đa 40). App `ky`.
+- 💼 Thăng chức: `jobxp-<id>` đếm ca làm tốt (≥4/8). 3 ca/việc lên 1 cấp, tối đa 5, lương x(1+0.25·(cấp−1)). Tổng 10 ca → 8 việc/ngày, 20 ca → mở 3 việc `vip`.
+- 🐷 Heo đất: khoá chung `piggy` {goals}. Góp từ ví chung, đủ thì đập heo trả tiền về ví. App `heo`. Khác `fund.html` (quỹ tiền thật).
