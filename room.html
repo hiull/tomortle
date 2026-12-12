@@ -1264,7 +1264,7 @@ function updatePet(){
 }
 function drawPet(sx,sy){
  const P=R.pet;if(!P)return;const t=NOW/1000;const hung=petHungry()>20;
- g.save();g.translate(sx,sy);ell(0,0,10,4,'rgba(60,20,40,.15)');if(pet.flip)g.scale(-1,1);
+ g.save();g.translate(sx,sy);ell(0,0,10,4,'rgba(60,20,40,.15)');if(pet.flip)g.scale(-1,1);try{const sc=petScale();g.scale(sc,sc)}catch(e){}
  const hop=pet.moving?Math.abs(Math.sin(t*10))*2:0;g.translate(0,-hop);
  const sl=pet.sleep;
  if(P.k==='turtle'){circ(-6,-2,2.6,'#a7c957');circ(5,-2,2.6,'#a7c957');circ(11,-6,4.2,'#a7c957');if(!sl)circ(12.5,-7,.9,'#222');g.fillStyle='#6a994e';g.beginPath();g.ellipse(0,-6,10,7,0,Math.PI,0);g.fill();g.fillStyle='#386641';for(const[x,y]of[[-4,-8],[2,-9],[-1,-5],[5,-6]]){g.beginPath();g.arc(x,y,1.8,0,7);g.fill()}rr(-10,-6,20,2.5,1,'#a7c957')}
@@ -1511,6 +1511,7 @@ function render(dt){
  if(editing)drawEditOverlay();
  drawFX(dt);
  if(!editing)try{drawSnow(dt)}catch(e){}
+ try{drawFW(dt)}catch(e){}
 }
 // chạm trúng đồ vật phải trúng phần được vẽ thật (không tính khoảng trống trong hộp bao) → chạm sàn quanh đồ vẫn đi được
 let pickCv=null,pickG=null;
@@ -1565,6 +1566,8 @@ function onMsg(m){
  case'mk':if(!m.MK)break;MK=m.MK;CARD_LIFE=MK.life||0;drawMk();break;
  case'pt':PT=m.PT;window.DISHES=PT.dishes;drawCook();if($('#mTable').classList.contains('on'))drawTable();break;
  case'cook':window.COOKING={until:NOW+COOK_MS};pa.emo={e:m.e,t:NOW+COOK_MS};sfx.whoosh();cookHelpUi(m);break;
+ case'note':pianoNote(m.f,1);break;
+ case'fw':fireworks(1);break;
  case'cookhelp':window.COOKHELP=1;burst(pa,'🥄',4);sfx.pop();toast(`🥄 ${ctx.partnerName} đảo chảo giúp rồi · món sẽ gấp đôi 💗`);break;
  case'rt':RT=m.RT;window.RT_DISHES=RT.dishes;if($('#mResto').classList.contains('on'))drawResto();break;
  case'rb':RB=m.RB;applyDeco();break;
@@ -1648,7 +1651,7 @@ function itemMenu(it,sx,sy){const c=CAT[it.t];const B=[];let sub='';
  case'host':sub=RB.booking?`Đặt bàn: ${RB.booking.date} ${RB.booking.time} · ${RB.booking.area==='vip'?'phòng riêng':'sảnh'}`:'Chưa đặt bàn';B.push(['📅 Đặt bàn',()=>{useItem(it);openBook()},1]);B.push(KIND==='resto2'?['🚪 Ra sảnh chung',()=>nav('room.html?r=resto'+(DEMO?'&demo':''))]:['🚪 Vào phòng riêng',()=>{if(!RB.booking||RB.booking.area!=='vip'){toast('💁 Phòng riêng cần đặt trước ạ','📅 Đặt bàn',openBook);return}nav('room.html?r=resto2'+(DEMO?'&demo':''))}]);break;
  case'waiter':waiterMenu(sx,sy,it);return true;
  case'bar':goUse('🍸 Gọi cocktail',()=>{RT.dishes.push({id:nid(),e:'🍸',n:'Cocktail',b:3,by:ME});RT.bill.push({n:'Cocktail',p:150000,by:ME});rtSave();noise(.5,.12,2500,'bandpass');toast('🍸 Bartender lắc cocktail cho anh chị đây!')},1);goUse('🍾 Mở champagne',()=>{RT.dishes.push({id:nid(),e:'🥂',n:'Champagne',b:3,by:ME});RT.bill.push({n:'Champagne (chai)',p:1800000,by:ME});rtSave();noise(.08,.4,1200,'bandpass');burst(me,'🍾',4);burst(me,'✨',6)});break;
- case'piano':goUse(R.music?'🔇 Dừng nhạc':'🎹 Nhờ chơi một bản',()=>{R.music=!R.music;saveRoom();updateAudio();if(R.music)burst(me,'🎶',5)},1);break;
+ case'piano':goUse('🎹 Tự chơi đàn',openPiano,1);goUse(R.music?'🔇 Dừng nhạc':'🎹 Nhờ chơi một bản',()=>{R.music=!R.music;saveRoom();updateAudio();if(R.music)burst(me,'🎶',5)});break;
  case'balloon':goUse('🎈 Chọc bóng',()=>{noise(.1,.5,1500,'bandpass');burst(me,'🎉',6)},1);break;
  case'consult':sub=KIND==='mall3'?'Stylist phối đồ theo dịp & ngân sách':'Tư vấn theo loại da, nhu cầu & ngân sách';B.push([KIND==='mall3'?'👗 Nhờ phối đồ':'💬 Nhờ tư vấn',()=>useItem(it,openConsult),1]);break;
  case'fitting':B.push(['👗 Thử & mặc đồ đã mua',()=>{useItem(it,openAvatar)},1]);sub='Mặc thử đồ trong tủ, son, nước hoa…';break;
@@ -1659,7 +1662,7 @@ function itemMenu(it,sx,sy){const c=CAT[it.t];const B=[];let sub='';
  case'tv':goUse('🎬 Xem phim chung',()=>nav('watch.html'),1);goUse('🎵 Nghe nhạc chung',()=>nav('watch.html?mode=music'));break;
  case'desk':goUse('📚 Học cùng nhau',()=>nav('study.html'),1);break;
  case'fridge':if(KIND==='kitchen'){B.push(['🧊 Mở tủ lạnh (nguyên liệu)',()=>{useItem(it);openPantry()},1]);goUse('📝 Xem note dán tủ',()=>nav('fridge.html'))}else goUse('📝 Xem note dán tủ',()=>nav('fridge.html'),1);break;
- case'stove':B.push(['🍳 Nấu ăn',()=>{useItem(it);openCook()},1]);break;
+ case'stove':B.push(['🍳 Nấu ăn',()=>{useItem(it);openCook()},1]);if(season()==='tet')B.push(['🟩 Gói bánh chưng',openBanhChung]);break;
  case'counter':goUse('🧽 Rửa bát',()=>{me.emo={e:'🫧',t:NOW+2500};send('emo',{e:'🫧'});burst(me,'🫧',4)},1);B.push(['🧊 Xem nguyên liệu',openPantry]);break;
  case'vanity':sub=skinSub();B.push(['🧴 Làm skincare',()=>{useItem(it);openSkin()},1]);B.push(['💄 Trang điểm & thay đồ',()=>useItem(it,openAvatar)]);B.push(['🧖 Đắp mặt nạ',()=>useItem(it,()=>doMask())]);B.push(['✨ Tẩy trang',()=>useItem(it,cleanFace)]);break;
  case'carpark':{goUse('🧽 Rửa xe',washCar,1);goUse('💞 Đi hẹn hò bằng xe',carDate);goUse('🎒 Chọn xe khác',openBag);goUse('🚦 Ra sân tập lái',()=>nav('arcade.html?g=drive'+(DEMO?'&demo':'')));goUse('🛣️ Đua đường vô tận',()=>nav('arcade.html?g=runner'+(DEMO?'&demo':'')));if(!hasCar())sub='Chưa có xe, mua ở TTTM Tầng 7 nhé';break}
@@ -1738,7 +1741,7 @@ function charMenu(c,sx,sy){
  if(!livePa()){menu(sx,sy,ctx.partnerName,'Đang ngủ 💤'+(UP.msg?.text?' · lời nhắn: “'+UP.msg.text+'”':''),[['💌 Rủ vào phòng',inviteP,1],['😘 Hôn chúc ngủ ngon',()=>{burst(pa,'💋',4);say('Ngủ ngon nha 😘')}]]);return}
  menu(sx,sy,ctx.partnerName,'',[['🤗 Ôm',()=>toPartner('hug'),1],['😘 Hôn',()=>toPartner('kiss')],['💥 Ném gối',()=>throwAt('pillow')],['🩴 Ném dép',()=>throwAt('slipper')],['🎂 Úp bánh kem',()=>throwAt('cake')],['💧 Bắn súng nước',()=>throwAt('water')],['👋 Vẫy tay',()=>{doAct(me,'wave');send('act',{a:'wave'})}]])}
 function petMenu(sx,sy){if(!R.pet)return;const h=petHungry();const mood=pet.sleep?'đang ngủ 💤':h>20?'đói meo 🥺':h>8?'hơi đói':'no bụng, vui vẻ 💗';
- menu(sx,sy,`${PETS[R.pet.k].e} ${R.pet.n}`,mood+` · được yêu ${R.pet.love||0} lần`,[['🍖 Cho ăn',feedPet,1],['🤲 Vuốt ve',petPet],['⚾ Ném bóng',throwBall],['✏️ Đổi tên',renamePet]])}
+ menu(sx,sy,`${PETS[R.pet.k].e} ${R.pet.n}`,mood+` · ${PET_ST[petStage()][0]} · ${petAge()} ngày tuổi · được yêu ${R.pet.love||0} lần`,[['🍖 Cho ăn',feedPet,1],['🤲 Vuốt ve',petPet],['⚾ Ném bóng',throwBall],['✏️ Đổi tên',renamePet]])}
 function moonName(){const lp=2551443,nm=new Date(1970,0,7,20,35,0);const ph=((Date.now()-nm.getTime())/1000)%lp/lp;return ph<.03||ph>.97?'là trăng non':ph<.22?'lưỡi liềm đầu tháng':ph<.28?'bán nguyệt':ph<.47?'gần tròn':ph<.53?'tròn vành vạnh':ph<.72?'đang khuyết':ph<.78?'bán nguyệt cuối tháng':'lưỡi liềm cuối tháng'}
 function feedPet(){const pb=R.items.find(i=>i.t==='petbed');const after=()=>{R.pet.fed=Date.now();R.pet.love=(R.pet.love||0)+1;saveRoom();burstAt(pet.x,pet.y,'🍖',2);burstAt(pet.x,pet.y,'💗',4);sfx.heart()};if(pb)useItem(pb,after);else after()}
 function petPet(){const tiles=new Set();const tx=Math.floor(pet.x),ty=Math.floor(pet.y);for(const[dx,dy]of[[0,0],[1,0],[-1,0],[0,1],[0,-1]]){const x=tx+dx,y=ty+dy;if(inB(x,y)&&!BM[x][y])tiles.add(x+','+y)}goNear(tiles,null,()=>{faceToward(me,pet.x,pet.y);R.pet.pat=Date.now();R.pet.love=(R.pet.love||0)+1;saveRoom();burstAt(pet.x,pet.y,'💗',5);sfx.heart()})}
@@ -2075,7 +2078,7 @@ $('#infoB').addEventListener('click',e=>{const b=e.target.closest('#jobBox [data
  clearInterval(JOB.tm);if(b.dataset.jpick===JOB.want){JOB.ok++;tone(988,.08,'triangle',.05);tone(1318,.1,'triangle',.05,.08);vib(10)}else{tone(200,.15,'square',.03);vib([20,30,20])}JOB.round++;setTimeout(jobRound,250)});
 {const jq=new URLSearchParams(location.search).get('job'),j=JOBS.find(x=>x.id===jq);if(j&&j.where===KIND)setTimeout(()=>startJob(j.id),1400)}
 /* ================= 🎄 Trang trí theo mùa: tháng 12 Noel, quanh Tết đào mai lồng đèn ================= */
-function season(d=new Date()){const m=d.getMonth()+1,day=d.getDate();if(m===12)return'noel';if((m===1&&day>=15)||(m===2&&day<=25))return'tet';return null}
+function season(d){if(!d){const o=DEMO&&new URLSearchParams(location.search).get('season');if(o)return o==='none'?null:o;d=new Date()}const m=d.getMonth()+1,day=d.getDate();if(m===12)return'noel';if((m===1&&day>=15)||(m===2&&day<=25))return'tet';return null}
 const SEASON={noel:['🎄','Mùa Noel rồi! Trang trí nhà: cây thông có đèn, dây đèn nhấp nháy, hộp quà'],tet:['🧧','Sắp Tết rồi! Trang trí nhà: cành đào, chậu mai, đèn lồng đỏ']};
 if(DEMO){console.assert(season(new Date(2026,11,11))==='noel'&&season(new Date(2027,0,20))==='tet'&&season(new Date(2027,5,1))===null,'season')}
 {const se=season(),k='season-tip-'+ymd();if(se&&IS_HOME&&!lsGet(k,0)){lsSet(k,1);setTimeout(()=>toast(SEASON[se][0]+' '+SEASON[se][1],'🛍️ Đi mua',()=>nav(roomUrl('mall12')+'&shop=homexmas')),2500)}
@@ -2273,8 +2276,8 @@ function phClose(){$('#mPhone').classList.remove('on');phoneUse(false);PHAPP=nul
 /* ================= 📱 Điện thoại hoàn thiện: khoá màn hình, widget, dock, badge, app mới ================= */
 let PHLOCK=false,CAMF=phLS('camf','none'),CAMSELF=false,PHPIC=0,SNAKE=null,CALC={s:'0',acc:null,op:null,fresh:true},TT_PART=0;
 const DOCK=['msg','call','cam','tt'];
-const GRID=['xmas','jobs','heo','house','fit','ky','live','games','pass','pics','music','wallet','map','light','weather','cal','notes','calc','set'];
-const APPI=Object.fromEntries([['tt','🎵','TikTok','#111'],['msg','💬','Tin nhắn','#34c759'],['call','📞','Điện thoại','#30d158'],['cam','📷','Camera','#8e8e93'],['pics','🖼️','Ảnh','#ff9f0a'],['music','🎧','Nhạc','#ff375f'],['wallet','💳','Ví','#0a84ff'],['pass','🏷️','Chợ Pass','#ff6b35'],['live','🔴','Live','#ff2d55'],['map','🗺️','Đi đâu','#64d2ff'],['game','🐍','Rắn săn mồi','#2e7d32'],['games','🎮','Trò chơi','#5e5ce6'],['jobs','💼','Việc làm','#bf5af2'],['xmas','🎄','Noel','#c62828'],['heo','🐷','Heo đất','#ff8fab'],['house','🏡','Nhà mới','#34c759'],['fit','🏅','Thử thách','#ff9500'],['ky','📸','Kỷ niệm','#ff9f0a'],['light','🔦','Đèn pin','#ffd60a'],['weather','🌦️','Thời tiết','#5ac8fa'],['cal','📅','Lịch','#ff3b30'],['notes','📝','Ghi chú','#ffcc00'],['calc','🧮','Máy tính','#3a3a3c'],['set','⚙️','Cài đặt','#636366']].map(a=>[a[0],a]));
+const GRID=['xmas','tet','jobs','heo','house','fit','ky','live','games','pass','pics','music','wallet','map','light','weather','cal','notes','calc','set'];
+const APPI=Object.fromEntries([['tt','🎵','TikTok','#111'],['msg','💬','Tin nhắn','#34c759'],['call','📞','Điện thoại','#30d158'],['cam','📷','Camera','#8e8e93'],['pics','🖼️','Ảnh','#ff9f0a'],['music','🎧','Nhạc','#ff375f'],['wallet','💳','Ví','#0a84ff'],['pass','🏷️','Chợ Pass','#ff6b35'],['live','🔴','Live','#ff2d55'],['map','🗺️','Đi đâu','#64d2ff'],['game','🐍','Rắn săn mồi','#2e7d32'],['games','🎮','Trò chơi','#5e5ce6'],['jobs','💼','Việc làm','#bf5af2'],['xmas','🎄','Noel','#c62828'],['tet','🧧','Tết','#d32f2f'],['heo','🐷','Heo đất','#ff8fab'],['house','🏡','Nhà mới','#34c759'],['fit','🏅','Thử thách','#ff9500'],['ky','📸','Kỷ niệm','#ff9f0a'],['light','🔦','Đèn pin','#ffd60a'],['weather','🌦️','Thời tiết','#5ac8fa'],['cal','📅','Lịch','#ff3b30'],['notes','📝','Ghi chú','#ffcc00'],['calc','🧮','Máy tính','#3a3a3c'],['set','⚙️','Cài đặt','#636366']].map(a=>[a[0],a]));
 const unreadMsg=()=>phLS('chat',[]).filter(m=>m.who===PA&&m.at>phLS('readMsg',0)).length;
 function appIcon(k,badge){const a=APPI[k];if(!a)return'';return`<button data-app="${k}"><i style="background:${a[3]}">${a[1]}${badge?`<em>${badge>9?'9+':badge}</em>`:''}</i><span>${a[2]}</span></button>`}
 function phHome(av){const d=new Date(),[we,wn]=WXT[WX.k],dm=(()=>{const v=daysToMeet();return v!=null&&v>=0?v:null})(),um=unreadMsg();
@@ -3441,12 +3444,12 @@ async function xmasApp(B,head){const now=new Date(),op=lsGet(advKey(),[]),xg=awa
  ${his&&!his.opened?`<button class="ph-big ${xgOpenable(now)?'':'g'}" data-x="xopen">${xgOpenable(now)?'🎁 Mở quà ngay':'🔒 Mở được vào đêm 24/12'}</button>`:''}
  <button class="ph-big g" data-x="snow">${snowOff?'❄️ Bật tuyết rơi & dây đèn':'🌙 Tắt tuyết rơi & dây đèn'}</button></div>`}
 /* —— ❄️ tuyết rơi + dây đèn trên mép tường (tháng 12, trong nhà) —— */
-function drawSnow(dt){if(!isDec()||!(IS_HOME)||lsGet('snow-off-'+ME,0))return;if(!SNOWP){SNOWP=[];for(let i=0;i<70;i++)SNOWP.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.2,v:14+Math.random()*22,p:Math.random()*6})}
+function drawSnow(dt){const se=season();if(!se||!(IS_HOME)||lsGet('snow-off-'+ME,0))return;const tet=se==='tet';if(!SNOWP){SNOWP=[];for(let i=0;i<70;i++)SNOWP.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.2,v:14+Math.random()*22,p:Math.random()*6,c:Math.random()<.5?'#ffb3c9':'#ffd54f'})}
  const t=NOW/1000;g.save();
- const a=iso(0,0,WH-3),b=iso(N,0,WH-3),c2=iso(0,N,WH-3),C3=['#ff5252','#ffd740','#69f0ae','#40c4ff','#ff80ab'];
+ const a=iso(0,0,WH-3),b=iso(N,0,WH-3),c2=iso(0,N,WH-3),C3=tet?['#e53935','#ffc107','#e53935','#ffd54f','#c62828']:['#ff5252','#ffd740','#69f0ae','#40c4ff','#ff80ab'];
  for(const[p,q]of[[c2,a],[a,b]]){g.strokeStyle='rgba(60,60,60,.45)';g.lineWidth=1;g.beginPath();const n=18;for(let k=0;k<=n;k++){const x=p[0]+(q[0]-p[0])*k/n,y=p[1]+(q[1]-p[1])*k/n+Math.sin(k*Math.PI/2)*2.5;k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
   for(let k=1;k<n;k++){const x=p[0]+(q[0]-p[0])*k/n,y=p[1]+(q[1]-p[1])*k/n+Math.sin(k*Math.PI/2)*2.5+3,on=(k+Math.floor(t*2))%3!==0,cc=C3[k%5];g.shadowColor=cc;g.shadowBlur=on?8:0;circ(x,y,2.2,on?cc:shade(cc,-.5))}}
- g.shadowBlur=0;g.fillStyle='rgba(255,255,255,.85)';for(const s of SNOWP){s.y+=s.v*dt;s.x+=Math.sin(t+s.p)*.3;if(s.y>H){s.y=-4;s.x=Math.random()*W}g.beginPath();g.arc(s.x,s.y,s.r,0,7);g.fill()}g.restore()}
+ g.shadowBlur=0;g.fillStyle='rgba(255,255,255,.85)';for(const s of SNOWP){s.y+=s.v*dt*(tet?.7:1);s.x+=Math.sin(t+s.p)*(tet?.6:.3);if(s.y>H){s.y=-4;s.x=Math.random()*W}if(tet){g.save();g.translate(s.x,s.y);g.rotate(t+s.p);ell(0,0,s.r+1.5,s.r*.7,s.c);g.restore()}else{g.beginPath();g.arc(s.x,s.y,s.r,0,7);g.fill()}}g.restore()}
 /* —— 👩‍🍳 nấu chung: người kia bấm “đảo chảo” → món x2 phần + điểm yêu thương —— */
 function cookDuoStart(){window.COOKHELP=0;if(KIND==='kitchen'&&livePa()){toast(`👫 Nấu chung: chờ ${ctx.partnerName} vào đảo chảo là món nhiều gấp đôi 💗`);return 1}return 0}
 function cookHelpUi(m){if(!m.duo)return;toast(`👫 ${ctx.partnerName} đang nấu · vào phụ một tay nha`,'🥄 Đảo chảo',()=>{send('cookhelp');me.emo={e:'🥄',t:NOW+2500};burst(me,'✨',4);sfx.pop()})}
@@ -3517,6 +3520,57 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#phBody [d
 /* —— 🪪 kỷ niệm bằng lái lần đầu treo ở gara —— */
 if(KIND==='garage'&&lsGet('license-'+ME,null)&&!lsGet('ky-license-'+ME,0)){lsSet('ky-license-'+ME,1);setTimeout(()=>kyAdd('🪪','Thi đậu bằng lái · treo ở Gara'),2500)}
 window.__plus={ME,PA,phone:async a=>{PHAPP=a;PHLOCK=false;drawPhone();await new Promise(r=>setTimeout(r,500));return $('#phBody').innerText},advOpen,advCan,xgOpen,xgWrap,gymWeekAdd,weekKey,houseBuy,houseSync,heoAct,kyAdd,openCinema,jobLvl,get HOUSE(){return HOUSE},get CINE(){return CINE}};
+
+/* ================= 🧧 Tết · 🎹 đàn piano chơi được · 🐾 thú cưng lớn dần ================= */
+var FW=[];
+/* —— 🐾 thú cưng lớn dần: tuổi (ngày) + số lần được yêu —— */
+function petAge(P=R.pet){return P&&P.since?Math.floor((Date.now()-P.since)/864e5):5}
+function petStage(P=R.pet){if(!P)return 0;const gr=petAge(P)+Math.floor((P.love||0)/5);return gr<3?0:gr<10?1:2}
+var PET_ST=[['Bé con',.75],['Tuổi teen',.9],['Trưởng thành',1.1]];
+function petScale(){return PET_ST[petStage()][1]}
+if(DEMO){console.assert(petStage({since:Date.now(),love:0})===0&&petStage({since:Date.now()-5*864e5,love:0})===1&&petStage({since:Date.now(),love:60})===2,'thú cưng lớn dần')}
+function petGrowCheck(){const P=R.pet;if(!P)return;const s=petStage(P);if(P.stage==null){P.stage=s;return}if(s>P.stage){P.stage=s;saveRoom();setTimeout(()=>{toast(`🎉 ${P.n} lớn rồi: ${PET_ST[s][0]}!`);burstAt(pet.x,pet.y,'🎉',6);kyAdd(PETS[P.k].e,`${P.n} lớn thành ${PET_ST[s][0]}`)},2500)}}
+petGrowCheck();
+/* —— 🎹 đàn piano: tự chơi, người ấy nghe cùng —— */
+var PIANO_K=[['Đô',262],['Rê',294],['Mi',330],['Fa',349],['Sol',392],['La',440],['Si',494],['Đố',523],['Rế',587],['Mí',659]],PIANO_B=[[0,277],[1,311],[3,370],[4,415],[5,466],[7,554],[8,622]];
+var TWINKLE=[0,0,4,4,5,5,4,-1,3,3,2,2,1,1,0,-1,4,4,3,3,2,2,1,-1,4,4,3,3,2,2,1,-1,0,0,4,4,5,5,4,-1,3,3,2,2,1,1,0];
+function pianoNote(f,remote){tone(f,.9,'triangle',.07);tone(f*2,.5,'sine',.02);if(remote){burst(pa,'🎵',1);return}burst(me,rnd1(['🎵','🎶']),1);send('note',{f})}
+function openPiano(){$('#infoT').textContent='🎹 Đàn piano';const W2=PIANO_K.length;
+ $('#infoB').innerHTML=`<div id="pianoBox"><div style="position:relative;height:150px;display:flex;gap:2px;user-select:none">${PIANO_K.map(([n,f],i)=>`<button data-pk="${f}" style="flex:1;border:1px solid #ccc;border-radius:0 0 8px 8px;background:#fff;font:700 10px 'Be Vietnam Pro',sans-serif;padding:0 0 6px;display:flex;align-items:flex-end;justify-content:center;color:#888">${n}</button>`).join('')}
+ ${PIANO_B.map(([i,f])=>`<button data-pk="${f}" style="position:absolute;top:0;left:calc(${(i+1)/W2*100}% - 4.2%);width:7.5%;height:88px;background:#222;border:0;border-radius:0 0 5px 5px;z-index:2"></button>`).join('')}</div>
+ <p class="note">${livePa()?`👫 ${esc(ctx.partnerName)} đang nghe bạn đàn`:'Chạm phím để đàn · người ấy vào phòng sẽ nghe cùng'}</p><button class="btn" style="width:100%" data-pk="song">🌟 Đàn bài mẫu “Ngôi sao lấp lánh”</button></div>`;$('#mInfo').classList.add('on')}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('#pianoBox [data-pk]');if(!b)return;ac();const v=b.dataset.pk;
+ if(v==='song'){if(window.__song)return;let i=0;window.__song=setInterval(()=>{const n=TWINKLE[i++];if(n==null||!$('#pianoBox')||!$('#mInfo').classList.contains('on')){clearInterval(window.__song);window.__song=null;if(n==null){toast('👏 Hay quá! Đàn xong một bài');addLoveOnce('piano',2)}return}if(n<0)return;const k=$$('#pianoBox [data-pk]')[n];if(k){k.style.background='#ffd6e5';setTimeout(()=>k.style.background='#fff',220)}pianoNote(PIANO_K[n][1])},360);return}
+ const bg=b.style.background;b.style.background=bg==='rgb(34, 34, 34)'||bg==='#222'?'#ff8fab':'#ffd6e5';setTimeout(()=>b.style.background=bg,180);pianoNote(+v)});
+function addLoveOnce(k,n){const key=k+'-love-'+ME+'-'+ymd();if(lsGet(key,0))return;lsSet(key,1);addLove(n)}
+/* —— 🧧 Tết: hái lộc, lì xì người ấy, gói bánh chưng, bắn pháo hoa —— */
+var TET_WISH=['Năm mới an khang thịnh vượng 🧧','Tiền vô như nước, yêu nhau mãi mãi 💗','Vạn sự như ý, tỷ sự như mơ ✨','Năm nay mình cưới nha 💍','Sức khoẻ dồi dào, ăn hoài không mập 🐷','Học giỏi làm giàu, đi đâu cũng có nhau 🫶','Phát tài phát lộc, bên nhau trọn năm 🌸','Cười nhiều hơn, cãi nhau ít lại 😆'];
+function tetYear(){const d=new Date();return d.getMonth()<6?d.getFullYear():d.getFullYear()+1}
+async function haiLoc(){if(season()!=='tet'){toast('🌸 Hái lộc mở dịp Tết (15/1 – 25/2)');return}const k='loc-'+ME+'-'+ymd();if(lsGet(k,0)){toast('🌸 Hôm nay hái lộc rồi, mai hái tiếp nha');return}lsSet(k,1);const n=rnd1([20000,50000,68000,88000,100000,200000]),w=rnd1(TET_WISH);await walletAdd(n);burst(me,'🌸',6);burst(me,'🧧',3);[659,784,988,1319].forEach((f,i)=>tone(f,.15,'triangle',.05,i*.1));toast(`🌸 Hái được lộc ${vnd(n)} · “${w}”`);drawPhone()}
+async function lixiSend(w){const k='lixi-'+tetYear(),L=await loadS(k,{})||{};if(L[ME]){toast('Bạn lì xì người ấy rồi 🧧');return}L[ME]={wish:TET_WISH[w]||TET_WISH[0],at:Date.now()};await saveS(k,L);burst(me,'🧧',5);send('emo',{e:'🧧',burst:'🌸'});toast('🧧 Đã gửi bao lì xì kèm lời chúc cho '+ctx.partnerName);drawPhone()}
+async function lixiOpen(){const k='lixi-'+tetYear(),L=await loadS(k,{})||{},x=L[PA];if(!x||x.opened)return;x.amt=rnd1([100000,168000,200000,268000,500000,888000]);x.opened=Date.now();await saveS(k,L);await walletAdd(x.amt);for(let i=0;i<3;i++)setTimeout(()=>burst(me,rnd1(['🧧','🌸','✨','💗']),6),i*300);[523,659,784,1047,1319].forEach((f,i)=>tone(f,.18,'triangle',.05,i*.1));addLove(3);kyAdd('🧧',`Lì xì Tết từ ${ctx.partnerName}: ${vnd(x.amt)} · ${x.wish}`);toast(`🧧 ${ctx.partnerName} lì xì ${vnd(x.amt)} vào ví chung · “${x.wish}”`);drawPhone()}
+var BCH=null,BCH_ST=[['🌿','Rửa lá dong'],['🍚','Đổ gạo nếp'],['🫘','Thêm đậu xanh'],['🥓','Đặt thịt ba chỉ'],['🍚','Phủ thêm gạo'],['🎀','Gói vuông, buộc lạt'],['🔥','Luộc bánh 10 tiếng']];
+function openBanhChung(){if(season()!=='tet'){toast('🟩 Gói bánh chưng mở dịp Tết (15/1 – 25/2)');return}if(lsGet('bch-'+ME+'-'+ymd(),0)){toast('Hôm nay gói bánh rồi, để mai gói tiếp nha 🟩');return}BCH={s:0,n:0};$('#infoT').textContent='🟩 Gói bánh chưng';drawBch();$('#mInfo').classList.add('on')}
+function drawBch(){const S=BCH,st=BCH_ST[S.s];$('#infoB').innerHTML=`<div id="bchBox"><p class="note">Bước ${S.s+1}/${BCH_ST.length}${livePa()?' · 👫 hai đứa cùng gói':''}</p><div style="font-size:56px">${st[0]}</div><b>${st[1]}</b><div style="height:10px;background:#e8f5e9;border-radius:6px;margin:10px 0;overflow:hidden"><i style="display:block;height:100%;width:${S.n/4*100}%;background:#43a047"></i></div><button class="btn primary" style="width:100%;font-size:20px;padding:14px" data-bch="1">👆 Chạm ${4-S.n} lần</button></div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('#bchBox [data-bch]');if(!b||!BCH)return;ac();tone(500+BCH.s*60,.06,'triangle',.04);BCH.n++;if(BCH.n<4){drawBch();return}BCH.n=0;BCH.s++;if(BCH.s<BCH_ST.length){drawBch();return}
+ BCH=null;lsSet('bch-'+ME+'-'+ymd(),1);const pt=Object.assign({items:{},dishes:[]},await loadS('pantry',{}));pt.dishes=pt.dishes||[];pt.dishes.push({id:nid(),e:'🟩',n:'Bánh chưng',b:8,by:ME});await saveS('pantry',pt);if(typeof PT!=='undefined')PT=pt;
+ $('#infoB').innerHTML='<div id="bchBox"><div style="font-size:56px">🟩</div><b>Bánh chưng chín rồi!</b><p class="note">Đã đặt lên bàn ăn trong Bếp · ăn ở 🎒 nhé</p></div>';burst(me,'🎉',8);[523,659,784,1047].forEach((f,i)=>tone(f,.18,'triangle',.05,i*.1));send('emo',{e:'🟩',burst:'✨'});if(livePa())addLove(5);kyAdd('🟩','Gói bánh chưng ngày Tết')});
+function fireworks(remote){if(!(KIND==='balcony'||KIND==='garden')){toast('🎆 Ra ban công hoặc sân vườn mới bắn pháo hoa được','🌙 Ra ban công',()=>{phClose();nav(roomUrl('balcony'))});return}
+ for(let k=0;k<5;k++)setTimeout(()=>{const x=W*(.2+Math.random()*.6),y=H*(.12+Math.random()*.25),c=rnd1(['#ff5252','#ffd740','#69f0ae','#40c4ff','#ff80ab','#ffffff']);for(let i=0;i<40;i++){const a=i/40*Math.PI*2,v=50+Math.random()*50;FW.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c,age:0})}tone(120+Math.random()*80,.4,'sawtooth',.03);noise(.3,.12,800,'lowpass')},k*600);
+ if(!remote){send('fw');burst(me,'🎆',4);if(season()==='tet'&&!lsGet('ky-fw-'+ME+'-'+tetYear(),0)){lsSet('ky-fw-'+ME+'-'+tetYear(),1);setTimeout(()=>kyAdd('🎆','Bắn pháo hoa đón Tết'),2000)}}}
+function drawFW(dt){if(!FW.length)return;g.save();g.fillStyle=`rgba(12,12,40,${Math.min(.5,FW.length/160)})`;g.fillRect(0,0,W,H);for(let i=FW.length-1;i>=0;i--){const p=FW[i];p.age+=dt;if(p.age>1.8){FW.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=40*dt;p.vx*=.98;g.globalAlpha=1-p.age/1.8;g.shadowColor=p.c;g.shadowBlur=8;g.strokeStyle=p.c;g.lineWidth=1.5;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.vx*.06,p.y-p.vy*.06);g.stroke();circ(p.x,p.y,2.6,p.c)}g.restore()}
+async function tetApp(B,head){const se=season()==='tet',L=await loadS('lixi-'+tetYear(),{})||{},mine=L[ME],his=L[PA],loc=lsGet('loc-'+ME+'-'+ymd(),0);if(PHAPP!=='tet')return;
+ B.innerHTML=head('🧧 Tết')+`<div style="padding:0 12px 12px">${se?'':'<p class="ph-note">Các hoạt động Tết mở từ 15/1 đến 25/2 🌸</p>'}
+ <button class="ph-big" data-x="loc" ${se?'':'style="opacity:.55"'}>${loc?'🌸 Hôm nay hái lộc rồi':'🌸 Hái lộc đầu năm'}</button>
+ <b>🧧 Lì xì người ấy</b><p class="ph-note">${mine?`Đã gửi: “${esc(mine.wish)}”${mine.opened?' · người ấy mở rồi 💗':''}`:'Chọn một lời chúc gửi kèm bao lì xì'}</p>
+ ${mine?'':`<div class="ph-list">${TET_WISH.map((w,i)=>`<button data-x="lixi:${i}" ${se?'':'disabled'}>${esc(w)}</button>`).join('')}</div>`}
+ <p class="ph-note">${his?(his.opened?`Đã mở lì xì của ${esc(ctx.partnerName)}: ${vnd(his.amt)}`:`🧧 ${esc(ctx.partnerName)} gửi bạn một bao lì xì!`):`${esc(ctx.partnerName)} chưa lì xì bạn`}</p>${his&&!his.opened?'<button class="ph-big" data-x="lixiopen">🧧 Mở bao lì xì</button>':''}
+ <button class="ph-big g" data-x="bch">🟩 Gói bánh chưng</button><button class="ph-big g" data-x="fw">🎆 Bắn pháo hoa (ban công / sân vườn)</button><button class="ph-big g" data-x="snow">${lsGet('snow-off-'+ME,0)?'🌸 Bật hoa rơi & đèn':'🌙 Tắt hoa rơi & đèn'}</button></div>`}
+PLUSAPP.tet=tetApp;
+document.addEventListener('click',async e=>{const b=e.target.closest('#phBody [data-x]');if(!b)return;const[a,p1]=b.dataset.x.split(':');
+ try{if(a==='loc')await haiLoc();else if(a==='lixi')await lixiSend(+p1);else if(a==='lixiopen')await lixiOpen();else if(a==='bch'){if(season()!=='tet'){toast('🟩 Gói bánh chưng mở dịp Tết');return}phClose();if(KIND!=='kitchen'){nav(roomUrl('kitchen')+'&bch=1');return}openBanhChung()}else if(a==='fw'){if(season()!=='tet'&&!isDec()){toast('🎆 Pháo hoa dành cho Tết và Giáng Sinh');return}phClose();fireworks()}}catch(er){console.warn(er)}});
+if(new URLSearchParams(location.search).get('bch')&&KIND==='kitchen')setTimeout(openBanhChung,1400);
+window.__plus3={petStage,petAge,openPiano,pianoNote,haiLoc,lixiSend,lixiOpen,openBanhChung,fireworks,get FW(){return FW},get BCH(){return BCH}};
 
 if(DEMO)window.__bua={buaSpawn,NPC_AV,BUA_LINES,BUA_MENU,npcMenu,get NPCS(){return NPCS}};// chỉ để thử ở demo
 </script>

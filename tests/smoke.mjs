@@ -473,6 +473,39 @@ const cases = {
     // 2 · app điện thoại mới mở không lỗi
     for (const [a, t] of [['xmas', 'Đổi quà Noel'], ['heo', 'Heo đất'], ['house', 'Sân vườn'], ['fit', 'Thử thách'], ['ky', 'Kỷ niệm']]) assert((await q.evaluate(a => window.__plus.phone(a), a)).includes(t), 'app ' + a + ' phải hiện ' + t);
   },
+  async tetPianoPet() {
+    const p = await open('room.html?r=kitchen&demo&season=tet', {}, () => { localStorage.setItem('demo-market', JSON.stringify({ budget: 1e6 })) }, () => window.__plus3);
+    const { ME, PA } = await p.evaluate(() => ({ ME: window.__plus.ME, PA: window.__plus.PA }));
+    const bud = () => p.evaluate(() => JSON.parse(localStorage.getItem('demo-market')).budget);
+    // hái lộc 1 lần/ngày
+    const b0 = await bud(); await p.evaluate(() => window.__plus3.haiLoc()); const b1 = await bud();
+    assert(b1 > b0, 'hái lộc phải có tiền'); await p.evaluate(() => window.__plus3.haiLoc()); assert.equal(await bud(), b1, 'mỗi ngày hái 1 lần');
+    // lì xì: gửi 1 lần/năm, mở bao của người ấy vào ví
+    await p.evaluate(() => window.__plus3.lixiSend(1)); await p.evaluate(() => window.__plus3.lixiSend(2));
+    const y = await p.evaluate(() => { const d = new Date(); return d.getMonth() < 6 ? d.getFullYear() : d.getFullYear() + 1 });
+    const L = await p.evaluate(y => JSON.parse(localStorage.getItem('demo-lixi-' + y)), y);
+    assert(/Tiền vô/.test(L[ME].wish), 'giữ lời chúc gửi đầu tiên');
+    await p.evaluate(([y, PA]) => { const L = JSON.parse(localStorage.getItem('demo-lixi-' + y)); L[PA] = { wish: 'Chúc', at: 1 }; localStorage.setItem('demo-lixi-' + y, JSON.stringify(L)) }, [y, PA]);
+    const b2 = await bud(); await p.evaluate(() => window.__plus3.lixiOpen());
+    const amt = await p.evaluate(([y, PA]) => JSON.parse(localStorage.getItem('demo-lixi-' + y))[PA].amt, [y, PA]);
+    assert(amt >= 100000 && (await bud()) === b2 + amt, 'lì xì vào ví chung');
+    // gói bánh chưng → bánh lên bàn ăn
+    await p.evaluate(() => window.__plus3.openBanhChung());
+    for (let i = 0; i < 40; i++) { if (!(await p.$('#bchBox [data-bch]'))) break; await p.$eval('#bchBox [data-bch]', e => e.click()); await p.waitForTimeout(20) }
+    await p.waitForFunction(() => (JSON.parse(localStorage.getItem('demo-pantry') || '{}').dishes || []).some(d => d.n === 'Bánh chưng'), null, { timeout: 4000 }).catch(() => assert.fail('bánh chưng phải lên bàn ăn'));
+    // pháo hoa chỉ ở ban công / sân vườn
+    await p.evaluate(() => window.__plus3.fireworks()); await p.waitForTimeout(300);
+    assert.equal(await p.evaluate(() => window.__plus3.FW.length), 0, 'bếp không bắn pháo hoa');
+    await p.goto(BASE + 'room.html?r=balcony&demo&season=tet'); await p.waitForFunction(() => window.__plus3, null, { timeout: 15000 });
+    await p.evaluate(() => window.__plus3.fireworks()); await p.waitForTimeout(300);
+    assert((await p.evaluate(() => window.__plus3.FW.length)) > 0, 'ban công bắn được pháo hoa');
+    // đàn piano
+    await p.evaluate(() => window.__plus3.openPiano());
+    assert.equal(await p.evaluate(() => document.querySelectorAll('#pianoBox [data-pk]').length), 18, '10 phím trắng + 7 phím đen + nút bài mẫu');
+    await p.dispatchEvent('#pianoBox [data-pk="262"]', 'pointerdown');
+    // thú cưng lớn dần
+    assert.deepEqual(await p.evaluate(() => [window.__plus3.petStage({ since: Date.now(), love: 0 }), window.__plus3.petStage({ since: Date.now() - 4 * 864e5, love: 0 }), window.__plus3.petStage({ since: Date.now() - 20 * 864e5, love: 0 })]), [0, 1, 2]);
+  },
   async suggestions6() {
     // robot dọn nhà, bằng lái ở gara, kệ tượng, tập gym x2
     const id = 'me-demo';

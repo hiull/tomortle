@@ -13,7 +13,7 @@ Phiên mới đọc file này trước. Nếu file và code nói khác nhau, tin
 - Đây là PWA (web app cài lên điện thoại như app) cho một cặp đôi, viết bằng HTML/JS thuần, không có bước build. Repo `hiull/tomortle`, chạy trên **GitHub Pages**.
 - **Triển khai:**
   - Commit rồi push thẳng lên `main`. Chủ app đã đồng ý cách này.
-  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v107`).
+  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v108`).
   - Mỗi lần sửa `app.css`, tăng `?v=` của nó trong mọi trang `.html` và trong `sw.js` (hiện là `v=17`).
 - **Backend:** Supabase, project `yktkofupegtvrviynnjk`.
   - Bảng `shared_state(key, data jsonb, updated_by, updated_at)` có RLS (quy tắc quyền đọc/ghi) qua hàm `is_member()`.
@@ -102,3 +102,10 @@ Khối code cuối `room.html` (tìm `11 tính năng`). Hook thử ở demo: `wi
 - 📸 Kỷ niệm: `kyAdd(e,txt)` chụp canvas 220px vào localStorage `ky-<id>` (tối đa 40). App `ky`.
 - 💼 Thăng chức: `jobxp-<id>` đếm ca làm tốt (≥4/8). 3 ca/việc lên 1 cấp, tối đa 5, lương x(1+0.25·(cấp−1)). Tổng 10 ca → 8 việc/ngày, 20 ca → mở 3 việc `vip`.
 - 🐷 Heo đất: khoá chung `piggy` {goals}. Góp từ ví chung, đủ thì đập heo trả tiền về ví. App `heo`. Khác `fund.html` (quỹ tiền thật).
+
+## Tết, đàn piano, thú cưng lớn dần (12/2026)
+Khối cuối `room.html` (tìm `Tết · 🎹`). Hook demo: `window.__plus3`. Test: `node tests/smoke.mjs tetPianoPet`. Thử mùa ở demo: thêm `&season=tet` (hoặc `noel`, `none`).
+- 🧧 App `tet`: hái lộc 1 lần/ngày, lì xì người ấy (khoá chung `lixi-<năm Tết>`, mở ra tiền vào ví), gói bánh chưng (7 bước, 1 lần/ngày, bánh lên bàn ăn ở bếp), bắn pháo hoa (chỉ ban công/sân vườn, gửi `fw` để người ấy cùng thấy).
+- Mùa Tết: `drawSnow` đổi thành hoa đào/mai rơi + đèn đỏ vàng.
+- 🎹 Đồ `piano`: "Tự chơi đàn" (`openPiano`), 10 phím trắng + 7 đen, gửi `note` cho người ấy nghe, có bài mẫu.
+- 🐾 Thú cưng lớn theo tuổi (`since`) + điểm yêu: Bé con → Tuổi teen → Trưởng thành (`petStage`, vẽ to dần), lớn thì lưu kỷ niệm.
