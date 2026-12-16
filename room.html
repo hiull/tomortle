@@ -78,6 +78,12 @@ h4.sub{margin:12px 0 4px;font-size:13px;color:var(--muted);text-transform:upperc
 .tperk{text-align:left;font-size:13px;line-height:1.55;margin:8px 4px}.tbar{height:8px;border-radius:5px;background:#f1e4ea;overflow:hidden;margin:6px 0}.tbar>div{height:100%;background:linear-gradient(90deg,#ff8fab,#b388ff)}
 .ph-sheet{background:transparent!important;box-shadow:none!important;padding:0!important;display:flex;justify-content:center}
 .ph-f{--frame:#222;width:min(330px,88vw);height:min(640px,82vh);border-radius:46px;padding:10px;background:linear-gradient(145deg,var(--frame),color-mix(in srgb,var(--frame) 65%,#000));box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.35)}
+.ph-f[data-style=fold],.ph-f[data-style=trifold]{border-radius:26px!important;width:min(540px,98vw)!important}
+.ph-f[data-style=fold] .ph-s::after,.ph-f[data-style=trifold] .ph-s::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 48.5%,rgba(255,255,255,.16) 50%,rgba(0,0,0,.12) 50.6%,transparent 52%);z-index:8}
+.ph-f[data-style=flip] .ph-s::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 48.8%,rgba(255,255,255,.16) 50%,rgba(0,0,0,.1) 50.6%,transparent 51.8%);z-index:8}
+.ph-f[data-style=brick]{border-radius:22px!important;padding:14px 12px 26px!important}
+.ph-f[data-style=brick] .ph-island{width:44px;height:10px;border-radius:5px}
+.ph-model-pill{font-size:11px;opacity:.85;background:rgba(0,0,0,.28);color:#fff;padding:2px 10px;border-radius:999px;margin-top:6px;display:inline-block}
 .ph-s{position:relative;height:100%;border-radius:37px;overflow:hidden;display:flex;flex-direction:column;color:#fff;font-family:"Be Vietnam Pro",sans-serif}
 .ph-island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:14px;background:#000;z-index:5}
 .ph-bar{display:flex;justify-content:space-between;padding:13px 24px 4px;font-size:12px;text-shadow:0 1px 2px rgba(0,0,0,.4);z-index:4}.ph-bar span{font-size:10px;opacity:.9}
@@ -1215,13 +1221,39 @@ function drawChibi(av,sx,sy,o){
  accessory(av,0,hy,back);
  if(av.neck&&!back){g.strokeStyle=av.neck;g.lineWidth=1;g.beginPath();g.moveTo(-4.5,-25.2+by);g.quadraticCurveTo(0,-21+by,4.5,-25.2+by);g.stroke();circ(0,-21.6+by,1.5,av.neck);g.globalAlpha=.5+.5*Math.sin(NOW/250);circ(-.4,-22+by,.55,'#fff');g.globalAlpha=1}
  if(av.freshT>Date.now()&&!o.noShadow){const t4=NOW/900;g.strokeStyle='rgba(150,200,255,.75)';g.lineWidth=.8;for(let k=0;k<3;k++){const yy=-8-((t4*14+k*13)%38),xx=Math.sin(t4*2+k*2)*13;g.globalAlpha=1-(-yy-8)/38;g.beginPath();g.arc(xx,yy+by,1.6+k*.4,0,7);g.stroke()}g.globalAlpha=1}
- if(o.phone&&!o.noShadow){if(back){rr(-3.4,-22+by,6.8,9.5,1.6,o.phone,shade(o.phone,-.35))}else{rr(-3.6,-21.5+by,7.2,10,1.7,o.phone,shade(o.phone,-.35));g.globalAlpha=.75+.25*Math.sin(NOW/180);rr(-2.7,-20.6+by,5.4,8.2,1.1,'#8fd3ff');g.globalAlpha=1;circ(-1,-18+by,.7,'#fff')}}
+ if(o.phone&&!o.noShadow){if(o.phoneUse){drawPhoneHand(o.phone,o.phoneN,0,-16.8+by,back,true,1)}else if(!o.hold){drawPhoneHand(o.phone,o.phoneN,back?-9.5:9.5,-15.5+by,back,false,.82)}}
  if(o.hold){g.save();g.font='9px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#222';const hx=10;if(String(o.hold).startsWith('@')){g.restore();emj(o.hold,hx,-16+by,9)}else{g.fillText(o.hold,hx,-16+by);g.restore()}}
  if(av.bag&&!lie){const sd=back?-1:1;g.strokeStyle=shade(av.bag,-.3);g.lineWidth=1.2;g.beginPath();g.moveTo(-5*sd,-27+by);g.lineTo(9*sd,-15+by);g.stroke();rr(sd>0?7:-14,-16+by,7,7,2,av.bag,shade(av.bag,-.3));circ(sd>0?10.5:-10.5,-13+by,.9,'#e0c066')}
  if(av.scent){const t2=NOW/450+(o.seed||0);for(let k=0;k<3;k++){g.globalAlpha=.55+.45*Math.sin(t2*2+k);circ(Math.cos(t2+k*2.1)*15,-30+by+Math.sin(t2*1.3+k)*13,1.5,av.scent);circ(Math.cos(t2+k*2.1)*15,-30+by+Math.sin(t2*1.3+k)*13,.7,'#fff')}g.globalAlpha=1}
  g.restore();
 }
 function spark(x,y,r){g.fillStyle='#fff7c2';g.beginPath();g.moveTo(x,y-r*2);g.lineTo(x+r*.5,y-r*.5);g.lineTo(x+r*2,y);g.lineTo(x+r*.5,y+r*.5);g.lineTo(x,y+r*2);g.lineTo(x-r*.5,y+r*.5);g.lineTo(x-r*2,y);g.lineTo(x-r*.5,y-r*.5);g.closePath();g.fill()}
+// phân loại kiểu dáng điện thoại khi cầm trên tay và khi mở màn hình
+function phoneStyle(n=''){const s=String(n||'');if(/trifold|mate xt/i.test(s))return'trifold';if(/fold|duo|mate x|find n|magic v|open/i.test(s))return'fold';if(/flip|razr/i.test(s))return'flip';if(/nokia|1280|3310|8800|105|blackberry|w800|\bm8\b|\bs3\b|iphone 4/i.test(s))return'brick';if(/pixel/i.test(s))return'visor';if(/xiaomi|vivo|huawei|oppo|honor|oneplus|iqoo|redmi|poco|realme|nothing/i.test(s))return'ring';if(/galaxy s|galaxy a|galaxy m/i.test(s))return'galaxy';return'iphone'}
+if(DEMO){console.assert(phoneStyle('iPhone Duo')==='fold','fold');console.assert(phoneStyle('Galaxy Z Flip8')==='flip','flip');console.assert(phoneStyle('Nokia 3310')==='brick','brick');console.assert(phoneStyle('Pixel 11 Pro')==='visor','visor')}
+function drawPhoneHand(col,name,x,y,back,active,scale=1){
+ const st=phoneStyle(name),w=st==='trifold'?11.2:st==='fold'?9.8:st==='flip'?6.6:st==='brick'?5.6:7.0,h=st==='flip'?8.2:st==='brick'?9.6:9.8,r=st==='brick'?1.1:st==='fold'||st==='trifold'?1.3:1.7;
+ g.save();g.translate(x,y);if(scale!==1)g.scale(scale,scale);if(!active)g.rotate(.24);
+ rr(-w/2,-h/2,w,h,r,col,shade(col,-.35));
+ if(back||!active){
+  // mặt lưng: vẽ cụm camera đúng kiểu từng hãng / máy gập
+  if(st==='fold'||st==='trifold'){g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=.65;g.beginPath();g.moveTo(0,-h/2+.6);g.lineTo(0,h/2-.6);if(st==='trifold'){g.moveTo(-w/6,-h/2+.6);g.lineTo(-w/6,h/2-.6);g.moveTo(w/6,-h/2+.6);g.lineTo(w/6,h/2-.6)}g.stroke();circ(-w/4,-h/4,.9,'#1c1c1e');circ(-w/4,-h/4+2.1,.9,'#1c1c1e')}
+  else if(st==='flip'){g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=.65;g.beginPath();g.moveTo(-w/2+.6,0);g.lineTo(w/2-.6,0);g.stroke();rr(-w/2+1,-h/2+1,w-2,h/2-1.6,.8,'#1c1c1e');circ(-1.1,-h/4,.65,'#90caf9');circ(.9,-h/4,.65,'#90caf9')}
+  else if(st==='brick'){rr(-w/2+1,-h/2+1.2,w-2,3.4,.6,'#9ccc65','#33691e');for(let r2=0;r2<3;r2++)for(let c2=0;c2<3;c2++)circ(-1.3+c2*1.3,.9+r2*1.2,.38,'#cfd8dc')}
+  else if(st==='visor'){rr(-w/2+.7,-h/2+1.6,w-1.4,2.1,.8,'#1c1c1e');circ(-1.4,-h/2+2.65,.55,'#90caf9');circ(1.1,-h/2+2.65,.55,'#90caf9')}
+  else if(st==='ring'){circ(0,-h/4+.8,2.1,'#1c1c1e','#78909c');circ(-.7,-h/4+.5,.55,'#90caf9');circ(.7,-h/4+.5,.55,'#90caf9');circ(0,-h/4+1.5,.55,'#90caf9')}
+  else if(st==='galaxy'){circ(-1.4,-h/2+1.8,.65,'#1c1c1e');circ(-1.4,-h/2+3.4,.65,'#1c1c1e');circ(-1.4,-h/2+5,.65,'#1c1c1e')}
+  else{rr(-w/2+1,-h/2+1,3.3,3.3,.8,shade(col,-.18),'rgba(0,0,0,.25)');circ(-w/2+1.9,-h/2+1.9,.55,'#1c1c1e');circ(-w/2+3.4,-h/2+2.6,.55,'#1c1c1e');circ(-w/2+1.9,-h/2+3.4,.55,'#1c1c1e')}
+ }else{
+  // mặt trước đang mở màn hình sáng
+  g.globalAlpha=.78+.22*Math.sin(NOW/180);rr(-w/2+.8,-h/2+.9,w-1.6,h-1.8,Math.max(.7,r-.5),st==='brick'?'#b2ff59':'#8fd3ff');g.globalAlpha=1;
+  if(st==='fold'||st==='trifold'){g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=.5;g.beginPath();g.moveTo(0,-h/2+.9);g.lineTo(0,h/2-.9);g.stroke()}
+  else if(st==='brick'){rr(-w/2+.9,.7,w-1.8,h/2-1.5,.5,'#37474f')}
+  else{rr(-1.3,-h/2+1.3,2.6,.7,.35,'#111');circ(-1,-1.5,.65,'#fff')}
+ }
+ if(/vàng|24k|vertu|\brs\b|gold/i.test(name||'')&&((NOW/450|0)%2===0))spark(w/2-.5,-h/2+.5,1.2);
+ g.restore();
+}
 function hairBack(av,x,y,lie){g.fillStyle=av.hc;const s=av.hair;
  if(s==='long'){g.beginPath();g.moveTo(x-13,y-2);g.quadraticCurveTo(x-15,y+18,x-10,y+22);g.lineTo(x+10,y+22);g.quadraticCurveTo(x+15,y+18,x+13,y-2);g.closePath();g.fill()}
  else if(s==='bob'){rr(x-14,y-4,28,16,6,av.hc)}
@@ -1488,7 +1520,7 @@ function render(dt){
   D.push({k,fn:()=>drawItem(it),hit:{kind:'item',ref:it,poly:[iso(f.x,f.y+f.d),iso(f.x+f.w,f.y+f.d),iso(f.x+f.w,f.y),iso(f.x+f.w,f.y,h),iso(f.x,f.y,h),iso(f.x,f.y+f.d,h)]}})}
  for(const c of[pa,me]){const live=c===me||livePa()||busyPa();let k=c.x+c.y;if(c.seat){const it=itemById(c.seat.id);if(it)k=itemKey(it)+((it.r|0)<2||c.pose==='lie'?.5:-.5)}
   D.push({k,fn:()=>{const[sx,sy]=charScreen(c);const av=avOf(c.id);drawAura(c,sx,sy);
-   drawChibi(av,sx,sy,{face:c.face,flip:c.flip,pose:c.pose,walking:c.walking,dance:c.act==='dance'&&NOW<c.actT,hug:(c.act==='hug'||c.act==='kiss')&&NOW<c.actT,mouth:(c.act==='kiss'&&NOW<c.actT)?'o':null,seed:c===me?0:2,phone:c.phoneT>NOW?avOf(c.id).phone:null,hold:c.hold&&NOW<c.hold.t?c.hold.e:null});
+   drawChibi(av,sx,sy,{face:c.face,flip:c.flip,pose:c.pose,walking:c.walking,dance:c.act==='dance'&&NOW<c.actT,hug:(c.act==='hug'||c.act==='kiss')&&NOW<c.actT,mouth:(c.act==='kiss'&&NOW<c.actT)?'o':null,seed:c===me?0:2,phone:av.phone||null,phoneN:av.phoneN||'',phoneUse:c.phoneT>NOW,hold:c.hold&&NOW<c.hold.t?c.hold.e:null});
    if(c.act==='dizzy'&&NOW<c.actT){for(let i=0;i<3;i++){const a=NOW/200+i*2.1;g.font='9px sans-serif';g.fillText('⭐',sx+Math.cos(a)*12,sy-56+Math.sin(a)*4)}}
    if(c.act==='pillow'&&NOW<c.actT&&c.pillow){const p=c.pillow,f=1-(c.actT-NOW)/600;const x=p[0]+(p[2]-p[0])*f,y=p[1]+(p[3]-p[1])*f-Math.sin(f*Math.PI)*40;g.save();g.translate(x,y);g.rotate(f*8);rr(-8,-5,16,10,4,'#fff','#e6a3b9');g.restore()}
    OVER.push(()=>{const col=c===me?'#ff7aa2':'#9b86d1';const nm=c===me?ctx.myName:ctx.partnerName;
@@ -2253,7 +2285,7 @@ $('#bagL').onclick=async e=>{const L=bagGroups()[BAGT];const u=e.target.closest(
    else{for(let k=0;k<4;k++)noise(.05,.18,900,'lowpass',k*.16);setAv({glow:Date.now()+H});burst(me,'✨',6);toast(`✨ Đã dùng ${x.n}, da căng bóng 1 tiếng`)}}
   else if(USE_RE.test(x.w||'')){await bagUse(x)}
   else if(x.w&&/^car:/.test(x.w)){setCarPref(x.w);sfx.pop();toast(`🚗 Đã chọn ${x.n} làm xe của bạn, hiện khi đổi phòng`)}
-  else if(x.w&&/^phone/.test(x.w)){AVD=Object.assign({},UM.av||avOf(ME));wearOn(x.w,true);setAv(AVD);$('#mBag').classList.remove('on');openPhone()}
+  else if(x.w&&/^phone/.test(x.w)){AVD=Object.assign({},UM.av||avOf(ME));const same=isWorn(x.w);wearOn(x.w,true);setAv(AVD);$('#mBag').classList.remove('on');if(same){openPhone()}else{me.phoneT=NOW+6000;send('phone',{ms:6000});burst(me,'📱',5);sfx.pop();toast(`📱 Đã đổi sang cầm ${x.n} trên tay`,'📱 Mở máy',()=>openPhone())}}
   else if(x.w){AVD=Object.assign({},UM.av||avOf(ME));const on=!isWorn(x.w);wearOn(x.w,on);setAv(AVD);const mk=on&&MK_FX[x.w.split(':')[0]];
    if(mk){peekModal(1900);mkFx(me,x.w,x.e);send('mkup',{w:x.w,e:x.e})}else{burst(me,on?'✨':'👋',5);sfx.pop()}toast(on?`Đã ${/^scent/.test(x.w)?'xịt':/^(lip|blush|eye|lash|base|nail|contour|hl|brow|liner|gloss|lens|freck|glit)/.test(x.w)?'dùng':'mặc'} ${x.n} 💗`:`Đã tháo ${x.n}`)}
   else{me.emo={e:x.e,t:NOW+2500};send('emo',{e:x.e});toast(`Ngắm ${x.n} một chút… đẹp ghê 😍`)}
@@ -2287,7 +2319,7 @@ function phHome(av){const d=new Date(),[we,wn]=WXT[WX.k],dm=(()=>{const v=daysTo
   <div class="ph-grid">${GRID.map(k=>appIcon(k,k==='pass'?psUnread():k==='live'&&LVW&&LVW.on?1:0)).join('')}</div>
   <div class="ph-dock">${DOCK.map(k=>appIcon(k,k==='msg'?um:k==='tt'?TT_PART:0)).join('')}</div></div>`}
 function phLockHTML(){const d=new Date(),um=phLS('chat',[]).filter(m=>m.who===PA&&m.at>phLS('readMsg',0)).slice(-3);
- return`<div class="ph-lock"><div class="ph-lt">${d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}</div><div class="ph-ld">${d.toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long'})}</div>
+ return`<div class="ph-lock"><div class="ph-lt">${d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}</div><div class="ph-ld">${d.toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'long'})}</div>${(UM.av&&UM.av.phoneN)?`<div class="ph-model-pill">📱 ${esc(UM.av.phoneN)}</div>`:''}
   <div class="ph-notifs">${um.map(m=>`<div class="ph-nt" data-unlock="msg"><b>💬 ${esc(ctx.partnerName)}</b><span>${esc(m.text)}</span></div>`).join('')}${TT_PART?`<div class="ph-nt" data-unlock="tt"><b>🎵 TikTok</b><span>${esc(ctx.partnerName)} vừa đăng ${TT_PART} clip mới</span></div>`:''}<div class="ph-nt"><b>${WXT[WX.k][0]} Thời tiết</b><span>${WXT[WX.k][1]} · ${WX.t}°</span></div></div>
   <button class="ph-unlock" data-unlock="home"><span class="ph-face">🙂</span>Chạm để mở khoá</button></div>`}
 function phUnlock(to){const f=document.querySelector('.ph-face');if(f){f.textContent='✅';f.classList.add('ok')}window.haptic&&window.haptic(12);tone(1568,.05,'sine',.03);setTimeout(()=>{PHLOCK=false;PHAPP=to&&to!=='home'?to:null;drawPhone()},380)}
@@ -2418,7 +2450,7 @@ function drawTorch(){for(const c of[me,pa]){if(!c.torch||(c===pa&&!livePa()))con
  g.save();g.globalCompositeOperation='lighter';const gx=sx+dir*44,gy=sy-8+(c.face==='f'?14:-14),gr=g.createRadialGradient(gx,gy,4,gx,gy,70);gr.addColorStop(0,`rgba(255,240,190,${.55*k})`);gr.addColorStop(1,'rgba(255,240,190,0)');g.fillStyle=gr;g.beginPath();g.moveTo(sx+dir*6,sy-22);g.lineTo(gx+dir*40,gy-40);g.lineTo(gx+dir*40,gy+40);g.closePath();g.fill();g.beginPath();g.arc(gx,gy,70,0,7);g.fill();g.restore()}}
 
 function drawPhone(){try{lvBigSync()}catch(e){}const av=UM.av||avOf(ME),wall=PH_WALL[phLS('wall',0)]||PH_WALL[0],d=new Date();
- $('#phF').style.setProperty('--frame',av.phone||'#222');const wimg=phLS('wallImg','');$('#phS').style.background=wimg?`center/cover no-repeat url(${wimg})`:wall[1];if(PHAPP!==window.__lastApp){window.__lastApp=PHAPP;const bd=$('#phBody');bd.classList.remove('anim');void bd.offsetWidth;bd.classList.add('anim')}
+ $('#phF').style.setProperty('--frame',av.phone||'#222');$('#phF').dataset.style=phoneStyle(av.phoneN||'');const wimg=phLS('wallImg','');$('#phS').style.background=wimg?`center/cover no-repeat url(${wimg})`:wall[1];if(PHAPP!==window.__lastApp){window.__lastApp=PHAPP;const bd=$('#phBody');bd.classList.remove('anim');void bd.offsetWidth;bd.classList.add('anim')}
  if(PHAPP==='msg')phSet('readMsg',Date.now());if(PHAPP==='tt'){phSet('ttSeen',Date.now());TT_PART=0}
  $('#phBar').innerHTML=`<b>${d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}</b><span>Tomortle 5G ▂▄▆ 🔋${80+((d.getMinutes()*7)%20)}%</span>`;
  const B=$('#phBody');if(PHLOCK){B.innerHTML=phLockHTML();return}if(!PHAPP){B.innerHTML=phHome(av);return}
@@ -2454,7 +2486,8 @@ function drawPhone(){try{lvBigSync()}catch(e){}const av=UM.av||avOf(ME),wall=PH_
  if(PHAPP==='weather'){const[e,n]=WXT[WX.k],now=Date.now();B.innerHTML=head('🌦️ Thời tiết')+`<div class="ph-center"><div style="font-size:58px">${e}</div><div class="ph-money">${WX.t}°</div><b>${n}</b><p class="ph-note">${WX_AUTO?'Thời tiết tự đổi mỗi 25 phút · hai đứa thấy giống nhau':'Đang chỉnh tay'}</p>
   <div class="ph-list" style="width:100%">${[1,2,3,4,5,6].map(i=>{const ts=now+i*WX_SLOT,k=wxAt(ts);return`<button>${new Date(ts).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})} · ${WXT[k][0]} ${WXT[k][1]} · ${wxTemp(ts,k)}°</button>`}).join('')}</div>
   <div style="display:flex;gap:6px;width:100%"><button class="ph-big ${WX_AUTO?'':'g'}" data-act="wxauto">🔄 Tự chạy</button><button class="ph-big g" data-act="rain">🌧️ Mưa</button><button class="ph-big g" data-act="wxsun">☀️ Nắng</button></div></div>`;return}
- if(PHAPP==='set'){const cur=phLS('wall',0);B.innerHTML=head('⚙️ Cài đặt')+`<p class="ph-note">Hình nền</p><div class="ph-walls">${PH_WALL.map(([n,bg],i)=>`<button data-wall="${i}" class="${i===cur?'on':''}" style="background:${bg}"><span>${n}</span></button>`).join('')}</div><p class="ph-note">Máy: ${esc(av.phoneN||'')}</p>${phLS('wallImg','')?'<button class="ph-big g" data-act="wallclr" style="margin-bottom:8px">🧹 Bỏ hình nền từ ảnh</button>':''}<button class="ph-big g" data-act="haptic" style="margin-bottom:8px">📳 Rung phản hồi: ${(()=>{try{return localStorage.getItem('haptic')==='off'?'Tắt':'Bật'}catch(e){return'Bật'}})()}</button><button class="ph-big g" data-act="unequip">📴 Cất điện thoại vào túi</button>`;return}}
+ if(PHAPP==='set'){const cur=phLS('wall',0);B.innerHTML=head('⚙️ Cài đặt')+`<p class="ph-note">Hình nền</p><div class="ph-walls">${PH_WALL.map(([n,bg],i)=>`<button data-wall="${i}" class="${i===cur?'on':''}" style="background:${bg}"><span>${n}</span></button>`).join('')}</div><p class="ph-note">📱 Máy đang cầm: <b>${esc(av.phoneN||'Chưa chọn')}</b></p><div class="ph-list" id="phSwapL" style="margin-bottom:8px"></div>${phLS('wallImg','')?'<button class="ph-big g" data-act="wallclr" style="margin-bottom:8px">🧹 Bỏ hình nền từ ảnh</button>':''}<button class="ph-big g" data-act="haptic" style="margin-bottom:8px">📳 Rung phản hồi: ${(()=>{try{return localStorage.getItem('haptic')==='off'?'Tắt':'Bật'}catch(e){return'Bật'}})()}</button><button class="ph-big g" data-act="unequip">📴 Cất điện thoại vào túi</button>`;
+  ownPhones().then(P=>{const el=$('#phSwapL');if(!el||PHAPP!=='set')return;const uniq=P.filter((x,i,a)=>a.findIndex(y=>y.n===x.n)===i);if(uniq.length<=1){el.innerHTML='';return}el.innerHTML=`<p class="ph-note" style="margin:2px 0 4px">Đổi điện thoại đang cầm (${uniq.length} máy)</p>`+uniq.map(x=>{const w=wearOf(x),[,c2,nm]=w.split(':'),on=av.phone===c2&&(!nm||av.phoneN===nm);return`<button data-swapph="${esc(w)}" class="${on?'on':''}">${esc(x.n)}${on?' · ✓ Đang cầm':''}</button>`}).join('')});return}}
 /* --- TikTok: video ngắn tự tạo + clip hai đứa tự đăng --- */
 const TT_GEN=[['🐱','Mèo nhà ai mà dễ thương vậy 😭','#ffb703,#fb8500','bounce','#meow #cute'],['💃','Trend nhảy mới nè, học liền!','#7209b7,#f72585','dance','#dance #trend'],['🍜','Phở 3h sáng ở Hà Nội ✨','#e76f51,#f4a261','zoom','#food #hanoi'],['🌊','Biển Nha Trang hôm nay xanh quá','#00b4d8,#90e0ef','float','#travel'],
  ['💄','Test son Dior 999 trên môi hồng','#c9184a,#ff758f','zoom','#makeup #review'],['🐶','Chó nhà tui khi thấy tui về','#8d6e63,#d7ccc8','bounce','#dog'],['🎂','Bánh kem tự làm, xấu nhưng ngon','#ffafcc,#ffc8dd','spin','#baking'],['🌸','Đà Lạt mùa hoa mai anh đào','#ff8fab,#fbb1bd','float','#dalat'],
@@ -2492,7 +2525,7 @@ function camShot(take){const img=$('#phShot');if(img)img.src=shoot(300);if(!take
  if(['film','lomo','leica','fuji'].includes(CAMB_SEL))noise(.3,.22,900,'bandpass',.12);if(CAMB_SEL==='polaroid'||CAMB_SEL==='instax')noise(1,.14,500,'lowpass',.15);const P=phLS('pics',[]);P.unshift(u);phSet('pics',P.slice(0,8));
  noise(.05,.3,4000,'highpass');tone(1800,.04,'square',.04,.05);me.emo={e:'📸',t:NOW+1500};send('emo',{e:'📸',burst:'✨'});const f=document.createElement('div');f.className='ph-flash';$('#phS').append(f);setTimeout(()=>f.remove(),400);toast('📸 Đã lưu vào 🖼️ Ảnh trong điện thoại')}
 function savePic(u){const a=document.createElement('a');a.href=u;a.download='tomortle-'+Date.now()+'.jpg';document.body.append(a);a.click();a.remove()}
-$('#phBody').onclick=async e=>{const t=e.target.closest('[data-mc],[data-wh],[data-gnew],[data-app],[data-act],[data-go],[data-room],[data-wall],[data-pic],[data-lofi],[data-unlock],[data-camf],[data-camb],[data-self],[data-sd],[data-ck],[data-ndel],[data-pact],[data-go2],[data-job]');if(!t)return;ac();
+$('#phBody').onclick=async e=>{const t=e.target.closest('[data-mc],[data-wh],[data-gnew],[data-app],[data-act],[data-go],[data-room],[data-wall],[data-pic],[data-lofi],[data-unlock],[data-camf],[data-camb],[data-self],[data-sd],[data-ck],[data-ndel],[data-pact],[data-go2],[data-job],[data-swapph]');if(!t)return;ac();
  if(t.dataset.mc){memoTap(+t.dataset.mc);return}
  if(t.dataset.wh){whackTap(+t.dataset.wh);return}
  if(t.dataset.gnew){t.dataset.gnew==='memo'?memoStart():whackStart();if(t.dataset.gnew==='memo')GM.iv=setInterval(()=>{if(!$('#gmemo'))gStop();else if(!GM.over)memoDraw()},1000);return}
@@ -2510,6 +2543,7 @@ $('#phBody').onclick=async e=>{const t=e.target.closest('[data-mc],[data-wh],[da
  if(t.dataset.go){nav(t.dataset.go==='callv'?'call.html?audio=1':'call.html');return}
  if(t.dataset.job){const j=JOBS.find(x=>x.id===t.dataset.job);if(!j)return;if(jobsDone().includes(j.id)){toast('Việc này hôm nay làm rồi, mai quay lại nha 💼');return}if(j.where===KIND){$('#mPhone')&&$('#mPhone').classList.remove('on');startJob(j.id)}else{const u=roomUrl(j.where);nav(u+(u.includes('?')?'&':'?')+'job='+j.id)}return}
  if(t.dataset.room){if(t.dataset.room[0]==='@'){nav(t.dataset.room.slice(1)+(DEMO?'&demo':''));return}if(t.dataset.room!==KIND)nav((t.dataset.room==='room'?'room.html':'room.html?r='+t.dataset.room)+(DEMO?(t.dataset.room==='room'?'?':'&')+'demo':''));return}
+ if(t.dataset.swapph){AVD=Object.assign({},UM.av||avOf(ME));wearOn(t.dataset.swapph,true);setAv(AVD);me.phoneT=NOW+36e5;send('phone',{ms:36e5});sfx.pop();burst(me,'📱',4);drawPhone();toast(`📱 Đã đổi sang ${AVD.phoneN}`);return}
  if(t.dataset.wall){phSet('wall',+t.dataset.wall);drawPhone();return}
  if(t.dataset.pic){PHPIC=+t.dataset.pic;PHAPP='pic';drawPhone();return}
  const a=t.dataset.act;
@@ -2749,11 +2783,12 @@ function drawPreview(){const old=g;g=pg;pg.setTransform(1,0,0,1,0,0);pg.clearRec
 function buildAvOpts(){$('#avOpts').innerHTML=AVO.map(o=>`<h4 class="sub">${o.n}</h4>`+(o.type==='col'?`<div class="sw" data-k="${o.k}">${o.v.map(c=>`<button data-v="${c}" style="background:${c}" class="${AVD[o.k]===c?'on':''}"></button>`).join('')}</div>`:`<div class="chips" data-k="${o.k}">${Object.entries(o.v).map(([k,v])=>`<button data-v="${k}" class="${AVD[o.k]===k?'on':''}">${v}</button>`).join('')}</div>`)).join('')}
 $('#avOpts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentElement.dataset.k;AVD[k]=b.dataset.v;buildAvOpts()};
 let CLOSET={};
-async function stockCloset(items){try{const c=Object.assign({},await loadS('closet',{}));for(const i of items){const a=MD&&MD.ALL.find(x=>x.n===i.n);const who=i.by||ME;if(a&&/^car:#[0-9a-f]{6}/i.test(a.w||'')&&who===ME)setCarPref(a.w);if(a&&a.w==='appl:robot'&&who===ME)lsSet('robot-'+ME,1);c[who]=c[who]||[];for(let q=0;q<i.q;q++)c[who].push({n:i.n,e:i.e,w:(a&&a.w)||'',at:Date.now()})}await saveS('closet',c);CLOSET=c;
- const mine=items.filter(i=>(i.by||ME)===ME).length;if(items.every(i=>{const a=MD&&MD.ALL.find(x=>x.n===i.n);return a&&/^car:/.test(a.w||'')})){toast(mine?'🚗 Xe đã vào kho đồ của bạn · chọn xe ở 🎒 mục Khác':'🚗 Xe đã vào kho đồ của người ấy','🎒 Mở túi',openBag);return}toast(mine?'Đồ đã vào tủ đồ của bạn 👜 · ra 🪞 phòng thử đồ hoặc Thay đồ để mặc':'Đồ đã vào tủ đồ của người ấy 👜','👗 Mặc thử',openAvatar)}catch(e){console.warn(e)}}
+async function stockCloset(items){try{const c=Object.assign({},await loadS('closet',{}));let newPh=null;for(const i of items){const a=MD&&MD.ALL.find(x=>x.n===i.n);const who=i.by||ME;if(a&&/^car:#[0-9a-f]{6}/i.test(a.w||'')&&who===ME)setCarPref(a.w);if(a&&/^phone:#[0-9a-f]{6}:/i.test(a.w||'')&&who===ME)newPh={n:i.n,w:a.w};if(a&&a.w==='appl:robot'&&who===ME)lsSet('robot-'+ME,1);c[who]=c[who]||[];for(let q=0;q<i.q;q++)c[who].push({n:i.n,e:i.e,w:(a&&a.w)||'',at:Date.now()})}await saveS('closet',c);CLOSET=c;
+ if(newPh){AVD=Object.assign({},UM.av||avOf(ME));wearOn(newPh.w,true);setAv(AVD);me.phoneT=NOW+6000;send('phone',{ms:6000});burst(me,'📱',5)}
+ const mine=items.filter(i=>(i.by||ME)===ME).length;if(items.every(i=>{const a=MD&&MD.ALL.find(x=>x.n===i.n);return a&&/^car:/.test(a.w||'')})){toast(mine?'🚗 Xe đã vào kho đồ của bạn · chọn xe ở 🎒 mục Khác':'🚗 Xe đã vào kho đồ của người ấy','🎒 Mở túi',openBag);return}if(newPh){toast(`📱 Đã cầm ngay ${newPh.n} trên tay!`,'📱 Mở máy',()=>openPhone());return}toast(mine?'Đồ đã vào tủ đồ của bạn 👜 · ra 🪞 phòng thử đồ hoặc Thay đồ để mặc':'Đồ đã vào tủ đồ của người ấy 👜','👗 Mặc thử',openAvatar)}catch(e){console.warn(e)}}
 // áp một món lên nhân vật: son/má/nước hoa/áo/quần/phụ kiện/túi; bấm lại món đang mặc để tháo
 function wearOn(w,on){const[k,a,b]=w.split(':');if(WEAR_KEYS.includes(k)){AVD[k]=on?a:'';if(k==='phone')AVD.phoneN=on?(b||'Điện thoại'):''}else if(k==='top'){if(on){AVD.top=a;AVD.tc=b}else{AVD.top='tee';AVD.tc='#ffffff'}}else if(k==='bot'){if(on){AVD.bot=a;AVD.bc=b}else{AVD.bot='pants';AVD.bc='#3d5a80'}}else if(k==='acc'){AVD.acc=on?a:'none'}}
-function isWorn(w){const[k,a,b]=w.split(':');return k==='top'?AVD.top===a&&AVD.tc===b:k==='bot'?AVD.bot===a&&AVD.bc===b:k==='acc'?AVD.acc===a:AVD[k]===a}
+function isWorn(w){const[k,a,b]=w.split(':');return k==='top'?AVD.top===a&&AVD.tc===b:k==='bot'?AVD.bot===a&&AVD.bc===b:k==='acc'?AVD.acc===a:k==='phone'?AVD.phone===a&&(!b||AVD.phoneN===b):AVD[k]===a}
 function drawCloset(){const el=$('#avCloset');if(!el)return;const mine=(CLOSET[ME]||[]).filter(x=>!/^car:/.test(wearOf(x))).filter((x,i,arr)=>arr.findIndex(y=>y.n===x.n)===i).map(x=>Object.assign({},x,{w:wearOf(x)}));
  el.innerHTML=mine.length?`<h4 class="sub">👜 Tủ đồ đã mua (${mine.length})</h4><div class="closet">${mine.map((x,i)=>`<button data-i="${i}" class="${x.w&&isWorn(x.w)?'on':''} ${x.w?'':'col'}" title="${esc(x.n)}">${icoH(x.e,'ico')}<small>${esc(x.n.replace(/^(Son|Nước hoa|Túi|Áo thun|Áo|Đầm|Quần|Chân váy|Mũ|Kính|Giày|Hoodie|Má hồng)\s+/,''))}</small></button>`).join('')}</div><button class="btn small" id="avClean" style="margin-top:6px">✨ Tẩy trang (bỏ son, má, nước hoa, sơn móng, túi)</button>`:'<p class="note" style="margin:4px 0 10px">Tủ đồ trống · mua son, nước hoa, quần áo, túi ở 🛍️ TTTM rồi mặc ở đây nhé</p>';
  el.dataset.list=JSON.stringify(mine.map(x=>x.w))}
