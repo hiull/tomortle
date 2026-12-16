@@ -170,9 +170,9 @@ console.log('2026 H2 phones ok');
 // --- TTTM tầng 8-11: mua được, dùng được ---
 import { PLUS_FLOORS, PLUS_PROD, PLUS_LAYOUT, BLIND } from '../mallplus.js';
 {
-  assert.deepEqual(Object.keys(PLUS_FLOORS), ['mall8', 'mall9', 'mall10', 'mall11', 'mall12']);
+  assert.deepEqual(Object.keys(PLUS_FLOORS), ['mall8', 'mall9', 'mall10', 'mall11', 'mall12', 'mall13']);
   for (const [k, f] of Object.entries(PLUS_FLOORS)) { assert.equal(MD.FLOORS[k].b, 'mall', k + ' phải thuộc TTTM'); assert.equal(f.s, 'T' + k.slice(4)) }
-  const fl = { 11: 'mall8', 12: 'mall9', 13: 'mall10', 14: 'mall11', 15: 'mall12' };
+  const fl = { 11: 'mall8', 12: 'mall9', 13: 'mall10', 14: 'mall11', 15: 'mall12', 16: 'mall13' };
   for (const [k, c] of Object.entries(PLUS_COUNTERS)) { assert(fl[c.f], k + ' tầng lạ'); assert(PLUS_PROD[k]?.length >= 7, k + ' ít hàng'); assert(PLUS_LAYOUT[fl[c.f]].some(r => r[0] === k), k + ' chưa đặt lên tầng') }
   const USE = /^(wall|book|stat|toy|blind|fig|pet|home|appl|kit|sleep|gym|med|top|bot|shoe|acc|ring|neck|brace|watch):/;
   for (const [k, list] of Object.entries(PLUS_PROD)) for (const p of list) {
@@ -207,3 +207,18 @@ console.log('drive+runner logic ok');
 import { coinPay } from '../arcade/logic.js';
 assert.equal(coinPay(10, 0), 5000); assert.equal(coinPay(1000, 0), 100000); assert.equal(coinPay(50, 90000), 10000); assert.equal(coinPay(5, 100000), 0);
 console.log('coin pay ok');
+// --- Cập nhật Quý 4/2026: điện thoại mới + TTTM Tầng 13 ---
+{
+  const have = k => new Set(MD.PROD[k].map(p => (p[4] || '').split(':').slice(2).join(':')));
+  const wantQ4 = {
+    apple: ['iPhone Duo', 'iPhone 18', 'iPhone 18 Air'],
+    samsung: ['Galaxy S26 FE', 'Galaxy Z Flip8 FE', 'Galaxy A57'],
+    cnphone: ['Xiaomi 18', 'OnePlus 16', 'Huawei Mate 90 Pro', 'Huawei Mate 90 Pro Max', 'Huawei Mate 90 RS', 'Huawei Mate 90 Air', 'Honor Magic 9 Pro Max', 'Honor Magic 9 Pro', 'OPPO Find X10 Pro', 'OPPO Reno15', 'vivo X400 Pro', 'iQOO 15 Ultra', 'Redmi K90 Pro', 'Nothing Phone (4)'],
+  };
+  for (const [k, ms] of Object.entries(wantQ4)) for (const m of ms) assert(have(k).has(m), 'thiếu điện thoại Q4/2026: ' + m);
+  for (const k of ['smartwear', 'smarthome', 'desksetup', 'travel', 'musicgear', 'winter26']) {
+    assert.equal(MD.COUNTERS[k]?.f, 16, 'quầy T13 thiếu ' + k);
+    assert(MD.PROD[k].length >= 8, 'quầy T13 ít hàng ' + k);
+  }
+}
+console.log('2026 Q4 update ok');

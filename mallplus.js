@@ -89,15 +89,19 @@ export const PLUS_PROD = {
     ['🤖', 'Robot hút bụi lau nhà', 8990000, 'appl:robot'], ['🌬️', 'Máy lọc không khí', 4590000, 'appl:air'], ['💨', 'Quạt không cánh', 6990000, 'appl:fan'], ['🌫️', 'Máy tạo ẩm tinh dầu', 690000, 'appl:aroma'],
     ['🎥', 'Máy chiếu mini xem phim', 5490000, 'appl:movie'], ['💡', 'Bóng đèn thông minh đổi màu', 390000, 'appl:light'], ['🔊', 'Loa thông minh ra lệnh giọng nói', 1990000, 'appl:speaker'],
     ['🧺', 'Máy giặt sấy 10kg', 15900000, 'appl:wash'], ['🎹', 'Đàn piano điện', 18900000, 'home:piano:#212121'],
+    ['🤖', 'Robot hút bụi tay gắp 2026', 24900000, 'appl:robot'], ['🌬️', 'Máy sấy tóc ion âm tốc độ cao', 3990000, 'appl:fan'], ['💧', 'Máy lọc nước nóng lạnh để bàn', 6490000, 'appl:air'],
+    ['👔', 'Tủ chăm sóc quần áo hấp sấy', 29900000, 'appl:wash'], ['🍽️', 'Máy rửa bát mini cho 2 người', 7990000, 'appl:wash'],
   ]),
   kitware: F([
     ['🍳', 'Chảo chống dính đáy từ', 450000, 'kit:'], ['🍲', 'Nồi lẩu điện đa năng', 890000, 'kit:'], ['🍚', 'Nồi cơm điện cao tần', 3290000, 'kit:'], ['🥘', 'Nồi chiên không dầu 6L', 2190000, 'kit:'],
     ['🔪', 'Bộ dao Nhật 5 món', 2900000, 'kit:'], ['🥤', 'Máy xay sinh tố', 1290000, 'kit:'], ['☕', 'Máy pha cà phê espresso', 8900000, 'kit:'], ['🫖', 'Ấm siêu tốc thuỷ tinh', 390000, 'kit:'],
     ['🍽️', 'Bộ bát đĩa sứ 24 món', 1590000, 'kit:'], ['🥢', 'Đũa đôi khắc tên', 120000, 'kit:'], ['🧇', 'Máy làm bánh waffle', 790000, 'kit:'], ['🍞', 'Lò nướng 40L', 2490000, 'kit:'],
+    ['♨️', 'Nồi chiên hơi nước 2 tầng', 3890000, 'kit:'], ['🥛', 'Máy làm sữa hạt mini chống ồn', 1890000, 'kit:'], ['☕', 'Máy pha cà phê viên nén mini', 2990000, 'kit:'], ['🍱', 'Hộp cơm cắm điện giữ nhiệt', 490000, 'kit:'],
   ]),
   bedding: F([
     ['🛏️', 'Bộ chăn ga lụa tencel', 1890000, 'sleep:'], ['🛏️', 'Chăn lông vũ mùa đông', 2590000, 'sleep:'], ['🛌', 'Gối cao su non', 590000, 'sleep:'], ['🧸', 'Gối ôm hình cá mập', 290000, 'sleep:'],
     ['😴', 'Bịt mắt ngủ lụa', 120000, 'sleep:'], ['🕯️', 'Nến thơm lavender', 250000, 'sleep:'], ['@tee/f8bbd0/ffffff/Pyjama', 'Bộ pyjama lụa hồng', 690000, 'top:shirt:#f8bbd0'],
+    ['🔥', 'Đệm sưởi ấm mùa đông thông minh', 1690000, 'sleep:'], ['🛌', 'Gối công thái học làm mát', 890000, 'sleep:'], ['🛏️', 'Chăn trọng lực giúp ngủ sâu', 1990000, 'sleep:'],
     ['@tee/90caf9/ffffff/Pyjama', 'Bộ pyjama cotton xanh', 450000, 'top:shirt:#90caf9'], ['🛏️', 'Đệm cao su thiên nhiên', 12900000, 'sleep:'],
   ]),
   milktea: F([
@@ -181,6 +185,7 @@ Object.assign(PLUS_PROD, {
     ['🛋️', 'Sofa băng nhung xanh navy', 11900000, 'home:sofa:#3d5a80'], ['☕', 'Bàn trà mặt đá tròn', 2490000, 'home:sidetable:#eceff1'], ['🪵', 'Bàn bên gỗ óc chó', 1390000, 'home:sidetable:#6d4c41'],
     ['🔥', 'Lò sưởi điện giả củi', 6900000, 'home:fireplace:#efebe9'], ['🔥', 'Lò sưởi gạch đỏ cổ điển', 14900000, 'home:fireplace:#a1503a'], ['🎎', 'Bình phong gỗ chạm hoa', 3900000, 'home:screen:#c69c72'],
     ['🎎', 'Bình phong mây tre đan', 1890000, 'home:screen:#e0c48c'], ['🛋️', 'Sofa Chesterfield da thật nhập Ý', 129000000, 'home:sofa:#5d2e1f'],
+    ['🪵', 'Bàn trà nâng thông minh', 4290000, 'home:sidetable:#b08968'], ['📖', 'Kệ góc gỗ sồi hiện đại', 1790000, 'home:shelf:#c99b74'],
   ]),
   homebed: F([
     ['🛏️', 'Giường bọc nhung hồng', 12900000, 'home:bed:#f4a6c0'], ['🛏️', 'Giường gỗ trắng Bắc Âu', 9900000, 'home:bed:#fafafa'], ['🛏️', 'Giường công chúa có rèm', 24900000, 'home:bed:#e1bee7'],
@@ -193,6 +198,7 @@ Object.assign(PLUS_PROD, {
     ['🏮', 'Đèn lồng Hội An đỏ', 350000, 'home:lantern:#e53935'], ['🏮', 'Đèn lồng Hội An vàng', 350000, 'home:lantern:#fdd835'], ['✨', 'Dây đèn đom đóm 10m', 190000, 'wall:fairy'],
     ['💗', 'Đèn neon chữ “Love you”', 1290000, 'wall:neon:#ff4fd8'], ['💙', 'Đèn neon chữ “Home”', 1290000, 'wall:neon:#33e1ff'], ['💛', 'Đèn neon mặt trăng', 990000, 'wall:neon:#ffd600'],
     ['💡', 'Đèn chùm pha lê mini', 18900000, 'home:lamp:#e1f5fe'],
+    ['🌅', 'Đèn hoàng hôn chiếu tường', 450000, 'home:lamp:#ff8a65'], ['💡', 'Đèn bàn cảm ứng không dây', 790000, 'home:lamp:#ffe08a'],
   ]),
   homeplant: F([
     ['🪴', 'Cây trầu bà lá xẻ Monstera', 790000, 'home:monstera:#c98b6b'], ['🪴', 'Cây Monstera khổng lồ chậu sứ', 2490000, 'home:monstera:#fafafa'], ['🌵', 'Chậu xương rồng tai thỏ', 120000, 'home:cactus:#e07a5f'],
@@ -219,3 +225,53 @@ Object.assign(PLUS_PROD, {
 });
 PLUS_LAYOUT.mall12 = [['homeliving', 0, 0, 0], ['homebed', 2, 0, 0], ['homelight', 4, 0, 0], ['homewall', 6, 0, 0], ['homeplant', 0, 2, 1], ['homexmas', 0, 4, 1], ['homepet', 7, 2, 3],
   ['armchair', 3, 3, 0], ['sidetable', 4, 3, 0], ['xmastree', 5, 3, 0], ['aquarium', 7, 5, 3], ['monstera', 3, 5, 0], ['checkout', 5, 6, 2], ['cartrack', 7, 7, 0], ['lift', 0, 7, 1]];
+/* ================= Tầng 13 · Phố Công Nghệ & Đời Sống Q4/2026 ================= */
+Object.assign(PLUS_COUNTERS, {
+  smartwear: { n: 'Kính AI & Thiết bị đeo 2026', e: '🕶️', w: 2, h: 30, c: '#e3f2fd', s: 'low', f: 16 },
+  smarthome: { n: 'Nhà thông minh 2026', e: '🤖', w: 2, h: 62, c: '#e8eaf6', s: 'tall', f: 16 },
+  desksetup: { n: 'Góc làm việc & Chill', e: '⌨️', w: 2, h: 30, c: '#efebe9', s: 'low', f: 16 },
+  travel: { n: 'Du lịch & Dã ngoại', e: '🧳', w: 2, h: 62, c: '#e0f2f1', s: 'tall', f: 16 },
+  musicgear: { n: 'Nhạc cụ & Âm thanh', e: '🎵', w: 2, h: 62, c: '#f3e5f5', s: 'tall', f: 16 },
+  winter26: { n: 'Đồ mùa đông & Quà đôi 2026', e: '❄️', w: 2, h: 30, c: '#fce4ec', s: 'low', f: 16 },
+});
+PLUS_FLOORS.mall13 = { n: 'Tầng 13 · Công nghệ & Đời sống 2026', s: 'T13' };
+Object.assign(PLUS_PROD, {
+  smartwear: F([
+    ['🕶️', 'Kính thông minh AI Ray-Ban Gen 3', 10990000, 'acc:glass:#212121'], ['🕶️', 'Kính thông minh AI gọng trong suốt', 9490000, 'acc:glass:#90caf9'],
+    ['💍', 'Nhẫn thông minh Oura Ring 5 Titan', 11900000, 'ring:#cfd8dc'], ['💍', 'Nhẫn thông minh Galaxy Ring 2 Vàng', 10900000, 'ring:#ffd54f'],
+    ['⌚', 'Đồng hồ Garmin Venu 4 Hồng Vàng', 12900000, 'watch:#f48fb1'], ['⌚', 'Đồng hồ Huawei Watch GT 6 Pro', 9990000, 'watch:#455a64'],
+    ['⌚', 'Vòng tay sức khoẻ Whoop 5.0', 6900000, 'brace:#263238'], ['🕶️', 'Kính AR xem phim di động XREAL One Pro', 16900000, 'acc:glass:#37474f'],
+  ]),
+  smarthome: F([
+    ['🔐', 'Khoá cửa thông minh nhận diện khuôn mặt', 9490000, 'appl:light'], ['🪟', 'Bộ rèm cửa tự động mở theo nắng', 4990000, 'appl:light'],
+    ['🤖', 'Robot lau kính cửa sổ tự động', 5490000, 'appl:robot'], ['🪞', 'Gương thông minh đèn LED dự báo thời tiết', 4290000, 'wall:mirror'],
+    ['🌡️', 'Cảm biến nhiệt ẩm & lọc khí AI', 1290000, 'appl:air'], ['🫖', 'Máy pha trà tự động thông minh', 2490000, 'kit:'],
+    ['🪴', 'Chậu cây tự tưới thông minh', 1490000, 'home:plant:#80cbc4'], ['🎥', 'Máy chiếu 4K siêu gần cho phòng khách', 34900000, 'appl:movie'],
+  ]),
+  desksetup: F([
+    ['📚', 'Bàn làm việc nâng hạ điện 2026', 8990000, 'home:desk:#d7ccc8'], ['💺', 'Ghế công thái học lưới thoáng khí', 6990000, 'home:chair:#546e7a'],
+    ['💡', 'Đèn treo màn hình chống mỏi mắt', 1190000, 'home:lamp:#fff8e1'], ['📚', 'Kệ gỗ đặt màn hình & phụ kiện', 790000, 'wall:wallshelf:#c99b74'],
+    ['🔊', 'Loa để bàn Marshall Acton IV', 7990000, 'appl:speaker'], ['🫧', 'Đệm sưởi ấm bàn tay để bàn', 350000, 'appl:light'],
+    ['🕹️', 'Đồng hồ pixel LED báo tin nhắn', 1290000, 'wall:clock'], ['🌿', 'Cây bonsai mini để bàn làm việc', 490000, 'home:plant:#a1887f'],
+  ]),
+  travel: F([
+    ['🧳', 'Vali thông minh tích hợp cân điện tử', 4590000, 'toy:🧳'], ['⛺', 'Lều cắm trại tự bung cho 2 người', 2490000, 'toy:⛺'],
+    ['🔥', 'Bếp nướng dã ngoại gấp gọn', 1190000, 'kit:'], ['🛌', 'Gối cổ memory foam đi máy bay', 450000, 'sleep:'],
+    ['🥤', 'Bình giữ nhiệt titan siêu nhẹ 750ml', 890000, 'kit:'], ['🗣️', 'Máy phiên dịch AI bỏ túi 2026', 3990000, 'toy:🗣️'],
+    ['🎒', 'Balo chống nước đa năng đi phượt', 1490000, 'toy:🎒'], ['📸', 'Chân máy gập bỏ túi có điều khiển', 690000, 'toy:📸'],
+  ]),
+  musicgear: F([
+    ['🎶', 'Mâm đĩa than Bluetooth gỗ óc chó', 6990000, 'home:record:#6d4c41'], ['💿', 'Bộ đĩa than nhạc Lofi Chill 2026', 1290000, 'appl:speaker'],
+    ['🎹', 'Đàn piano điện trắng nhỏ gọn', 15900000, 'home:piano:#fafafa'], ['🎸', 'Đàn ukulele gỗ mahogany cho người mới', 1490000, 'toy:🎸'],
+    ['🎼', 'Đàn kalimba 17 phím trong suốt', 390000, 'toy:🎼'], ['🎙️', 'Bộ 2 micro karaoke không dây tại nhà', 2290000, 'appl:speaker'],
+    ['🔊', 'Loa di động chống nước JBL Charge 6', 4490000, 'appl:speaker'], ['🎧', 'Loa kèn cổ điển nghe nhạc vàng', 29900000, 'home:record:#c9a227'],
+  ]),
+  winter26: F([
+    ['@tee/eceff1/212121/Phao', 'Áo phao lông vũ đôi trắng kem', 2490000, 'top:coat:#eceff1'], ['@tee/8e1b3a/ffffff/Len', 'Áo len cổ lọ đỏ rượu vang', 890000, 'top:sweater:#8e1b3a'],
+    ['🧣', 'Khăn choàng cashmere đôi ấm áp', 1290000, 'neck:#d7ccc8'], ['🧤', 'Găng tay cảm ứng lót lông cừu', 390000, 'brace:#8d6e63'],
+    ['☕', 'Cốc giữ nhiệt tự hâm nóng 55°C', 490000, 'kit:'], ['🔥', 'Máy sưởi gốm mini để phòng ngủ', 1590000, 'appl:air'],
+    ['🛏️', 'Chăn điện sưởi ấm đôi cao cấp', 2290000, 'sleep:'], ['🔥', 'Lò sưởi mini đặt bàn cực chill', 3490000, 'home:fireplace:#d7ccc8'],
+  ]),
+});
+PLUS_LAYOUT.mall13 = [['smartwear', 0, 0, 0], ['smarthome', 2, 0, 0], ['desksetup', 4, 0, 0], ['travel', 6, 0, 0], ['musicgear', 0, 2, 1], ['winter26', 0, 4, 1],
+  ['desk', 3, 3, 0], ['record', 6, 3, 0], ['plant', 7, 3, 3], ['checkout', 5, 6, 2], ['cartrack', 7, 7, 0], ['lift', 0, 7, 1]];
