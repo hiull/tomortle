@@ -65,11 +65,28 @@ export function header(title, back = cameFromRoom() ? 'room.html' : './') {
   h.innerHTML = `<a class="btn small hback" href="${back}" title="${lbl}" aria-label="${lbl}" style="text-decoration:none;color:inherit">‹ ${back === './' ? 'Nhà' : '🏠'}</a><div class="logo htitle" style="font-size:20px"><span>${esc(title)}</span></div><span class="pchip" id="pchip"><i class="pdot"></i><span id="pchipName"></span></span>`;
   document.querySelector('.app').prepend(h);
 }
+const FEAT_PAGES = new Set(['booth', 'watch', 'call', 'letters', 'draw', 'games', 'study', 'album', 'calendar', 'daily', 'fridge', 'gifts', 'voice', 'map', 'walk', 'bucket', 'fund', 'heart', 'recap', 'backup', 'arcade']);
+export function pageToUrl(p) {
+  if (!p) return null;
+  if (p === 'room') return 'room.html';
+  if (p.startsWith('room-')) return 'room.html?r=' + p.slice(5);
+  if (p === 'home') return './';
+  return FEAT_PAGES.has(p) ? p + '.html' : null;
+}
 function renderChip(ctx) {
-  const n = $('#pchipName'); if (!n) return;
-  const full = ctx.partnerHere ? `${ctx.partnerName} đang ở đây` : (ctx.partnerOnline ? `${ctx.partnerName} online` : `${ctx.partnerName} offline`);
-  n.textContent = ctx.partnerName; $('#pchip').title = full; $('#pchip').setAttribute('aria-label', full); // chấm xanh/vàng/xám cho biết trạng thái
-  $('#pchip').classList.toggle('here', ctx.partnerHere); $('#pchip').classList.toggle('on', ctx.partnerOnline);
+  const n = $('#pchipName'), pc = $('#pchip'); if (!n || !pc) return;
+  const full = ctx.partnerHere ? `${ctx.partnerName} đang ở đây` : (ctx.partnerOnline ? `${ctx.partnerName} online · bấm để sang cùng` : `${ctx.partnerName} offline`);
+  n.textContent = ctx.partnerName; pc.title = full; pc.setAttribute('aria-label', full); // chấm xanh/vàng/xám cho biết trạng thái
+  pc.classList.toggle('here', ctx.partnerHere); pc.classList.toggle('on', ctx.partnerOnline);
+  pc.style.cursor = 'pointer';
+  if (!pc.onclick) {
+    pc.onclick = () => {
+      if (ctx.partnerHere) { toast(`💗 ${ctx.partnerName} đang ở ngay đây với bạn rồi!`); return }
+      const u = ctx.partnerOnline && pageToUrl(ctx.partnerPage);
+      if (u) toast(`📍 ${ctx.partnerName} đang ở trang khác`, '⚡ Sang cùng', () => location.href = u);
+      else toast(`🌙 ${ctx.partnerName} hiện đang offline`);
+    };
+  }
 }
 
 /* main couple channel: presence (which page), invites, hearts */
