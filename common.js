@@ -92,12 +92,18 @@ function renderChip(ctx) {
 /* main couple channel: presence (which page), invites, hearts */
 export function joinMain(ctx, page, onPresence) {
   const ch = sb.channel('couple-' + ctx.couple.channel_key, { config: { presence: { key: ctx.me.id }, broadcast: { self: false } } });
+  let prevPaPage = null;
   ch.on('presence', { event: 'sync' }, () => {
     const st = ch.presenceState(); const metas = st[ctx.partnerId] || [];
     const wasHere = ctx.partnerHere;
     ctx.partnerOnline = metas.length > 0; ctx.partnerHere = metas.some(m => m.page === page); ctx.partnerPage = metas.length ? metas[metas.length - 1].page : null;
     renderChip(ctx); onPresence && onPresence(ctx);
     if (ctx.partnerHere && !wasHere) { toast(`${ctx.partnerName} đã vào ♡`); vib(40) }
+    else if (!onPresence && ctx.partnerOnline && ctx.partnerPage && ctx.partnerPage !== prevPaPage && ctx.partnerPage !== page && store.get('follow-pa', 0)) {
+      const u = pageToUrl(ctx.partnerPage);
+      if (u) { vib([40, 30, 40]); toast(`🤝 ${ctx.partnerName} vừa chuyển sang chỗ khác`, '⚡ Đi theo', () => location.href = u) }
+    }
+    prevPaPage = ctx.partnerOnline ? ctx.partnerPage : null;
   })
     .on('broadcast', { event: 'invite' }, ({ payload }) => { if (payload.page === page) return; vib([80, 60, 80]); toast(`${ctx.partnerName} rủ bạn: ${payload.title}`, 'Vào', () => location.href = payload.url) })
     .on('broadcast', { event: 'booth' }, ({ payload }) => { vib([80, 60, 80]); toast(`${ctx.partnerName} mời bạn chụp photobooth 📸`, 'Vào', () => location.href = payload.url) })
