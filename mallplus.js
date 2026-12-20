@@ -42,6 +42,10 @@ export const BLIND = {
   sweets: ['🍩 Bé Donut', '🍰 Bé Bánh Kem', '🍡 Bé Dango', '🧁 Bé Cupcake', '🍮 Bé Flan', '🌟 Bé Kẹo Bông Vàng (ẩn)'],
   space: ['🚀 Mèo Tên Lửa', '🪐 Mèo Sao Thổ', '👽 Mèo Ngoài Hành Tinh', '🌙 Mèo Trăng Khuyết', '☄️ Mèo Sao Băng', '🌟 Mèo Thiên Hà (ẩn)'],
   couple: ['💑 Đôi Đi Dạo', '💏 Đôi Ôm Nhau', '🫶 Đôi Bắn Tim', '☔ Đôi Chung Ô', '🎡 Đôi Đu Quay', '🌟 Đôi Cầu Hôn (ẩn)'],
+  ocean: ['🐳 Cá Voi Mây', '🪼 Sứa Phát Sáng', '🦦 Rái Cá Ôm Ngọc', '🐙 Bạch Tuộc Nơ Hồng', '🐬 Cá Heo Hồng', '🌟 Nàng Tiên Cá Ngọc Trai (ẩn)'],
+  zodiac: ['♈ Bé Cừu Bông', '♌ Bé Sư Tử Ngái Ngủ', '♎ Bé Thiên Bình Hồng', '♓ Bé Cá Mơ Màng', '♐ Bé Nhân Mã Bay', '🌟 Nữ Thần Ngân Hà (ẩn)'],
+  cafe: ['☕ Bé Latte Art', '🥐 Bé Sừng Bò', '🧋 Bé Trân Châu', '🍰 Bé Bánh Dâu', '🍵 Bé Matcha', '🌟 Chủ Quán Gấu Vàng (ẩn)'],
+  garden: ['🧚 Tiên Hoa Đào', '🍄 Bé Nấm Đỏ', '🦋 Bướm Pha Lê', '🐝 Ong Mật Ngọt', '🐞 Bọ Rùa May Mắn', '🌟 Nữ Hoàng Hoa Hồng (ẩn)'],
 };
 const F = (rows) => rows.map(([e, n, p, w = '']) => [e, n, p, '', w]);
 export const PLUS_PROD = {
@@ -275,3 +279,267 @@ Object.assign(PLUS_PROD, {
 });
 PLUS_LAYOUT.mall13 = [['smartwear', 0, 0, 0], ['smarthome', 2, 0, 0], ['desksetup', 4, 0, 0], ['travel', 6, 0, 0], ['musicgear', 0, 2, 1], ['winter26', 0, 4, 1],
   ['desk', 3, 3, 0], ['record', 6, 3, 0], ['plant', 7, 3, 3], ['checkout', 5, 6, 2], ['cartrack', 7, 7, 0], ['lift', 0, 7, 1]];
+/* ================= ĐẠI MỞ RỘNG TTTM TẦNG 14 – TẦNG 18 (Quà hẹn hò · Váy cưới & Đồ đôi · Tiệm bánh thế giới · Sáng tạo & Blind Box · Sky Lounge sân thượng) ================= */
+Object.assign(PLUS_COUNTERS, {
+  // Tầng 14 · Tiệm Hoa · Gấu Bông · Nến Thơm & Quà Hẹn Hò (f: 17)
+  bouquet: { n: 'Tiệm hoa tươi & Hoa sáp', e: '💐', w: 2, h: 62, c: '#fce4ec', s: 'tall', f: 17 },
+  plushie: { n: 'Thế giới Gấu bông & Plushie', e: '🧸', w: 2, h: 62, c: '#fff3e0', s: 'tall', f: 17 },
+  aromashop: { n: 'Nến thơm · Tinh dầu & Tắm bồn', e: '🕯️', w: 2, h: 30, c: '#f3e5f5', s: 'low', f: 17 },
+  giftbox: { n: 'Hộp nhạc · Quà lưu niệm đôi', e: '🎀', w: 2, h: 30, c: '#ffebee', s: 'low', f: 17 },
+  chocoshop: { n: 'Sô-cô-la tươi & Kẹo thủ công', e: '🍫', w: 2, h: 32, c: '#efebe9', s: 'deli', f: 17, food: 1 },
+  nailart: { n: 'Nail Box & Phụ kiện tóc xinh', e: '💅', w: 2, h: 30, c: '#f8bbd0', s: 'low', f: 17 },
+  // Tầng 15 · Váy Cưới · Đầm Dạ Hội · Đồ Đôi & Phụ Kiện Sang Chảnh (f: 18)
+  bridal: { n: 'Váy cưới & Đầm công chúa', e: '👰', w: 2, h: 62, c: '#fff8fa', s: 'tall', f: 18 },
+  suitshop: { n: 'Vest lịch lãm & Áo dài cưới', e: '🤵', w: 2, h: 62, c: '#eceff1', s: 'tall', f: 18 },
+  coupleshop: { n: 'Thời trang Đồ đôi bốn mùa', e: '💑', w: 2, h: 62, c: '#fce4ec', s: 'tall', f: 18 },
+  bagslux: { n: 'Túi xách & Ví dự tiệc', e: '👜', w: 2, h: 30, c: '#fff8e1', s: 'low', f: 18 },
+  shoeshop: { n: 'Giày cao gót · Boot & Sneaker', e: '👠', w: 2, h: 30, c: '#f3e5f5', s: 'low', f: 18 },
+  tiarashop: { n: 'Vương miện & Nhẫn cầu hôn', e: '👑', w: 2, h: 30, c: '#e1f5fe', s: 'low', f: 18 },
+  // Tầng 16 · Phố Tráng Miệng · Tiệm Bánh Ngọt & Trà Chiều Thế Giới (f: 19)
+  patisserie: { n: 'Tiệm bánh Pháp & Croissant', e: '🥐', w: 2, h: 32, c: '#fff3e0', s: 'deli', f: 19, food: 1 },
+  wagashi: { n: 'Đồ ngọt Nhật · Hàn', e: '🍡', w: 2, h: 32, c: '#fce4ec', s: 'deli', f: 19, food: 1 },
+  teahouse: { n: 'Trà chiều Anh Quốc & Trà hoa', e: '🫖', w: 2, h: 32, c: '#e8f5e9', s: 'deli', f: 19, food: 1 },
+  gelato: { n: 'Gelato Ý & Yogurt tươi', e: '🍨', w: 1, h: 66, c: '#e1f5fe', s: 'fridge', f: 19, food: 1 },
+  snackworld: { n: 'Ăn vặt nhập khẩu 5 châu', e: '🥨', w: 2, h: 62, c: '#fff8e1', s: 'tall', f: 19, food: 1 },
+  homecafe: { n: 'Góc Barista & Đồ pha chế', e: '☕', w: 2, h: 30, c: '#d7ccc8', s: 'low', f: 19 },
+  // Tầng 17 · Khu Sáng Tạo · Đồ Thủ Công · Blind Box Mới & Góc Sưu Tầm (f: 20)
+  blindbox2: { n: 'Blind Box Mới & Art Toy 2026', e: '✨', w: 2, h: 30, c: '#f3e5f5', s: 'low', f: 20 },
+  artcraft: { n: 'Hoạ cụ · Tô tượng & Đan len', e: '🎨', w: 2, h: 62, c: '#fff8e1', s: 'tall', f: 20 },
+  boardgame: { n: 'Board Game & Thẻ bài cặp đôi', e: '🎲', w: 2, h: 62, c: '#e8eaf6', s: 'tall', f: 20 },
+  retroshop: { n: 'Đồ Vintage · Cassette & Kỷ vật', e: '📻', w: 2, h: 30, c: '#efebe9', s: 'low', f: 20 },
+  collectshop: { n: 'Mô hình tí hon & Tủ trưng bày', e: '🏆', w: 2, h: 62, c: '#e0f2f1', s: 'tall', f: 20 },
+  stickershop: { n: 'Sticker · Sáp niêm phong & Sổ', e: '💌', w: 2, h: 30, c: '#fce4ec', s: 'low', f: 20 },
+  // Tầng 18 · Sky Lounge Sân Thượng · Spa · Mocktail & Đài Ngắm Sao (f: 21)
+  skyspa: { n: 'Spa thư giãn & Máy chăm sóc', e: '🧖‍♀️', w: 2, h: 30, c: '#fce4ec', s: 'low', f: 21 },
+  skybar: { n: 'Sky Mocktail & Tiệc nhẹ sân thượng', e: '🍹', w: 2, h: 32, c: '#e1f5fe', s: 'deli', f: 21, food: 1 },
+  skyplant: { n: 'Vườn treo & Hoa ban công', e: '🌺', w: 2, h: 30, c: '#e8f5e9', s: 'low', f: 21 },
+  outdoorchill: { n: 'Ghế mây ban công & Đèn sao', e: '🌙', w: 2, h: 62, c: '#ede7f6', s: 'tall', f: 21 },
+  telescopeshop: { n: 'Kính thiên văn & Đồ ngắm sao', e: '🔭', w: 2, h: 62, c: '#e3f2fd', s: 'tall', f: 21 },
+});
+Object.assign(PLUS_FLOORS, {
+  mall14: { n: 'Tầng 14 · Hoa tươi · Gấu bông & Quà hẹn hò', s: 'T14' },
+  mall15: { n: 'Tầng 15 · Váy cưới · Đầm dạ hội & Đồ đôi', s: 'T15' },
+  mall16: { n: 'Tầng 16 · Phố bánh ngọt & Trà chiều thế giới', s: 'T16' },
+  mall17: { n: 'Tầng 17 · Sáng tạo · Blind Box mới & Sưu tầm', s: 'T17' },
+  mall18: { n: 'Tầng 18 · Sky Lounge sân thượng & Ngắm sao', s: 'T18' },
+});
+Object.assign(PLUS_PROD, {
+  // --- T14 ---
+  bouquet: F([
+    ['🌹', 'Bó hồng đỏ Ecuador 99 bông', 3990000, 'home:vase:#c62828'], ['🌷', 'Bó tulip trắng Hà Lan tinh khôi', 1190000, 'home:vase:#fafafa'],
+    ['💐', 'Bó cẩm tú cầu xanh mây Đà Lạt', 790000, 'home:vase:#90caf9'], ['🌸', 'Hộp hoa baby tím mộng mơ', 650000, 'home:vase:#ce93d8'],
+    ['🤍', 'Bó hoa linh lan cưới quý hiếm', 4590000, 'home:vase:#e8f5e9'], ['🌻', 'Giỏ hoa hướng dương rực rỡ', 590000, 'home:vase:#fdd835'],
+    ['🥀', 'Hoa hồng vĩnh cửu trong lồng kính đèn LED', 1490000, 'home:lamp:#f48fb1'], ['🌺', 'Bình mẫu đơn hồng phấn cắm sẵn', 1290000, 'home:vase:#f8bbd0'],
+  ]),
+  plushie: F([
+    ['🐰', 'Thỏ bông tai dài mặc váy nơ', 490000, 'home:teddy:#f8bbd0'], ['🐻', 'Gấu bông hương dâu ôm trái tim', 590000, 'home:teddy:#ec407a'],
+    ['🐱', 'Mèo bông hoàng thượng mập ú 80cm', 650000, 'home:teddy:#ffe0b2'], ['🦦', 'Rái cá bông ôm vỏ sò ngủ gật', 450000, 'toy:🦦'],
+    ['🐥', 'Vịt vàng bông đội mũ len đỏ', 350000, 'toy:🐥'], ['🐳', 'Cá voi bông xanh biển ôm ngủ 1m2', 790000, 'home:teddy:#81d4fa'],
+    ['🐧', 'Chim cánh cụt bông quàng khăn đôi', 520000, 'toy:🐧'], ['🦄', 'Kỳ lân bông bờm cầu vồng khổng lồ', 1590000, 'home:teddy:#e1bee7'],
+  ]),
+  aromashop: F([
+    ['🕯️', 'Nến thơm gỗ đàn hương & hổ phách', 490000, 'appl:aroma'], ['🕯️', 'Nến thơm trà trắng & đào chín', 420000, 'appl:aroma'],
+    ['🕯️', 'Nến thơm vườn hồng sau mưa', 460000, 'appl:aroma'], ['🌸', 'Lọ tinh dầu khuếch tán que mây mẫu đơn', 690000, 'appl:aroma'],
+    ['🫧', 'Hộp 6 viên bom tắm sủi bọt cánh hoa', 390000, 'sleep:'], ['🧂', 'Muối tắm hồng Himalaya thư giãn', 290000, 'sleep:'],
+    ['🌿', 'Túi sáp thơm treo tủ quần áo hương nhài', 150000, 'scent:#a5d6a7'], ['🪔', 'Đèn đốt nến thơm chảy không khói', 890000, 'home:lamp:#ffe08a'],
+  ]),
+  giftbox: F([
+    ['🎶', 'Hộp nhạc gỗ cổ điển quay tay', 590000, 'toy:🎶'], ['🔮', 'Quả cầu tuyết đôi tình nhân dưới trăng', 690000, 'toy:🔮'],
+    ['⭐', 'Lọ thuỷ tinh 365 ngôi sao điều ước', 250000, 'toy:⭐'], ['📔', 'Album dán ảnh kỷ niệm bìa vải thêu', 390000, 'book:love'],
+    ['🧲', 'Móc khoá đôi nam châm chạm tay nhau', 180000, 'toy:🫶'], ['🖼️', 'Khung ảnh đôi có đèn vàng ấm', 450000, 'wall:frame'],
+    ['💌', 'Hộp 52 lá thư mở mỗi tuần một lá', 320000, 'stat:'], ['💎', 'Hộp trang sức nhung hồng 3 ngăn', 790000, 'toy:💎'],
+  ]),
+  chocoshop: F([
+    ['🍫', 'Hộp Nama Chocolate trà xanh tươi Nhật', 320000], ['🍫', 'Hộp sô-cô-la Truffle Bỉ 16 vị', 590000],
+    ['🍓', 'Hộp dâu tây tươi nhúng sô-cô-la trắng', 390000], ['☁️', 'Kẹo bông gòn mây hồng khổng lồ', 65000],
+    ['🧁', 'Hộp bánh Macaron Pháp 12 chiếc pastel', 450000], ['🍬', 'Lọ kẹo dẻo trái tim vị đào sữa', 110000],
+    ['🍭', 'Kẹo mút pha lê hoa khô nghệ thuật', 95000], ['🍫', 'Thanh sô-cô-la hạnh nhân muối biển', 165000],
+  ]),
+  nailart: F([
+    ['💅', 'Bộ Nail Box mắt mèo hồng thạch', 290000, 'nail:#f48fb1'], ['💅', 'Bộ Nail Box đính nơ ngọc trai trắng', 350000, 'nail:#fafafa'],
+    ['💅', 'Bộ Nail Box đỏ cherry tráng gương', 320000, 'nail:#c62828'], ['🌺', 'Kẹp tóc càng cua hoa sứ pastel', 95000, 'acc:flower'],
+    ['🐰', 'Băng đô tai thỏ nhung mềm rửa mặt', 120000, 'acc:bunny'], ['🎀', 'Cài tóc nơ lụa bản to tiểu thư', 160000, 'acc:bow'],
+    ['✨', 'Set cột tóc Scrunchie lụa tơ tằm 3 màu', 190000, 'brace:#f8bbd0'], ['👑', 'Kẹp tóc vương miện pha lê mini', 250000, 'acc:crown'],
+  ]),
+  // --- T15 ---
+  bridal: F([
+    ['@tee/ffffff/f48fb1/Wedding', 'Váy cưới công chúa tùng xoè đính pha lê', 38900000, 'top:gown:#ffffff'],
+    ['@tee/fff8e1/c9a227/Mermaid', 'Váy cưới đuôi cá ren Pháp sang trọng', 42900000, 'top:gown:#fff8e1'],
+    ['@tee/f8bbd0/ffffff/Fairy', 'Đầm dạ hội voan tiên tử hồng sương', 14900000, 'top:gown:#f8bbd0'],
+    ['@tee/8e1b3a/ffd54f/Satin', 'Đầm dạ hội lụa satin đỏ rượu quyến rũ', 12900000, 'top:gown:#8e1b3a'],
+    ['@tee/b3e5fc/ffffff/Cinder', 'Đầm dạ hội xanh Lọ Lem lấp lánh', 16900000, 'top:gown:#b3e5fc'],
+    ['@tee/c62828/ffd54f/AoDai', 'Áo dài cưới gấm đỏ thêu phượng hoàng', 15900000, 'top:aodai:#c62828'],
+    ['@tee/fafafa/ffd54f/AoDai', 'Áo dài ăn hỏi lụa trắng thêu sen', 9900000, 'top:aodai:#fafafa'],
+    ['👰', 'Lúp voan cài đầu cô dâu đính ngọc', 2490000, 'acc:veil'],
+  ]),
+  suitshop: F([
+    ['@tee/212121/ffffff/Tuxedo', 'Bộ Tuxedo đen cổ điển chú rể', 18900000, 'top:coat:#212121'],
+    ['@tee/fafafa/c9a227/Prince', 'Bộ Vest trắng hoàng tử lễ cưới', 19900000, 'top:coat:#fafafa'],
+    ['@tee/546e7a/ffffff/Suit', 'Bộ Vest xám khói phong cách Hàn Quốc', 11900000, 'top:coat:#546e7a'],
+    ['@tee/1a237e/ffffff/Navy', 'Bộ Vest xanh navy dự tiệc tối', 12900000, 'top:coat:#1a237e'],
+    ['@tee/ffffff/212121/Shirt', 'Áo sơ mi trắng lụa thêu chữ cái tên', 2290000, 'top:shirt:#ffffff'],
+    ['@tee/1e88e5/ffd54f/AoDai', 'Áo dài nam gấm xanh thiên thanh', 8900000, 'top:aodai:#1e88e5'],
+    ['@tee/c62828/ffd54f/AoDai', 'Áo dài cưới nam gấm đỏ đồng điệu', 11900000, 'top:aodai:#c62828'],
+    ['🎀', 'Nơ cổ lụa đen lịch lãm dự tiệc', 590000, 'neck:#212121'],
+  ]),
+  coupleshop: F([
+    ['@tee/ffccd5/c9184a/Couple', 'Áo hoodie đôi hồng kem thêu tim nhỏ', 1190000, 'top:hoodie:#ffccd5'],
+    ['@tee/bde0fe/1d3557/Couple', 'Áo thun đôi kẻ sọc xanh biển đi dạo', 690000, 'top:tee:#bde0fe'],
+    ['@tee/c62828/ffffff/Couple', 'Áo len đôi tuần lộc mùa lễ hội', 1390000, 'top:hoodie:#c62828'],
+    ['@tee/e8f5e9/2e7d32/Pyjama', 'Bộ đồ ngủ đôi caro xanh bơ mềm mịn', 890000, 'top:shirt:#a5d6a7'],
+    ['@tee/fff3e0/6d4c41/Trench', 'Áo khoác măng tô đôi màu be Hàn Quốc', 2990000, 'top:coat:#efe3d0'],
+    ['👟', 'Giày sneaker đôi trắng viền hồng pastel', 1890000, 'shoe:#f8bbd0'],
+    ['🧢', 'Mũ lưỡi trai đôi thêu chữ Love', 450000, 'acc:cap'],
+    ['🧣', 'Khăn len đôi kẻ caro ấm áp', 590000, 'neck:#e57373'],
+  ]),
+  bagslux: F([
+    ['👜', 'Túi đeo vai da bê chần bông hồng phấn', 18900000, 'bag:#f48fb1'],
+    ['👜', 'Túi kẹp nách trắng kem khoá vàng', 4900000, 'bag:#fff8e1'],
+    ['👛', 'Ví cầm tay đính pha lê bạc đi tiệc', 6900000, 'bag:#cfd8dc'],
+    ['🧺', 'Túi cói đi biển thêu hoa cúc trắng', 1290000, 'bag:#e0c48c'],
+    ['👜', 'Túi xách da đỏ burgundy sang chảnh', 22900000, 'bag:#8e1b3a'],
+    ['🎒', 'Túi Tote vải canvas kem in tranh mèo', 390000, 'bag:#efe3d0'],
+    ['💼', 'Cốp vuông đựng đồ trang điểm da hồng', 1990000, 'bag:#f8bbd0'],
+    ['👜', 'Túi yên ngựa da nâu cổ điển', 14900000, 'bag:#8d5a3b'],
+  ]),
+  shoeshop: F([
+    ['👠', 'Giày cao gót pha lê Lọ Lem lấp lánh', 12900000, 'shoe:#e1f5fe'],
+    ['👠', 'Giày cao gót mũi nhọn satin trắng cưới', 5900000, 'shoe:#fafafa'],
+    ['👞', 'Giày Mary Jane đen bóng quai ngọc', 1990000, 'shoe:#212121'],
+    ['🥾', 'Boot cổ ngắn da lộn màu nâu hạt dẻ', 2490000, 'shoe:#8d6e63'],
+    ['🩰', 'Giày búp bê lụa hồng tiểu thư Ballet', 1590000, 'shoe:#f8bbd0'],
+    ['👡', 'Sandal cao gót quai mảnh đính nơ đá', 1790000, 'shoe:#cfd8dc'],
+    ['👞', 'Giày tây da bóng chú rể lịch lãm', 4900000, 'shoe:#263238'],
+    ['🐰', 'Dép bông đi trong nhà hình thỏ trắng', 250000, 'shoe:#fff0f5'],
+  ]),
+  tiarashop: F([
+    ['👑', 'Vương miện pha lê công chúa lấp lánh', 9900000, 'acc:crown'],
+    ['👑', 'Vương miện hoa nguyệt quế mạ vàng', 7900000, 'acc:crown'],
+    ['💍', 'Nhẫn cầu hôn kim cương 1 carat hộp nhung', 68000000, 'ring:#e1f5fe'],
+    ['💍', 'Cặp nhẫn cưới bạch kim khắc tên hai đứa', 32000000, 'ring:#cfd8dc'],
+    ['💍', 'Nhẫn vàng hồng đính đá ruby trái tim', 12900000, 'ring:#f48fb1'],
+    ['📿', 'Dây chuyền ngọc trai nước ngọt ánh hồng', 8900000, 'neck:#fff0f5'],
+    ['🍀', 'Lắc tay cỏ 4 lá xà cừ trắng may mắn', 15900000, 'brace:#fafafa'],
+    ['✨', 'Lắc tay pha lê ánh sao bạc 925', 1890000, 'brace:#b3e5fc'],
+  ]),
+  // --- T16 ---
+  patisserie: F([
+    ['🥐', 'Bánh sừng bò Croissant bơ Pháp ngàn lớp', 65000], ['🍓', 'Bánh Tart dâu tây tươi kem vani', 95000],
+    ['🍰', 'Bánh Tiramisu Ý hộp thiếc cacao', 165000], ['🥧', 'Bánh Mille-Feuille ngàn lớp kem trứng', 125000],
+    ['🧁', 'Hộp 6 bánh Su kem vỏ giòn nhân lạnh', 110000], ['🧀', 'Bánh phô mai nướng chảy Basque', 145000],
+    ['🍫', 'Bánh Opera sô-cô-la cà phê Pháp', 135000], ['🎂', 'Bánh kem dâu tươi kỷ niệm ngày yêu', 490000],
+  ]),
+  wagashi: F([
+    ['🍓', 'Bánh Mochi dâu tây đỏ nhân kem tươi', 55000], ['🐟', 'Bánh cá Taiyaki nóng giòn nhân đậu đỏ', 45000],
+    ['🍧', 'Tô Bingsu xoài tuyết sữa Hàn Quốc', 139000], ['🍡', 'Xiên bánh Dango 3 màu nướng sốt mật', 50000],
+    ['🥞', 'Bánh kếp Soufflé Nhật Bản phồng mềm', 119000], ['🍵', 'Thạch Matcha Uji kem sữa Hokkaido', 85000],
+    ['🪙', 'Bánh đồng xu 10 Won phô mai kéo sợi', 55000], ['🍮', 'Pudding trứng caramel núng nính hình thỏ', 75000],
+  ]),
+  teahouse: F([
+    ['🫖', 'Ấm trà Bá Tước Earl Grey cam bergamot', 129000], ['🍑', 'Trà đào cam sả tươi mát lạnh', 69000],
+    ['🧋', 'Trà Ô Long sữa nướng kem phô mai mây', 79000], ['🍵', 'Matcha Latte kem muối biển béo mịn', 85000],
+    ['☕', 'Ca cao nóng kẹo dẻo Marshmallow nướng', 79000], ['🍷', 'Nước ép lựu đỏ hữu cơ ép lạnh', 89000],
+    ['🍪', 'Set trà chiều Anh Quốc kèm bánh Scone mứt dâu', 290000], ['🌸', 'Trà hoa hồng Tây Tạng mật ong rừng', 95000],
+  ]),
+  gelato: F([
+    ['🍨', 'Gelato hạt dẻ cười Pistachio Ý', 89000], ['🍧', 'Gelato dâu rừng chua ngọt tự nhiên', 85000],
+    ['🥣', 'Sữa chua Hy Lạp mật ong & việt quất tươi', 95000], ['🍨', 'Ly Parfait sô-cô-la chuối hạnh nhân', 125000],
+    ['🍦', 'Kem ốc quế vani Madagascar phủ cốm', 65000], ['🍋', 'Sorbet chanh dây xoài mát lạnh', 75000],
+    ['🥞', 'Bánh Crepe ngàn lớp kem sầu riêng tươi', 115000], ['🍨', 'Hộp Gelato 6 vị mang về ăn chung', 390000],
+  ]),
+  snackworld: F([
+    ['🥔', 'Khoai tây chiên giòn vị nấm Truffle đen', 95000], ['🍪', 'Hộp bánh quy bơ Đan Mạch truyền thống', 220000],
+    ['🥜', 'Hạt hạnh nhân Hàn Quốc rang bơ mật ong', 145000], ['🍫', 'Thanh sô-cô-la Dubai nhân hạt dẻ Kataifi giòn', 350000],
+    ['🐻', 'Túi kẹo dẻo trái cây tự nhiên Đức', 75000], ['🍙', 'Rong biển giòn kẹp hạt dinh dưỡng', 110000],
+    ['🍿', 'Xô bỏng ngô Caramel bơ mặn khổng lồ', 120000], ['🧀', 'Bánh phô mai que giòn tan Nhật Bản', 135000],
+  ]),
+  homecafe: F([
+    ['🥛', 'Máy đánh bọt sữa Latte cầm tay', 290000, 'kit:'], ['🫗', 'Bình ủ cà phê Cold Brew thuỷ tinh 1L', 590000, 'kit:'],
+    ['🫖', 'Bộ ấm tách trà chiều sứ xương hoa hồng Anh', 1890000, 'kit:'], ['🐻', 'Cốc thuỷ tinh 2 lớp hình gấu dễ thương', 190000, 'kit:'],
+    ['🍰', 'Khay sứ 2 tầng bày bánh ngọt trà chiều', 690000, 'kit:'], ['🧊', 'Khuôn làm đá viên hình bông hoa hồng', 120000, 'kit:'],
+    ['🍸', 'Bình lắc pha trà sữa & cocktail tại nhà', 350000, 'kit:'], ['⚖️', 'Cân điện tử hẹn giờ pha cà phê Pour Over', 790000, 'kit:'],
+  ]),
+  // --- T17 ---
+  blindbox2: F([
+    ['🎁', 'Blind box Thuỷ Cung Mộng Mơ', 290000, 'blind:ocean'], ['🎁', 'Blind box 12 Cung Hoàng Đạo Tí Hon', 310000, 'blind:zodiac'],
+    ['🎁', 'Blind box Tiệm Cà Phê Gấu Nhỏ', 270000, 'blind:cafe'], ['🎁', 'Blind box Khu Vườn Cổ Tích', 320000, 'blind:garden'],
+    ['📦', 'Thùng full-set Thuỷ Cung Mộng Mơ (6 hộp)', 1690000, 'blind:ocean'], ['📦', 'Thùng full-set Khu Vườn Cổ Tích (6 hộp)', 1850000, 'blind:garden'],
+    ['🧸', 'Tủ kính LED trưng bày bộ sưu tập tượng', 1290000, 'home:figshelf:#e1f5fe'],
+    ['🌟', 'Tượng Art Toy Thiên Thần Ánh Sao bản giới hạn', 15900000, 'toy:🌟'],
+  ]),
+  artcraft: F([
+    ['🎨', 'Hộp màu nước hạng hoạ sĩ 36 màu pastel', 690000, 'toy:🎨'], ['🖼️', 'Bộ vẽ tranh sơn dầu số hoá cảnh Paris', 290000, 'toy:🖌️'],
+    ['🗿', 'Bộ đôi tượng thạch cao tô màu tại nhà', 150000, 'toy:🎨'], ['🧶', 'Giỏ len lông cừu mềm đan khăn tặng người ấy', 350000, 'toy:🧶'],
+    ['🍡', 'Bộ đất sét Nhật tự khô nặn móc khoá đôi', 220000, 'toy:🫶'], ['📓', 'Sổ phác thảo Sketchbook giấy dày cao cấp', 190000, 'stat:'],
+    ['🕯️', 'Bộ tự làm nến thơm hoa khô DIY cho 2 người', 420000, 'toy:🕯️'], ['🖼️', 'Giá vẽ gỗ thông đặt trong phòng sở thích', 1190000, 'home:easel:#d9a87c'],
+  ]),
+  boardgame: F([
+    ['💌', 'Bộ bài 50 câu hỏi tâm sự hiểu nhau sâu hơn', 250000, 'book:love'], ['🌍', 'Cờ tỷ phú du lịch vòng quanh thế giới', 490000, 'toy:🎲'],
+    ['🪵', 'Trò rút gỗ tình yêu kèm thử thách vui', 220000, 'toy:🪵'], ['🃏', 'Hộp thẻ đố vui đo độ ăn ý hai đứa', 190000, 'book:love'],
+    ['🐎', 'Bàn cờ cá ngựa gỗ màu pastel dễ thương', 320000, 'toy:🎲'], ['🎲', 'Xúc xắc gỗ quyết định “Tối nay ăn gì?”', 95000, 'toy:🍽️'],
+    ['🧩', 'Tranh ghép gỗ 500 mảnh bầu trời đầy sao', 390000, 'toy:🧩'], ['🎲', 'Bàn cờ caro & board game gỗ đặt phòng khách', 1890000, 'home:gametable:#c99b74'],
+  ]),
+  retroshop: F([
+    ['📻', 'Máy nghe băng Cassette trong suốt phong cách 90s', 1290000, 'appl:speaker'], ['📼', 'Cuốn băng Cassette tuyển tập tình ca xưa', 250000, 'appl:speaker'],
+    ['🎶', 'Máy hát đĩa than cổ điển thùng gỗ mini', 3490000, 'home:record:#8d5a3b'], ['⏳', 'Đồng hồ cát thuỷ tinh cát vàng lấp lánh 30 phút', 390000, 'toy:⏳'],
+    ['🏮', 'Đèn bão cổ điển ánh vàng ấm để bàn', 590000, 'home:lamp:#ffcc80'], ['🔮', 'Ống kính vạn hoa pha lê xoay hoa tuyết', 290000, 'toy:❄️'],
+    ['🐣', 'Máy nuôi thú ảo cầm tay hoài niệm tuổi thơ', 490000, 'toy:🐣'], ['🕰️', 'Đồng hồ để bàn lật số Retro trắng đen', 890000, 'wall:clock'],
+  ]),
+  collectshop: F([
+    ['🏠', 'Mô hình ngôi nhà gỗ tí hon có đèn sáng', 790000, 'home:lamp:#ffe0b2'], ['📚', 'Mô hình góc tiệm sách cổ Book Nook lắp ghép', 690000, 'toy:📚'],
+    ['🌍', 'Quả địa cầu phát sáng ban đêm để bàn', 890000, 'home:lamp:#81d4fa'], ['📚', 'Kệ treo tường gỗ sồi trưng đồ sưu tầm', 550000, 'wall:wallshelf:#b08968'],
+    ['🖼️', 'Khung kính trưng bày cuống vé xem phim & hẹn hò', 350000, 'wall:frame'], ['🧸', 'Tủ trưng bày gấu bông & blind box hồng kem', 1090000, 'home:figshelf:#fce4ec'],
+    ['📮', 'Bộ bưu thiếp 20 thành phố lãng mạn nhất thế giới', 220000, 'book:travel'], ['🚀', 'Mô hình tàu vũ trụ Apollo kim loại để bàn', 1490000, 'toy:🚀'],
+  ]),
+  stickershop: F([
+    ['✨', 'Hộp 100 sticker cặp đôi hoạt hình chống nước', 95000, 'stat:'], ['💮', 'Con dấu đồng khắc chữ cái đôi cổ điển', 320000, 'stat:'],
+    ['🕯️', 'Hộp hạt sáp niêm phong màu hồng nhũ ánh sao', 160000, 'stat:'], ['📔', 'Sổ Scrapbook dán ảnh & vé máy bay hai đứa', 350000, 'book:love'],
+    ['🖊️', 'Bộ 8 bút nhũ kim tuyến viết thiệp nền đen', 120000, 'stat:'], ['✉️', 'Tập giấy viết thư ướp hương hoa nhài', 140000, 'stat:'],
+    ['🦋', 'Kẹp sách kim loại mạ vàng hình cánh bướm', 110000, 'book:novel'], ['🎀', 'Hộp 12 cuộn băng dính Washi chủ đề bốn mùa', 180000, 'stat:'],
+  ]),
+  // --- T18 ---
+  skyspa: F([
+    ['💆', 'Máy massage cổ vai gáy chườm ấm hồng ngoại', 1590000, 'sleep:'], ['🫧', 'Máy rửa mặt sóng âm silicon hồng phấn', 1290000, 'appl:aroma'],
+    ['🌫️', 'Máy xông mặt sương nano tinh chất hoa hồng', 1190000, 'appl:aroma'], ['💎', 'Thanh lăn đá thạch anh hồng nâng cơ mặt', 490000, 'med:oil'],
+    ['😌', 'Hộp mặt nạ mắt chườm ấm tự nóng hương hoa cúc', 250000, 'sleep:'], ['🛁', 'Bồn ngâm chân massage sủi bọt gấp gọn', 1390000, 'sleep:'],
+    ['💇‍♀️', 'Lược điện ion âm gỡ rối tạo phồng tóc', 990000, 'appl:fan'], ['🕯️', 'Bộ tinh dầu spa thảo mộc sả chanh thư giãn', 590000, 'appl:aroma'],
+  ]),
+  skybar: F([
+    ['🍹', 'Mocktail Hoàng Hôn Hồng (Pink Sunset)', 119000], ['🍸', 'Mocktail Ánh Sao Đêm (Starlight Fizz)', 129000],
+    ['🍷', 'Bình Sangria trái cây nhiệt đới không cồn', 189000], ['🦋', 'Trà hoa đậu biếc chanh mật ong đổi màu tím', 89000],
+    ['🍑', 'Soda đào trắng lá bạc hà tươi mát', 85000], ['🥥', 'Dừa xiêm nướng thơm lừng nguyên trái', 79000],
+    ['🧀', 'Đĩa phô mai Pháp, nho mẫu đơn & hạt óc chó', 290000], ['🍓', 'Tháp trái cây tươi ướp lạnh cho 2 người', 240000],
+  ]),
+  skyplant: F([
+    ['🌹', 'Chậu hoa hồng leo Pháp trồng ban công', 890000, 'home:flowerbed:#f48fb1'], ['💠', 'Chậu cẩm tú cầu xanh biếc nở rộ', 750000, 'home:flowerbed:#81d4fa'],
+    ['🌿', 'Giỏ dây thường xuân xanh rủ treo tường', 350000, 'wall:wallplant:#66bb6a'], ['💜', 'Chậu hoa Oải Hương Lavender thơm dịu', 590000, 'home:flowerbed:#b39ddb'],
+    ['🍋', 'Cây chanh vàng Địa Trung Hải trĩu quả', 1290000, 'home:plant:#fdd835'], ['💡', 'Đèn đom đóm năng lượng mặt trời cắm chậu cây', 250000, 'home:lamp:#fff59d'],
+    ['🪴', 'Cây Monstera đột biến lá trắng quý hiếm', 6900000, 'home:monstera:#e8f5e9'], ['🌷', 'Bồn tulip hồng vàng rực rỡ đặt sân vườn', 850000, 'home:flowerbed:#ff8fab'],
+  ]),
+  outdoorchill: F([
+    ['🏝️', 'Võng đôi macrame trắng kem ngắm sao', 2690000, 'home:hammock:#fff8e1'], ['🪑', 'Ghế bành mây đan ban công đệm kem êm ái', 3290000, 'home:armchair:#e0c48c'],
+    ['🌌', 'Đèn chiếu bầu trời sao & dải ngân hà xoay 360°', 1190000, 'appl:light'], ['☕', 'Bàn trà tròn mây tre đặt ban công', 1490000, 'home:sidetable:#d7b98e'],
+    ['🎐', 'Chuông gió thuỷ tinh Nhật Bản vẽ hoa anh đào', 290000, 'toy:🎐'], ['🧣', 'Chăn lông cừu mềm choàng vai ngồi ngắm trăng', 790000, 'sleep:'],
+    ['🕯️', 'Nến thơm tinh dầu sả hoa hồng đặt ban công', 350000, 'appl:aroma'], ['🏮', 'Đèn lồng mây ánh vàng ấm treo sân vườn', 490000, 'home:lantern:#ffcc80'],
+  ]),
+  telescopeshop: F([
+    ['🔭', 'Kính thiên văn khúc xạ ngắm Mặt Trăng rõ nét', 4990000, 'home:telescope:#eceff1'],
+    ['🔭', 'Kính thiên văn chuyên nghiệp săn tinh vân vũ trụ', 18900000, 'home:telescope:#263238'],
+    ['🖼️', 'Tranh bản đồ 88 chòm sao phát sáng trong đêm', 1190000, 'wall:painting:#1a237e'],
+    ['🌕', 'Đèn ngủ quả cầu Mặt Trăng in nổi 3D', 590000, 'home:lamp:#fff8e1'],
+    ['🪐', 'Đèn ngủ Sao Thổ bay lơ lửng từ tính', 1890000, 'home:lamp:#ffe0b2'],
+    ['📘', 'Sách cẩm nang ngắm sao & thần thoại các chòm sao', 260000, 'book:learn'],
+    ['🌊', 'Máy phát tiếng sóng biển & mưa rơi dễ ngủ', 890000, 'appl:speaker'],
+    ['🔭', 'Ống nhòm dã ngoại nhỏ gọn xem concert & ngắm cảnh', 1590000, 'toy:🔭'],
+  ]),
+});
+PLUS_LAYOUT.mall14 = [['bouquet', 0, 0, 0], ['plushie', 2, 0, 0], ['aromashop', 4, 0, 0], ['giftbox', 6, 0, 0], ['chocoshop', 0, 2, 1], ['nailart', 0, 4, 1],
+  ['clawmachine', 3, 3, 0], ['teddy', 5, 3, 0], ['vase', 7, 3, 3], ['checkout', 5, 6, 2], ['cartrack', 7, 7, 0], ['lift', 0, 7, 1]];
+PLUS_LAYOUT.mall15 = [['bridal', 0, 0, 0], ['suitshop', 2, 0, 0], ['coupleshop', 4, 0, 0], ['bagslux', 6, 0, 0], ['shoeshop', 0, 2, 1], ['tiarashop', 0, 4, 1],
+  ['fitting', 7, 2, 3], ['photostudio', 3, 3, 0], ['armchair', 5, 3, 0], ['checkout', 5, 6, 2], ['cartrack', 7, 7, 0], ['lift', 0, 7, 1]];
+PLUS_LAYOUT.mall16 = [['patisserie', 0, 0, 0], ['wagashi', 2, 0, 0], ['teahouse', 4, 0, 0], ['snackworld', 6, 0, 0], ['gelato', 0, 2, 1], ['homecafe', 0, 4, 1],
+  ['ktable', 3, 3, 0], ['chair', 3, 2, 0], ['chair', 4, 4, 2], ['vase', 7, 3, 3], ['checkout', 5, 6, 2], ['cartrack', 7, 7, 0], ['lift', 0, 7, 1]];
+PLUS_LAYOUT.mall17 = [['blindbox2', 0, 0, 0], ['artcraft', 2, 0, 0], ['boardgame', 4, 0, 0], ['retroshop', 6, 0, 0], ['collectshop', 0, 2, 1], ['stickershop', 0, 4, 1],
+  ['clawmachine', 3, 3, 0], ['figshelf', 5, 3, 0], ['checkout', 5, 6, 2], ['cartrack', 7, 7, 0], ['lift', 0, 7, 1]];
+PLUS_LAYOUT.mall18 = [['skyspa', 0, 0, 0], ['skybar', 2, 0, 0], ['skyplant', 4, 0, 0], ['outdoorchill', 6, 0, 0], ['telescopeshop', 0, 2, 1],
+  ['wishfountain', 3, 3, 0], ['telescope', 7, 2, 3], ['hammock', 0, 5, 1], ['flowerbed', 6, 4, 0], ['checkout', 5, 6, 2], ['cartrack', 7, 7, 0], ['lift', 0, 7, 1]];
