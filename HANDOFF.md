@@ -11,10 +11,12 @@ Phiên mới đọc file này trước. Nếu file và code nói khác nhau, tin
 
 ## App
 - Đây là PWA (web app cài lên điện thoại như app) cho một cặp đôi, viết bằng HTML/JS thuần, không có bước build. Repo `hiull/tomortle`, chạy trên **GitHub Pages**.
-- **Triển khai:**
-  - Commit rồi push thẳng lên `main`. Chủ app đã đồng ý cách này.
-  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v108`).
+- **Triển khai (kèm kiểm tra TRƯỚC và SAU mỗi lần push):**
+  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v114`).
   - Mỗi lần sửa `app.css`, tăng `?v=` của nó trong mọi trang `.html` và trong `sw.js` (hiện là `v=17`).
+  - **Trước khi push:** chạy `node tests/data.mjs` + bài thử Playwright trên máy chủ tại chỗ (`python -m http.server 8765`, mở với `?demo`).
+  - **Push:** Commit rồi `git push origin main` (chủ app đã đồng ý đẩy thẳng lên `main`).
+  - **BẮT BUỘC sau mỗi lần push:** chạy `node tests/verify-live.mjs [trang-vừa-sửa]` để chờ GitHub Pages lên đúng bản `CACHE` mới và kiểm tra trực tiếp trang thật `https://hiull.github.io/tomortle/` không có lỗi JS hay lỗi 404 trước khi báo xong. (Quy tắc này cũng đã gắn tự động trong `AGENTS.md`).
 - **Backend:** Supabase, project `yktkofupegtvrviynnjk`.
   - Bảng `shared_state(key, data jsonb, updated_by, updated_at)` có RLS (quy tắc quyền đọc/ghi) qua hàm `is_member()`.
   - Hàm `join_couple` chặn người thứ ba vào cặp.
@@ -109,3 +111,11 @@ Khối cuối `room.html` (tìm `Tết · 🎹`). Hook demo: `window.__plus3`. T
 - Mùa Tết: `drawSnow` đổi thành hoa đào/mai rơi + đèn đỏ vàng.
 - 🎹 Đồ `piano`: "Tự chơi đàn" (`openPiano`), 10 phím trắng + 7 đen, gửi `note` cho người ấy nghe, có bài mẫu.
 - 🐾 Thú cưng lớn theo tuổi (`since`) + điểm yêu: Bé con → Tuổi teen → Trưởng thành (`petStage`, vẽ to dần), lớn thì lưu kỷ niệm.
+
+## Cập nhật Quý 4/2026, Cầm điện thoại mới, Teleport/Follow & Mega Mall T13–T18 (12/2026)
+- **Điện thoại Q4/2026 & cầm máy trên tay (`room.html`, `market.js`):** thêm `iPhone Duo (Gập)`, `iPhone 18/Air`, `Galaxy S26 FE/Z Flip8 FE/A57`, `Xiaomi 18`, `OnePlus 16`, `Huawei Mate 90` series, `Honor Magic 9` series, `OPPO Find X10 Pro`, `Nothing Phone (4)`… Hàm `phoneStyle` + `drawPhoneHand` vẽ đúng dáng máy (gập đôi, gập ba, vỏ sò, camera tròn/thanh ngang, cục gạch, lấp lánh vàng) trên tay nhân vật và đổi khung `#phF[data-style]`; đổi máy trực tiếp trong `🎒` hoặc `⚙️ Cài đặt` (`#phSwapL`).
+- **Xem người ấy ở đâu & Teleport + Đi cùng nhau (`room.html`, `common.js`):** nút `#bFindPa` + bấm `#pchip` + nút trên app `🗺️ Đi đâu` cho phép bay thẳng sang phòng/trang của người ấy (`pageToUrl`, `teleportToPa`). Công tắc `🤝 Đi cùng nhau` (`localStorage follow-pa`) hiện toast 1 chạm `⚡ Đi theo` mỗi khi người ấy đổi phòng/tầng.
+- **Mega Mall T13–T18 (`mallplus.js`, `room.html`):**
+  - `mall13` (Công nghệ & Đời sống 2026), `mall14` (Hoa tươi · Gấu bông & Quà hẹn hò), `mall15` (Váy cưới · Đầm dạ hội & Đồ đôi + phụ kiện `crown`, `veil`, `bunny` vẽ trên đầu chibi), `mall16` (Phố bánh ngọt & Trà chiều thế giới), `mall17` (Sáng tạo · 4 bộ Blind Box mới `ocean`/`zodiac`/`cafe`/`garden` & Sưu tầm), `mall18` (Sky Lounge sân thượng & Ngắm sao).
+  - 3 máy tương tác mới: `clawmachine` (Máy gắp thú bông ở T14/T17, đi đôi tỉ lệ trúng 80%), `photostudio` (Bốt chụp ảnh đôi Hàn Quốc ở T15), `wishfountain` (Đài phun nước ước nguyện ở T18, lưu chung khoá `wishes`).
+  - Mỗi tầng TTTM có **4 NPC** (thêm `mascot` tặng bóng bay + voucher ngày, `influencer` chỉ quầy hot + chụp ké, `couple_npc`, `florist_npc`, `bridal_npc`, `pastry_npc` mời ăn thử bánh, `artist_npc`, `astro_npc` xem quẻ sao ngày) và 4 việc làm mới trong `JOBS`. Hook demo: `window.__mallExp`.
