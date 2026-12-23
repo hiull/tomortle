@@ -447,15 +447,17 @@ setTimeout(()=>window.__carDone(),9000)}catch(e){}})();
 <script type="module">
 import {carIconSvg,carTypeOf,carPngUrl} from './car.js';
 const DEMO=new URLSearchParams(location.search).has('demo');
-const KIND=({balcony:'balcony',market:'market',market2:'market2',market3:'market3',mall:'mall',mall2:'mall2',mall3:'mall3',mall4:'mall4',mall5:'mall5',mall6:'mall6',mall7:'mall7',mall8:'mall8',mall9:'mall9',mall10:'mall10',mall11:'mall11',mall12:'mall12',mall13:'mall13',mall14:'mall14',mall15:'mall15',mall16:'mall16',mall17:'mall17',mall18:'mall18',mall19:'mall19',mall20:'mall20',mall21:'mall21',mall22:'mall22',aqua:'aqua',aquajelly:'aquajelly',aquapenguin:'aquapenguin',aquacoral:'aquacoral',aquashow:'aquashow',gym:'gym',workshop:'workshop',garden:'garden',hobby:'hobby',kitchen:'kitchen',spa:'spa',living:'living',bath:'bath',office:'office',garage:'garage',resto:'resto',resto2:'resto2'})[new URLSearchParams(location.search).get('r')]||'room';const RK=KIND==='room'?'room':'room-'+KIND;const PAGE=RK;const UNLOCK=0; // ban công đã mở cho cả hai
+const KIND=({balcony:'balcony',market:'market',market2:'market2',market3:'market3',mall:'mall',mall2:'mall2',mall3:'mall3',mall4:'mall4',mall5:'mall5',mall6:'mall6',mall7:'mall7',mall8:'mall8',mall9:'mall9',mall10:'mall10',mall11:'mall11',mall12:'mall12',mall13:'mall13',mall14:'mall14',mall15:'mall15',mall16:'mall16',mall17:'mall17',mall18:'mall18',mall19:'mall19',mall20:'mall20',mall21:'mall21',mall22:'mall22',aqua:'aqua',aquajelly:'aquajelly',aquapenguin:'aquapenguin',aquacoral:'aquacoral',aquashow:'aquashow',safari:'safari',safaripanda:'safaripanda',safariflamingo:'safariflamingo',safarikoala:'safarikoala',safaricamp:'safaricamp',gym:'gym',workshop:'workshop',garden:'garden',hobby:'hobby',kitchen:'kitchen',spa:'spa',living:'living',bath:'bath',office:'office',garage:'garage',resto:'resto',resto2:'resto2'})[new URLSearchParams(location.search).get('r')]||'room';const RK=KIND==='room'?'room':'room-'+KIND;const PAGE=RK;const UNLOCK=0; // ban công đã mở cho cả hai
 // Nhà = các phòng có thanh tab chung; chuyển giữa chúng không hiện xe chạy
 const HOME_ROOMS=[['room','🛏️','Phòng ngủ'],['living','🛋️','Phòng khách'],['kitchen','🍳','Bếp'],['bath','🛁','Phòng tắm'],['office','📚','Làm việc'],['spa','🧴','Skincare'],['balcony','🌙','Ban công'],['garage','🚗','Gara'],['garden','🌷','Sân vườn'],['hobby','🎨','Sở thích']];
 const AQUA_ROOMS=[['aqua','🦈','Đại dương Cá Mập Voi'],['aquajelly','🪼','Cung điện Sứa'],['aquapenguin','🐧','Đảo Cánh Cụt'],['aquacoral','🪸','San Hô & Tàu Ngầm'],['aquashow','🐬','Sân khấu Cá Heo']];
-const IS_HOME=HOME_ROOMS.some(h=>h[0]===KIND),IS_AQUA=AQUA_ROOMS.some(a=>a[0]===KIND);
-const MAP_ROOMS=[...HOME_ROOMS.map(([k,e,n])=>[k,e+' '+n]),...AQUA_ROOMS.map(([k,e,n])=>[k,'🐋 Thủy cung · '+e+' '+n]),['market','🛒 Siêu thị'],['mall','🛍️ TTTM'],['mall6','📱 Cửa hàng điện thoại'],['mall7','🚗 Showroom ô tô'],['mall8','🧸 Sách · đồ chơi · thú cưng'],['mall9','🛋️ Nội thất · gia dụng'],['mall10','🍔 Khu ẩm thực · rạp phim'],['mall11','💎 Thể thao · trang sức · nhà thuốc'],['mall12','🏡 Tổ Ấm Home · nội thất & decor'],['mall13','✨ Công nghệ & Đời sống 2026'],['mall14','💐 Hoa tươi · Gấu bông & Quà hẹn hò'],['mall15','👰 Váy cưới · Đầm dạ hội & Đồ đôi'],['mall16','🥐 Phố bánh ngọt & Trà chiều thế giới'],['mall17','🎨 Sáng tạo · Blind Box mới & Sưu tầm'],['mall18','🌌 Sky Lounge sân thượng & Ngắm sao'],['mall19','🪼 Thuỷ Cung Đại Dương & Biển sâu'],['mall20','⛸️ Sân trượt băng & Làng Bắc Âu'],['mall21','🐾 Cà phê Thú Cưng & Hội Con Sen'],['mall22','🎡 Công viên Đu Quay & Lễ Đường Hoa'],['resto','🍽️ Nhà hàng'],['gym','🏋️ Phòng gym'],['workshop','🛠️ Phố Workshop'],['@arcade.html?g=drive','🚦 Sân tập lái'],['@arcade.html?g=runner','🛣️ Đường đua vô tận']];
+const SAFARI_ROOMS=[['safari','🚙','Thảo nguyên Jeep'],['safaripanda','🐼','Rừng Gấu Trúc Đỏ'],['safariflamingo','🦩','Đảo Hồng Hạc'],['safarikoala','🦘','Thung lũng Úc'],['safaricamp','⛺','Cắm trại Đêm Sao']];
+const IS_HOME=HOME_ROOMS.some(h=>h[0]===KIND),IS_AQUA=AQUA_ROOMS.some(a=>a[0]===KIND),IS_SAFARI=SAFARI_ROOMS.some(s=>s[0]===KIND);
+const MAP_ROOMS=[...HOME_ROOMS.map(([k,e,n])=>[k,e+' '+n]),...AQUA_ROOMS.map(([k,e,n])=>[k,'🐋 Thủy cung · '+e+' '+n]),...SAFARI_ROOMS.map(([k,e,n])=>[k,'🦁 Safari · '+e+' '+n]),['market','🛒 Siêu thị'],['mall','🛍️ TTTM'],['mall6','📱 Cửa hàng điện thoại'],['mall7','🚗 Showroom ô tô'],['mall8','🧸 Sách · đồ chơi · thú cưng'],['mall9','🛋️ Nội thất · gia dụng'],['mall10','🍔 Khu ẩm thực · rạp phim'],['mall11','💎 Thể thao · trang sức · nhà thuốc'],['mall12','🏡 Tổ Ấm Home · nội thất & decor'],['mall13','✨ Công nghệ & Đời sống 2026'],['mall14','💐 Hoa tươi · Gấu bông & Quà hẹn hò'],['mall15','👰 Váy cưới · Đầm dạ hội & Đồ đôi'],['mall16','🥐 Phố bánh ngọt & Trà chiều thế giới'],['mall17','🎨 Sáng tạo · Blind Box mới & Sưu tầm'],['mall18','🌌 Sky Lounge sân thượng & Ngắm sao'],['mall19','🪼 Thuỷ Cung Đại Dương & Biển sâu'],['mall20','⛸️ Sân trượt băng & Làng Bắc Âu'],['mall21','🐾 Cà phê Thú Cưng & Hội Con Sen'],['mall22','🎡 Công viên Đu Quay & Lễ Đường Hoa'],['resto','🍽️ Nhà hàng'],['gym','🏋️ Phòng gym'],['workshop','🛠️ Phố Workshop'],['@arcade.html?g=drive','🚦 Sân tập lái'],['@arcade.html?g=runner','🛣️ Đường đua vô tận']];
 const roomUrl=r=>'room.html'+(r&&r!=='room'?'?r='+r:'')+(DEMO?((r&&r!=='room')?'&':'?')+'demo':'');
 function homeKind(url){try{const u=new URL(url,location.href);if(!/(^|\/)room\.html$/.test(u.pathname))return null;const r=u.searchParams.get('r')||'room';return HOME_ROOMS.some(h=>h[0]===r)?r:null}catch(e){return null}}
 function aquaKind(url){try{const u=new URL(url,location.href);if(!/(^|\/)room\.html$/.test(u.pathname))return null;const r=u.searchParams.get('r')||'room';return AQUA_ROOMS.some(a=>a[0]===r)?r:null}catch(e){return null}}
+function safariKind(url){try{const u=new URL(url,location.href);if(!/(^|\/)room\.html$/.test(u.pathname))return null;const r=u.searchParams.get('r')||'room';return SAFARI_ROOMS.some(s=>s[0]===r)?r:null}catch(e){return null}}
 const C=DEMO?null:await import('./common.js');
 const IS_MK=KIND.startsWith('market')||KIND.startsWith('mall');const IS_MALL=KIND.startsWith('mall');const IS_RT=KIND.startsWith('resto');
 const MD=(IS_MK||KIND==='kitchen'||KIND==='spa'||IS_RT)?await import('./market.js'):null;
@@ -569,6 +571,17 @@ const CAT={
  touchpool:{n:'Hồ chạm Sao Biển & Mò Ngọc Trai',e:'🦪',w:3,d:2,h:22,c:'#4dd0e1'},
  minisub:{n:'Tàu ngầm Vàng thám hiểm vực sâu',e:'🚤',w:2,d:2,h:46,c:'#ffd54f'},
  dolphinpool:{n:'Hồ biểu diễn Cá Heo & Tiên Cá',e:'🐬',w:3,d:2,h:26,c:'#26c6da'},
+ jeepcar:{n:'Xe Jeep Safari thám hiểm',e:'🚙',w:2,d:2,h:44,c:'#689f38'},
+ giraffedeck:{n:'Đài gỗ cho Hươu cao cổ ăn lá',e:'🦒',w:2,d:1,h:48,c:'#d7a86e'},
+ safariboard:{n:'Bảng Sổ Tay 15 Loài Hoang Dã',e:'🦁',w:1,d:1,h:48,c:'#8d6e63'},
+ bamboogrove:{n:'Vườn tre ôm Gấu Trúc',e:'🐼',w:3,d:2,h:56,c:'#66bb6a'},
+ redpandatree:{n:'Cầu gỗ Gấu Trúc Đỏ',e:'🦊',w:2,d:1,h:46,c:'#d84315'},
+ flamingolake:{n:'Đầm Hồng Hạc Trái Tim',e:'🦩',w:3,d:2,h:20,c:'#f48fb1'},
+ swanboat:{n:'Thuyền Thiên Nga Đôi',e:'🦢',w:2,d:2,h:34,c:'#ffffff'},
+ koalatree:{n:'Cây Bạch Đàn Koala',e:'🐨',w:2,d:2,h:64,c:'#81c784'},
+ kangaroodeck:{n:'Trạm Chuột Túi & Kho báu Úc',e:'🦘',w:2,d:2,h:30,c:'#d4a373'},
+ glamptent:{n:'Lều Glamping Đêm Sao',e:'⛺',w:2,d:2,h:62,c:'#fff3e0',lie:[[.3,.65],[.7,.65]]},
+ campfire:{n:'Lửa Trại nướng Kẹo Dẻo',e:'🔥',w:2,d:2,h:28,c:'#ff7043'},
  treadmill:{n:'Máy chạy bộ',e:'🏃',w:1,d:2,h:40,c:'#37474f'},
  dumbbell:{n:'Giá tạ tay',e:'🏋️',w:2,d:1,h:34,c:'#455a64'},
  benchpress:{n:'Ghế đẩy tạ',e:'💪',w:2,d:1,h:30,c:'#263238'},
@@ -662,9 +675,21 @@ function defAqua(k=KIND){
   items:cfg.it.map(([t,x,y,r,col])=>({id:nid(),t,x,y,r,c:col||CAT[t].c})),
   walls:[{id:nid(),t:'door',w:'B',p:6}],pet:null,plant:{w:0,at:0,by:null}}
 }
+function defSafari(k=KIND){
+ const cfg={
+  safari:{wc:'#f4b961',fc:'#c8b06b',fp:'grass',it:[['jeepcar',1,1,0],['giraffedeck',4,0,0],['safariboard',7,0,0],['bench',2,5,0],['bench',5,5,0]]},
+  safaripanda:{wc:'#66a86a',fc:'#8bc34a',fp:'grass',it:[['bamboogrove',1,0,0],['redpandatree',5,1,0],['bench',2,5,0],['safariboard',7,0,0]]},
+  safariflamingo:{wc:'#f8b6c8',fc:'#a5d6a7',fp:'grass',it:[['flamingolake',1,0,0],['swanboat',5,1,0],['bench',2,5,0],['safariboard',7,0,0]]},
+  safarikoala:{wc:'#e29568',fc:'#d4a373',fp:'grass',it:[['koalatree',1,0,0],['kangaroodeck',4,1,0],['bench',2,5,0],['safariboard',7,0,0]]},
+  safaricamp:{wc:'#161b40',fc:'#35523b',fp:'grass',it:[['glamptent',1,0,0],['campfire',3,3,0],['telescope',6,0,0],['bench',3,5,2],['bench',5,3,3],['safariboard',7,0,0]]}
+ }[k]||{wc:'#f4b961',fc:'#c8b06b',fp:'grass',it:[]};
+ return{v:1,mv:2,kind:k,wall:{c:cfg.wc,p:'safari'},floor:{c:cfg.fc,p:cfg.fp},light:true,music:true,rain:false,
+  items:cfg.it.map(([t,x,y,r,col])=>({id:nid(),t,x,y,r,c:col||CAT[t].c})),
+  walls:[{id:nid(),t:'door',w:'B',p:6}],pet:null,plant:{w:0,at:0,by:null}}
+}
 const UK=id=>'room-u-'+id;
 let [R,UM,UP]=await Promise.all([loadS(RK,null),loadS(UK(ME),{}),loadS(UK(PA),{})]);
-if(!R||!R.items||((IS_MK&&(R.mv|0)<(KIND==='mall7'?8:KIND==='mall6'?6:5))||(IS_RT&&(R.mv|0)<(KIND==='resto'?5:4))||(IS_AQUA&&(R.mv|0)<2)))R=IS_AQUA?defAqua():KIND==='balcony'?defBalcony():IS_MK?defMarket():IS_RT?defResto():KIND==='kitchen'?defKitchen():KIND==='spa'?defSpa():KIND==='living'?defLiving():KIND==='bath'?defBath():KIND==='office'?defOffice():KIND==='garage'?defGarage():KIND==='gym'?defGym():KIND==='workshop'?defWorkshop():KIND==='garden'?defGarden():KIND==='hobby'?defHobby():defRoom();R.kind=KIND;
+if(!R||!R.items||((IS_MK&&(R.mv|0)<(KIND==='mall7'?8:KIND==='mall6'?6:5))||(IS_RT&&(R.mv|0)<(KIND==='resto'?5:4))||(IS_AQUA&&(R.mv|0)<2)||(IS_SAFARI&&(R.mv|0)<2)))R=IS_SAFARI?defSafari():IS_AQUA?defAqua():KIND==='balcony'?defBalcony():IS_MK?defMarket():IS_RT?defResto():KIND==='kitchen'?defKitchen():KIND==='spa'?defSpa():KIND==='living'?defLiving():KIND==='bath'?defBath():KIND==='office'?defOffice():KIND==='garage'?defGarage():KIND==='gym'?defGym():KIND==='workshop'?defWorkshop():KIND==='garden'?defGarden():KIND==='hobby'?defHobby():defRoom();R.kind=KIND;
 R.items=R.items.filter(i=>CAT[i.t]);
 UM=UM||{};UP=UP||{};if(!UM.av){const bk=lsGet('roomU-'+ME,null);if(bk&&bk.av)UM=bk}
 
@@ -902,6 +927,7 @@ function drawWall(w){
  g.save();g.transform(...wallM(w));g.beginPath();g.rect(0,0,LA,WH);g.clip();
  if(R.kind==='balcony'&&w==='A'){drawSkyRail();g.restore();return}
  if(IS_AQUA){drawAquaWall(w);g.restore();return}
+ if(IS_SAFARI){drawSafariWall(w);g.restore();return}
  g.fillStyle=base;g.fillRect(0,0,LA,WH);
  const p=R.wall.p,acc='rgba(255,255,255,.7)',dk=shade(R.wall.c,-.18);
  if(p==='polka'){g.fillStyle=acc;for(let y=12,r=0;y<WH;y+=20,r++)for(let x=(r%2)*11+6;x<LA;x+=22){g.beginPath();g.arc(x,y,3.2,0,7);g.fill()}}
@@ -996,6 +1022,52 @@ function drawAquaWall(w){
  g.strokeStyle='rgba(120,210,245,.32)';g.lineWidth=2.5;for(let x=0;x<=LA;x+=LA/4){g.beginPath();g.moveTo(x,0);g.lineTo(x,WH);g.stroke()}
  g.fillStyle='#061a2e';g.fillRect(0,WH-14,LA,14);g.fillStyle='#4dd0e1';g.fillRect(0,WH-15,LA,1.8);g.fillRect(0,0,LA,5);
 }
+// Cảnh quan ngoài trời 5 khu Sở Thú Safari & Cắm Trại Đêm Sao
+function drawSafariWall(w){
+ const t=NOW/1000,k=R.kind,off=w==='A'?0:113,gr=g.createLinearGradient(0,0,0,WH);
+ if(k==='safaricamp'){gr.addColorStop(0,'#090d26');gr.addColorStop(.55,'#1b2354');gr.addColorStop(1,'#2d2a5c')}
+ else if(k==='safaripanda'){gr.addColorStop(0,'#9be3b4');gr.addColorStop(.6,'#c8f2d4');gr.addColorStop(1,'#7ec482')}
+ else if(k==='safariflamingo'){gr.addColorStop(0,'#ffafcc');gr.addColorStop(.55,'#ffd6e5');gr.addColorStop(1,'#90e0ef')}
+ else if(k==='safarikoala'){gr.addColorStop(0,'#ffbe76');gr.addColorStop(.6,'#f6e58d');gr.addColorStop(1,'#e09f6d')}
+ else{gr.addColorStop(0,'#ff9f43');gr.addColorStop(.52,'#feca57');gr.addColorStop(1,'#d4a373')}
+ g.fillStyle=gr;g.fillRect(0,0,LA,WH);
+ if(k==='safaricamp'){
+  // Đêm sao lấp lánh + sao băng bay ngang + dãy núi & rừng thông
+  const r2=rnd(31+(w==='A'?0:17));
+  for(let i=0;i<75;i++){g.globalAlpha=.3+.7*Math.abs(Math.sin(t*1.8+i));g.fillStyle=i%7===0?'#ffe082':'#fff';g.fillRect(r2()*LA,r2()*(WH-55),1.6,1.6)}
+  g.globalAlpha=1;circ(LA*.75,28,12,'#fff6d5');circ(LA*.75+4.5,25,10.5,'#090d26');
+  // Sao băng định kỳ hoặc khi bấm ngắm mưa sao băng
+  const boost=NOW<(window.__meteorT||0)?4:1;
+  for(let m=0;m<boost;m++){
+   const cyc=(t*.45+m*.27+(w==='A'?0:.5))%2.4;
+   if(cyc<1){const sx=LA*(.15+((m*37+off)%60)/100)+cyc*75,sy=12+m*14+cyc*32;g.strokeStyle=`rgba(255,250,210,${1-cyc})`;g.lineWidth=1.8;g.beginPath();g.moveTo(sx,sy);g.lineTo(sx-22,sy-9);g.stroke();circ(sx,sy,2,'#fffbe6')}
+  }
+  g.fillStyle='#131a3a';g.beginPath();g.moveTo(0,WH-24);g.lineTo(50,WH-68);g.lineTo(115,WH-40);g.lineTo(185,WH-76);g.lineTo(LA,WH-35);g.lineTo(LA,WH);g.lineTo(0,WH);g.closePath();g.fill();
+  g.fillStyle='#0d2b22';for(let x=8;x<LA;x+=20){const h=24+(x*7)%18;g.beginPath();g.moveTo(x,WH-14);g.lineTo(x+9,WH-14-h);g.lineTo(x+18,WH-14);g.closePath();g.fill()}
+ }else if(k==='safaripanda'){
+  // Rừng tre xanh đung đưa trong sương sớm
+  for(let x=10;x<LA;x+=18){const sw=Math.sin(t*1.3+x)*3;g.strokeStyle=x%36===10?'#2e7d32':'#43a047';g.lineWidth=4;g.beginPath();g.moveTo(x,WH);g.quadraticCurveTo(x+sw,WH/2,x+sw*1.5,8);g.stroke();g.strokeStyle='#a5d6a7';g.lineWidth=1;for(let y=28;y<WH;y+=24){g.beginPath();g.moveTo(x-2+sw*.5,y);g.lineTo(x+2+sw*.5,y);g.stroke()}}
+  g.fillStyle='rgba(255,255,255,.22)';g.fillRect(0,WH-42,LA,22);
+ }else if(k==='safariflamingo'){
+  // Mây hồng + mặt nước lấp lánh + đàn hồng hạc xa
+  circ(LA*.78,34,16,'#fff3b0');
+  g.fillStyle='rgba(100,210,245,.5)';g.fillRect(0,WH-44,LA,44);
+  for(let i=0;i<5;i++){const fx=22+i*52+Math.sin(t+i)*3;emj('🦩',fx,WH-34,16)}
+ }else if(k==='safarikoala'){
+  // Đồi đỏ Úc + cây bạch đàn
+  circ(LA*.25,32,16,'#fff59d');
+  g.fillStyle='#d35400';g.beginPath();g.moveTo(0,WH-26);g.quadraticCurveTo(LA*.35,WH-74,LA*.7,WH-36);g.quadraticCurveTo(LA*.88,WH-58,LA,WH-30);g.lineTo(LA,WH);g.lineTo(0,WH);g.closePath();g.fill();
+  for(let x=26;x<LA;x+=70){g.fillStyle='#6d4c41';g.fillRect(x,WH-62,6,48);circ(x+3,WH-68,18,'#66bb6a')}
+ }else{
+  // Thảo nguyên châu Phi: mặt trời lớn + cây bao báp + đàn ngựa vằn & sư tử
+  circ(LA*.5,44,24,'rgba(255,245,180,.88)');
+  g.fillStyle='#b8864b';g.beginPath();g.moveTo(0,WH-28);g.quadraticCurveTo(LA*.5,WH-56,LA,WH-28);g.lineTo(LA,WH);g.lineTo(0,WH);g.closePath();g.fill();
+  for(const tx of[38,170]){g.fillStyle='#5d4037';g.fillRect(tx,WH-64,9,42);ell(tx+4,WH-68,26,10,'#386641')}
+  const zx=((t*12+off)%(LA+40))-20;emj('🦓',zx,WH-24,16);emj('🦁',LA-44,WH-24,16);
+ }
+ // Hàng rào gỗ Safari thân thiện
+ g.fillStyle='#795548';g.fillRect(0,WH-14,LA,4);g.fillRect(0,WH-6,LA,4);for(let x=6;x<LA;x+=24)g.fillRect(x,WH-20,4,20);
+}
 function drawFloor(){
  const F=R.floor,c=F.c;
  // slab sides
@@ -1022,7 +1094,7 @@ function drawFloor(){
 // tường + sàn không đổi giữa các khung hình → vẽ sẵn một lần rồi dùng lại (trừ ban công có trời động & lúc mưa)
 const SHELL={c:null,k:''};
 function drawShell(){
- if(R.kind==='balcony'||IS_AQUA||raining()){drawShellBase();for(const wi of R.walls)drawWallItem(wi);return}
+ if(R.kind==='balcony'||IS_AQUA||IS_SAFARI||raining()){drawShellBase();for(const wi of R.walls)drawWallItem(wi);return}
  const k=JSON.stringify([R.wall,R.floor,R.kind,DPR,cv.width,cv.height]);
  if(SHELL.k!==k){if(!SHELL.c)SHELL.c=document.createElement('canvas');SHELL.c.width=cv.width;SHELL.c.height=cv.height;const old=g;g=SHELL.c.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);drawShellBase();g=old;SHELL.k=k}
  g.drawImage(SHELL.c,0,0,W,H);for(const wi of R.walls)drawWallItem(wi);
@@ -1143,6 +1215,17 @@ function drawItem(it){
  case'touchpool':{parts(it,[[0,1,0,1,0,14,'#e0c48c'],[.07,.93,.07,.93,14,4,c]]);for(const[a,b,e]of[[.25,.35,'⭐'],[.52,.6,'🦪'],[.76,.4,'🐚'],[.4,.3,'🦀']]){const q=lp3(it,a,b,19);emj(e,q[0],q[1],12)}break}
  case'minisub':{parts(it,[[.1,.9,.15,.85,0,8,'#37474f'],[.08,.92,.12,.88,8,28,c],[.32,.68,.3,.7,36,10,shade(c,-.12)]]);const w1=lp3(it,.5,.9,22),top=lp3(it,.5,.5,49);circ(w1[0],w1[1],7,'#81d4fa','#263238',2);emj('🚤',top[0],top[1],14);break}
  case'dolphinpool':{parts(it,[[0,1,0,1,0,14,'#e1f5fe'],[.05,.95,.05,.95,14,4,c]]);const hp=lp3(it,.5,.5,36),ph=(t*.9)%1,dp=lp3(it,.2+ph*.6,.5,18+Math.sin(ph*Math.PI)*24);circ(hp[0],hp[1],11,null,'#ff4081',2.2);emj('🐬',dp[0],dp[1],15);break}
+ case'jeepcar':{parts(it,[[.08,.92,.14,.86,0,8,'#263238'],[.06,.94,.12,.88,8,20,c],[.18,.82,.22,.78,28,14,'rgba(225,245,254,.55)']]);const q=lp3(it,.5,.5,46);emj('🚙',q[0],q[1],18);break}
+ case'giraffedeck':{parts(it,[[0,1,.1,.9,0,28,c],[0,1,.06,.94,28,4,'#a1887f']]);const a=lp3(it,.3,.5,36),b=lp3(it,.72,.5,44+Math.sin(t*2)*2);emj('🌿',a[0],a[1],14);emj('🦒',b[0],b[1],20);break}
+ case'safariboard':{parts(it,[[.38,.62,.38,.62,0,28,'#5d4037'],[.1,.9,.2,.8,28,18,c]]);const q=lp3(it,.5,.5,38);emj('🦁',q[0],q[1],13);break}
+ case'bamboogrove':{parts(it,[[0,1,0,1,0,8,'#558b2f'],[.08,.92,.08,.92,8,4,'#8bc34a']]);for(const[a,b]of[[.18,.25],[.45,.2],[.78,.28],[.82,.65]]){const p=lp3(it,a,b,12);g.strokeStyle='#2e7d32';g.lineWidth=4;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[0]+Math.sin(t*1.5+a*5)*2,p[1]-40);g.stroke()}const pm=lp3(it,.45,.6,20);emj('🐼',pm[0],pm[1],18);emj('🎋',pm[0]+14,pm[1]-6,13);break}
+ case'redpandatree':{parts(it,[[.1,.24,.4,.6,0,34,'#6d4c41'],[.76,.9,.4,.6,0,34,'#6d4c41'],[.06,.94,.32,.68,34,6,'#a1887f']]);const rp=lp3(it,.5+Math.sin(t*1.6)*.22,.5,46);emj('🦊',rp[0],rp[1],16);emj('🍎',lp3(it,.2,.5,43)[0],lp3(it,.2,.5,43)[1],10);break}
+ case'flamingolake':{parts(it,[[0,1,0,1,0,6,'#c5e1a5'],[.06,.94,.06,.94,6,3,'#81d4fa']]);const f1=lp3(it,.34,.5,18),f2=lp3(it,.66,.5,18),ht=lp3(it,.5,.5,28);emj('🦩',f1[0],f1[1],16);emj('🦩',f2[0],f2[1],16);heart(ht[0],ht[1]+Math.sin(t*2.4)*2,6,'#ff4081');break}
+ case'swanboat':{parts(it,[[0,1,0,1,0,5,'#4fc3f7'],[.16,.84,.18,.82,5,16,'#ffffff']]);const sb=lp3(it,.5,.5,24+Math.sin(t*2)*2);emj('🦢',sb[0],sb[1],20);break}
+ case'koalatree':{parts(it,[[.38,.62,.38,.62,0,42,'#795548'],[.12,.88,.12,.88,42,16,c]]);const kl=lp3(it,.52,.45,38);emj('🐨',kl[0],kl[1],17);break}
+ case'kangaroodeck':{parts(it,[[0,1,0,1,0,8,'#e0a96d'],[.1,.9,.1,.9,8,3,'#c68b59']]);const k1=lp3(it,.35,.5,18+Math.abs(Math.sin(t*3))*5),k2=lp3(it,.7,.55,16);emj('🦘',k1[0],k1[1],17);emj('🥕',k2[0],k2[1],12);break}
+ case'glamptent':{const b=lp3(it,.5,.5,0),pk=lp3(it,.5,.5,62),bl=lp3(it,.05,.95,0),br=lp3(it,.95,.95,0),tl=lp3(it,.05,.05,0),tr=lp3(it,.95,.05,0);poly([tl,tr,pk],shade(c,-.08));poly([bl,tl,pk],shade(c,-.16));poly([br,tr,pk],c);poly([bl,br,pk],shade(c,.06));const op=lp3(it,.5,.9,16);ell(op[0],op[1],12,15,'#26203d');circ(pk[0],pk[1]-2,3,'#ffe082');break}
+ case'campfire':{parts(it,[[.18,.82,.18,.82,0,6,'#6d4c41']]);const fm=lp3(it,.5,.5,10);for(let k2=0;k2<4;k2++){const a=k2*1.57;circ(fm[0]+Math.cos(a)*14,fm[1]+Math.sin(a)*7,4,'#78909c')}for(let k2=0;k2<3;k2++){g.save();g.globalAlpha=.8+.2*Math.sin(t*9+k2*2);ell(fm[0]-5+k2*5,fm[1]-10-Math.sin(t*7+k2)*3,5,11+Math.sin(t*6+k2)*3,k2===1?'#ffeb3b':'#ff5722');g.restore()}circ(fm[0],fm[1]-10,28,'rgba(255,160,60,.18)');break}
  case'treadmill':{parts(it,[[.1,.9,.05,1,0,5,'#263238'],[.18,.82,.15,.98,5,1,'#455a64'],[.1,.9,0,.12,0,38,c]]);const q=lp3(it,.5,.06,40);rr(q[0]-9,q[1]-6,18,7,2,'#81d4fa');break}
  case'dumbbell':{parts(it,[[0,1,.2,.8,0,26,c],[0,1,.15,.85,26,3,'#90a4ae']]);for(let k=0;k<4;k++){const q=lp3(it,.14+k*.24,.5,31);circ(q[0]-4,q[1]-2,3.6,'#212121');circ(q[0]+4,q[1]-2,3.6,'#212121');g.fillStyle='#b0bec5';g.fillRect(q[0]-4,q[1]-3,8,2)}break}
  case'benchpress':{parts(it,[[.1,.9,.35,.65,0,14,'#37474f'],[.1,.9,.32,.68,14,5,c],[.02,.08,.4,.6,0,40,'#90a4ae'],[.92,.98,.4,.6,0,40,'#90a4ae']]);const a=lp3(it,0,.5,40),b=lp3(it,1,.5,40);g.strokeStyle='#cfd8dc';g.lineWidth=3;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();circ(a[0],a[1],7,'#212121');circ(b[0],b[1],7,'#212121');break}
@@ -1452,7 +1535,7 @@ function offlineSpot(){const bed=R.items.find(i=>i.t==='bed');if(bed){const k=(m
  const s=R.items.find(i=>CAT[i.t].sit);if(s)return{seat:{id:s.id,k:0,kind:'sit'}};const p=UP.pos&&!BM[Math.floor(UP.pos.x)]?.[Math.floor(UP.pos.y)]?UP.pos:{x:5.5,y:5.5};return{x:p.x,y:p.y}}
 /* người ấy đang mở app (trang khác) → nhân vật tự đi lại, làm việc linh tinh thay vì ngủ */
 const busyPa=()=>!livePa()&&(DEMO?false:!!ctx.partnerOnline);
-const PG={home:'đang ở trang Nhà 🏠',booth:'đang chụp photobooth 📸',watch:'đang xem phim 🎬',call:'đang gọi video 📹',letters:'đang viết thư 💌',draw:'đang vẽ 🎨',games:'đang chơi game 🎮',study:'đang học bài 📚',album:'đang xem album 🗂️',calendar:'đang xem lịch 📅',daily:'đang trả lời câu hỏi 💭',fridge:'đang dán note 📝',gifts:'đang chọn quà 🎁',voice:'đang thu lời chào 🎙️',map:'đang xem bản đồ 🗺️',walk:'đang dạo phố 🚶',bucket:'đang xem bucket list ✅',fund:'đang xem quỹ gặp nhau 💰',heart:'đang đo nhịp tim 💓',recap:'đang xem tổng kết 📊',backup:'đang sao lưu 💾','room-balcony':'đang ở ban công 🌙','room-market':'đang đi siêu thị · tầng 1 🛒','room-market2':'đang đi siêu thị · tầng 2 🛒','room-market3':'đang đi siêu thị · tầng 3 🛒','room-mall':'đang dạo TTTM · mỹ phẩm cao cấp 💄','room-mall2':'đang dạo TTTM · mỹ phẩm 💋','room-mall3':'đang dạo TTTM · thời trang 👗','room-mall4':'đang dạo TTTM · mỹ phẩm Hàn Nhật 🍓','room-mall5':'đang dạo TTTM · mỹ phẩm Âu Mỹ 💅','room-resto':'đang ở nhà hàng 🍽️','room-resto2':'đang ở phòng riêng nhà hàng 🕯️','room-kitchen':'đang nấu ăn 🍳','room-living':'đang ở phòng khách 🛋️','room-bath':'đang tắm bồn 🛁','room-office':'đang ở phòng làm việc 📚','room-garage':'đang ở gara 🚗','room-spa':'đang làm skincare 🧴','room-mall6':'đang dạo TTTM · điện thoại & công nghệ 📱','room-mall7':'đang ngắm xe ở showroom 🚗','room-mall8':'đang dạo nhà sách & đồ chơi 🧸','room-mall9':'đang ngắm nội thất 🛋️','room-mall10':'đang ăn ở khu ẩm thực 🍔','room-mall11':'đang dạo đồ thể thao & trang sức 💎','room-gym':'đang tập gym 🏋️','room-mall12':'đang chọn đồ nội thất 🏡','room-mall13':'đang dạo phố công nghệ & đời sống ✨','room-mall14':'đang chọn hoa tươi & gấu bông 💐','room-mall15':'đang thử váy dạ hội & đồ đôi 👰','room-mall16':'đang ăn bánh ngọt & uống trà chiều 🥐','room-mall17':'đang mở blind box & góc sáng tạo 🎨','room-mall18':'đang ngắm sao ở Sky Lounge sân thượng 🌌','room-mall19':'đang dạo Thuỷ Cung đại dương 🪼','room-mall20':'đang trượt băng ở làng Bắc Âu ⛸️','room-mall21':'đang chơi ở Cà phê Thú Cưng 🐾','room-mall22':'đang ở Công viên Đu Quay & Lễ Đường 🎡','room-aqua':'đang ngắm Cá Mập Voi ở Đại Thủy Cung 🦈','room-aquajelly':'đang ở Cung điện Sứa phát sáng 🪼','room-aquapenguin':'đang chơi ở Đảo băng Cánh Cụt 🐧','room-aquacoral':'đang lặn Tàu Ngầm & mò Ngọc Trai 🪸','room-aquashow':'đang xem Show Cá Heo nhảy vòng 🐬','room-garden':'đang ở sân vườn 🌷','room-hobby':'đang ở phòng sở thích 🎨','room-workshop':'đang học workshop 🛠️',arcade:'đang ở Góc chơi 🕹️',room:'đang ở phòng ngủ 🛏️'};
+const PG={home:'đang ở trang Nhà 🏠',booth:'đang chụp photobooth 📸',watch:'đang xem phim 🎬',call:'đang gọi video 📹',letters:'đang viết thư 💌',draw:'đang vẽ 🎨',games:'đang chơi game 🎮',study:'đang học bài 📚',album:'đang xem album 🗂️',calendar:'đang xem lịch 📅',daily:'đang trả lời câu hỏi 💭',fridge:'đang dán note 📝',gifts:'đang chọn quà 🎁',voice:'đang thu lời chào 🎙️',map:'đang xem bản đồ 🗺️',walk:'đang dạo phố 🚶',bucket:'đang xem bucket list ✅',fund:'đang xem quỹ gặp nhau 💰',heart:'đang đo nhịp tim 💓',recap:'đang xem tổng kết 📊',backup:'đang sao lưu 💾','room-balcony':'đang ở ban công 🌙','room-market':'đang đi siêu thị · tầng 1 🛒','room-market2':'đang đi siêu thị · tầng 2 🛒','room-market3':'đang đi siêu thị · tầng 3 🛒','room-mall':'đang dạo TTTM · mỹ phẩm cao cấp 💄','room-mall2':'đang dạo TTTM · mỹ phẩm 💋','room-mall3':'đang dạo TTTM · thời trang 👗','room-mall4':'đang dạo TTTM · mỹ phẩm Hàn Nhật 🍓','room-mall5':'đang dạo TTTM · mỹ phẩm Âu Mỹ 💅','room-resto':'đang ở nhà hàng 🍽️','room-resto2':'đang ở phòng riêng nhà hàng 🕯️','room-kitchen':'đang nấu ăn 🍳','room-living':'đang ở phòng khách 🛋️','room-bath':'đang tắm bồn 🛁','room-office':'đang ở phòng làm việc 📚','room-garage':'đang ở gara 🚗','room-spa':'đang làm skincare 🧴','room-mall6':'đang dạo TTTM · điện thoại & công nghệ 📱','room-mall7':'đang ngắm xe ở showroom 🚗','room-mall8':'đang dạo nhà sách & đồ chơi 🧸','room-mall9':'đang ngắm nội thất 🛋️','room-mall10':'đang ăn ở khu ẩm thực 🍔','room-mall11':'đang dạo đồ thể thao & trang sức 💎','room-gym':'đang tập gym 🏋️','room-mall12':'đang chọn đồ nội thất 🏡','room-mall13':'đang dạo phố công nghệ & đời sống ✨','room-mall14':'đang chọn hoa tươi & gấu bông 💐','room-mall15':'đang thử váy dạ hội & đồ đôi 👰','room-mall16':'đang ăn bánh ngọt & uống trà chiều 🥐','room-mall17':'đang mở blind box & góc sáng tạo 🎨','room-mall18':'đang ngắm sao ở Sky Lounge sân thượng 🌌','room-mall19':'đang dạo Thuỷ Cung đại dương 🪼','room-mall20':'đang trượt băng ở làng Bắc Âu ⛸️','room-mall21':'đang chơi ở Cà phê Thú Cưng 🐾','room-mall22':'đang ở Công viên Đu Quay & Lễ Đường 🎡','room-aqua':'đang ngắm Cá Mập Voi ở Đại Thủy Cung 🦈','room-aquajelly':'đang ở Cung điện Sứa phát sáng 🪼','room-aquapenguin':'đang chơi ở Đảo băng Cánh Cụt 🐧','room-aquacoral':'đang lặn Tàu Ngầm & mò Ngọc Trai 🪸','room-aquashow':'đang xem Show Cá Heo nhảy vòng 🐬','room-safari':'đang đi xe Jeep ở Sở Thú Safari 🦁','room-safaripanda':'đang ôm Gấu Trúc Đỏ ở Rừng Tre 🐼','room-safariflamingo':'đang ngắm Đảo Hồng Hạc & Capybara 🦩','room-safarikoala':'đang chơi ở Thung Lũng Koala & Chuột Túi 🦘','room-safaricamp':'đang nướng kẹo dẻo ngắm sao băng ở Đêm Glamping ⛺','room-garden':'đang ở sân vườn 🌷','room-hobby':'đang ở phòng sở thích 🎨','room-workshop':'đang học workshop 🛠️',arcade:'đang ở Góc chơi 🕹️',room:'đang ở phòng ngủ 🛏️'};
 const paDoing=()=>PG[ctx.partnerPage]||'đang dùng app ✨';
 const FEAT_PAGES=new Set(['booth','watch','call','letters','draw','games','study','album','calendar','daily','fridge','gifts','voice','map','walk','bucket','fund','heart','recap','backup','arcade']);
 function pageToUrl(p){if(!p)return null;if(p==='room')return roomUrl('room');if(p.startsWith('room-'))return roomUrl(p.slice(5));if(p==='home')return'./';if(FEAT_PAGES.has(p))return p+'.html'+(DEMO?'?demo':'');return null}
@@ -1476,7 +1559,7 @@ $('#bFindPa')&&($('#bFindPa').onclick=openFindPa);
 {const pc=$('#pchip');if(pc){pc.style.cursor='pointer';pc.onclick=openFindPa}}
 syncFindPa();
 const GYM_ITEMS=['treadmill','dumbbell','benchpress','punchbag','gymbike','yogamat','watercool'];
-const USE_EMO={glassfloor:'🦈',feeddeck:'🐟',aquaboard:'📘',jellypillar:'🪼',penguinpool:'🐧',touchpool:'🦪',minisub:'🚤',dolphinpool:'🐬',aquatunnel:'🦈',icerink:'⛸️',petplayground:'🐾',ferriswheel:'🎡',weddingarch:'💒',clawmachine:'🧸',photostudio:'📸',wishfountain:'⛲',wstation:'🛠️',figshelf:'🧸',armchair:'🪑',beanbag:'😌',sidetable:'🕯️',fireplace:'🔥',hammock:'😴',monstera:'💧',cactus:'🌵',xmastree:'🎄',aquarium:'🐠',cattree:'🐈',grandclock:'🕰️',treadmill:'🏃',dumbbell:'🏋️',benchpress:'💪',punchbag:'🥊',gymbike:'🚴',yogamat:'🧘',watercool:'🚰',gamezone:'🕹️',cinema:'🍿',tv:'📺',desk:'📚',shelf:'📖',fridge:'🧃',plant:'💧',easel:'🎨',record:'🎵',teddy:'🧸',petbed:'🍖',vase:'🌸',camera:'📸',phone:'📱',mailbox:'💌',radio:'🎙️',gift:'🎁',wardrobe:'👗',gametable:'🎲',telescope:'🔭',flowerbed:'🌷',grill:'🍢',lamp:'💡',produce:'🍎',snacks:'🍪',drinks:'🥤',bakery:'🥐',checkout:'🧾',cartrack:'🛒',stove:'🍳',counter:'🫧',ktable:'🍽️',lift:'🛗',sample:'😋',promo:'🔥'};
+const USE_EMO={jeepcar:'🚙',giraffedeck:'🦒',safariboard:'🦁',bamboogrove:'🐼',redpandatree:'🦊',flamingolake:'🦩',swanboat:'🦢',koalatree:'🐨',kangaroodeck:'🦘',glamptent:'⛺',campfire:'🔥',glassfloor:'🦈',feeddeck:'🐟',aquaboard:'📘',jellypillar:'🪼',penguinpool:'🐧',touchpool:'🦪',minisub:'🚤',dolphinpool:'🐬',aquatunnel:'🦈',icerink:'⛸️',petplayground:'🐾',ferriswheel:'🎡',weddingarch:'💒',clawmachine:'🧸',photostudio:'📸',wishfountain:'⛲',wstation:'🛠️',figshelf:'🧸',armchair:'🪑',beanbag:'😌',sidetable:'🕯️',fireplace:'🔥',hammock:'😴',monstera:'💧',cactus:'🌵',xmastree:'🎄',aquarium:'🐠',cattree:'🐈',grandclock:'🕰️',treadmill:'🏃',dumbbell:'🏋️',benchpress:'💪',punchbag:'🥊',gymbike:'🚴',yogamat:'🧘',watercool:'🚰',gamezone:'🕹️',cinema:'🍿',tv:'📺',desk:'📚',shelf:'📖',fridge:'🧃',plant:'💧',easel:'🎨',record:'🎵',teddy:'🧸',petbed:'🍖',vase:'🌸',camera:'📸',phone:'📱',mailbox:'💌',radio:'🎙️',gift:'🎁',wardrobe:'👗',gametable:'🎲',telescope:'🔭',flowerbed:'🌷',grill:'🍢',lamp:'💡',produce:'🍎',snacks:'🍪',drinks:'🥤',bakery:'🥐',checkout:'🧾',cartrack:'🛒',stove:'🍳',counter:'🫧',ktable:'🍽️',lift:'🛗',sample:'😋',promo:'🔥'};
 if(MD)for(const[k,v]of Object.entries(MD.COUNTERS))USE_EMO[k]=v.e;
 function paIdle(){if(!busyPa()||pa.path.length||pa.act&&NOW<pa.actT)return;
  if(pa.pose==='lie'){standUp(pa)}
@@ -1545,7 +1628,15 @@ const NPCL={shopper:['Giá này mà không mua là có lỗi với ví 😤','Đ
  cupid_npc:['Lên Vòng quay Mặt Trời lúc hoàng hôn, lời tỏ tình nào cũng thành sự thật 🎡💗','Cổng hoa Lễ Đường đã kết sẵn hoa hồng trắng chờ hai bạn trao lời hẹn ước 💒','Đứng dưới cổng hoa nắm tay nhau là chuông hạnh phúc tự ngân vang 🔔','Chúc hai bạn trăm năm ngọt ngào như buổi hẹn hò hôm nay 💐✨'],
  penguin:['Quác quác! 🐧 *lạch bạch chạy theo xin cá trích*','*trượt bụng cái vèo trên băng* 🧊🐧','Cánh cụt chọn bạn đời là nắm tay nhau suốt kiếp đó nha 💕'],
  seal:['Ộp ộp! 🦭 *vỗ bụng bẹp bẹp xin cá*','*ngửa bụng tròn xoe nhìn hai bạn chớp mắt* 🥺🦭'],
- otter:['Chít chít! 🦦 *ôm chặt viên sỏi may mắn tặng bạn*','*nắm tay ngủ nổi bồng bềnh trên mặt nước* 🦦💞']};
+ otter:['Chít chít! 🦦 *ôm chặt viên sỏi may mắn tặng bạn*','*nắm tay ngủ nổi bồng bềnh trên mặt nước* 🦦💞'],
+ ranger_npc:['Chào mừng hai bạn tới Sở Thú Safari & Khu Cắm Trại Đêm Sao! 🦁⛺','Nhớ mở Sổ Tay 15 Loài Hoang Dã để sưu tầm đủ bộ nhận 200.000đ nha 📘','Đêm ở Khu Cắm Trại có mưa sao băng đẹp lắm, nhớ ghé nướng kẹo dẻo cùng nhau nhé 🌠'],
+ giraffe:['*cúi chiếc cổ dài ngoằng liếm nhẹ má bạn* 🦒💕','Măm măm lá non ngon quá đi 🌿🦒'],
+ panda:['*lăn tròn 3 vòng đòi ăn măng non* 🐼🎋','*ôm chân bạn không chịu thả ra* 🐼💗'],
+ redpanda:['*giơ hai tay lên dọa nhưng nhìn cưng muốn xỉu* 🦊✨','*vẫy chiếc đuôi xù bông xin táo đỏ* 🍎'],
+ flamingo:['*đứng một chân nghiêng đầu tạo hình trái tim* 🦩💕','*rỉa bộ lông hồng pastel óng ánh* 🦩✨'],
+ capybara:['*ngồi thiền đội quả quýt trên đầu siêu bình tĩnh* 🍊🦫','*mắt lim dim tận hưởng cuộc đời bên hai bạn* 🦫💛'],
+ kangaroo:['*nhảy tưng tưng khoe bé chuột túi con trong bụng* 🦘🥕','*vẫy tai dài xin cà rốt giòn* 🦘✨'],
+ fox:['*vẫy chiếc đuôi cam xù chạy quanh lửa trại* 🦊🔥','*nghiêng đầu nhìn sao băng cùng hai bạn* 🦊🌌']};
 // NPC nói chuyện với nhau: [câu hỏi, câu đáp]
 const NPC_CHAT=[['Hôm nay đông khách ghê','Đông mà toàn đi ngắm 😮‍💨'],['Ăn trưa chưa mậy?','Ăn rồi, ăn hành của sếp 🥲'],['Cặp kia dễ thương ghê','Ừ, nhìn mà muốn có bồ quá'],['Lương về chưa?','Về rồi… đi luôn rồi 💸'],['Ca này mệt quá','Ráng đi, còn có 7 tiếng nữa thôi 😵'],['Chào chị ạ!','Chào em, nay em đẹp trai đột xuất ha'],['Sếp đâu rồi?','Suỵt, sếp đứng sau lưng mày đó 😶'],['Nghe nói TTTM mới mở tới tầng 18 luôn!','Tan ca tụi mình lên Sky Lounge ngắm sao đi 🌌'],['Hộp Blind Box Thuỷ Cung xinh xỉu','Tui mở 3 hộp toàn cá voi, chưa ra Tiên Cá 😭'],['Bánh sừng bò tầng 16 thơm tới tận đây','Đừng nhắc nữa, bụng tui đang kêu rột rột nè 🥐']];
 const MALL_STAFF={mall8:'Nhân viên nhà sách',mall9:'Tư vấn nội thất',mall10:'Nhân viên khu ẩm thực',mall11:'Nhân viên thể thao',mall12:'Tư vấn decor nhà',mall13:'Chuyên viên Smart Life',mall14:'Cô chủ tiệm hoa',mall15:'Nhà thiết kế váy cưới',mall16:'Đầu bếp bánh ngọt',mall17:'Nghệ sĩ Art Toy',mall18:'Người gác đài sao',mall19:'Thợ lặn Thuỷ Cung',mall20:'HLV Trượt băng',mall21:'Chủ quán Pet Café',mall22:'Sứ giả Lễ Đường'};
@@ -1580,6 +1671,15 @@ function npcDefs0(){const k=KIND;
   if(k==='aquacoral')return[keeper,{type:'otter',role:'otter',name:'Rái cá biển Mochi'},couple];
   return[keeper,couple,{type:'chibi',role:'influencer',name:'Nhiếp ảnh Đại dương',av:NPC_AV('#90caf9','#1d3557',{top:'shirt',acc:'glasses',phone:'#4fc3f7',phoneN:'iPhone 18 Pro'})}];
  }
+ if(IS_SAFARI){
+  const ranger={type:'chibi',role:'ranger_npc',name:'Kiểm lâm Safari',av:NPC_AV('#8d6e63','#4e342e',{top:'shirt',acc:'cap'})};
+  const couple={type:'chibi',role:'couple_npc',name:'Cặp đôi thám hiểm',av:NPC_AV(rnd1(['#ffd166','#a5d6a7']),'#5d4037',{top:rnd1(['hoodie','tee']),acc:'glasses'})};
+  if(k==='safari')return[ranger,{type:'giraffe',role:'giraffe',name:'Hươu cao cổ Đốm'},{type:'fox',role:'fox',name:'Cáo sa mạc Fennec'},couple];
+  if(k==='safaripanda')return[ranger,{type:'panda',role:'panda',name:'Gấu trúc Bánh Bao'},{type:'panda',role:'panda',name:'Gấu trúc Mè Đen'},{type:'redpanda',role:'redpanda',name:'Gấu trúc đỏ Hạt Dẻ'}];
+  if(k==='safariflamingo')return[ranger,{type:'flamingo',role:'flamingo',name:'Hồng hạc Hồng Đào'},{type:'flamingo',role:'flamingo',name:'Hồng hạc Kem Dâu'},{type:'capybara',role:'capybara',name:'Capybara Quýt Vàng'}];
+  if(k==='safarikoala')return[ranger,{type:'kangaroo',role:'kangaroo',name:'Chuột túi Bật Nhảy'},{type:'kangaroo',role:'kangaroo',name:'Chuột túi Nhỏ'},{type:'capybara',role:'capybara',name:'Capybara Bình Tĩnh'}];
+  return[ranger,{type:'fox',role:'fox',name:'Cáo đêm Đom Đóm'},couple];
+ }
  if(k==='workshop')return[{type:'chibi',role:'teacher',name:'Cô giáo workshop',av:NPC_AV('#ffcc80','#6d4c41',{hair:'bun'})},{type:'chibi',role:'mshopper',name:'Bạn cùng lớp',av:NPC_AV(rnd1(['#cdb4db','#a2d2ff']),'#264653')}];
  if(k==='gym')return[{type:'chibi',role:'coach',name:'Huấn luyện viên',av:NPC_AV('#e53935','#212121',{top:'tee',acc:'cap'})},{type:'chibi',role:'gymrat',name:'Người tập',av:NPC_AV(rnd1(['#90caf9','#a5d6a7','#ffcc80']),'#37474f',{top:'tee'})}];
  if(IS_RT)return[{type:'chibi',role:'waiter',name:'Phục vụ',av:NPC_AV('#ffffff','#1b1b1b',{top:'shirt'})}];
@@ -1608,7 +1708,7 @@ if(NPCS.length){setInterval(()=>{try{npcBrain()}catch(e){}},4000);setInterval(()
 function drawNPC(n){const[sx,sy]=iso(n.x,n.y);
  if(n.type==='chibi')drawChibi(n.av,sx,sy,{face:n.face,flip:n.flip,pose:'stand',walking:n.walking,seed:n.seed,scale:.9});
  else if(n.type==='robot'){const b=n.walking?Math.sin(NOW/60)*.5:0;ell(sx,sy,12,5.5,'rgba(0,0,0,.15)');ell(sx,sy-3+b,11,5.5,'#4a4e69','#22223b');ell(sx,sy-5+b,8,3.6,'#9a8c98');circ(sx+(n.flip?-4:4),sy-5+b,1.4,(NOW/400|0)%2?'#80ffdb':'#ff6b6b')}
- else{const hop=n.walking?Math.abs(Math.sin(NOW/(n.type==='bird'?90:140)))*(n.type==='bird'?5:2):0;ell(sx,sy,8,3.5,'rgba(0,0,0,.14)');g.save();g.translate(sx,sy-10-hop);if(!n.flip)g.scale(-1,1);g.font=(n.type==='bird'?16:20)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#222';g.fillText(({bird:'🐦',penguin:'🐧',seal:'🦭',otter:'🦦'}[n.type]||'🐈'),0,0);g.restore()}
+ else{const hop=n.walking?Math.abs(Math.sin(NOW/(n.type==='bird'?90:140)))*(n.type==='bird'?5:2):0;ell(sx,sy,8,3.5,'rgba(0,0,0,.14)');g.save();g.translate(sx,sy-10-hop);if(!n.flip)g.scale(-1,1);g.font=(n.type==='bird'?16:20)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#222';g.fillText(({bird:'🐦',penguin:'🐧',seal:'🦭',otter:'🦦',giraffe:'🦒',panda:'🐼',redpanda:'🦊',flamingo:'🦩',capybara:'🦫',kangaroo:'🦘',fox:'🦊'}[n.type]||'🐈'),0,0);g.restore()}
  OVER.push(()=>{const top=n.type==='chibi'?sy-56:sy-24;g.save();g.font='600 7.5px "Be Vietnam Pro",sans-serif';const w=g.measureText(n.name).width+8;rr(sx-w/2,sy+2,w,11,5.5,'rgba(255,255,255,.85)');g.fillStyle='#6d6875';g.textAlign='center';g.textBaseline='middle';g.fillText(n.name,sx,sy+7.8);g.restore();
   if(n.emo&&NOW<n.emo.t){if(String(n.emo.e).startsWith('@'))emj(n.emo.e,sx,top-10,16);else{g.save();g.font='15px sans-serif';g.textAlign='center';g.textBaseline='bottom';g.fillText(n.emo.e,sx,top);g.restore()}}else if(n.say&&NOW<n.say.t)bubble(sx,top,n.say.text,false,n.say.s?Math.floor((NOW-n.say.s)/55):null)})}
 function npcMenu(n,sx,sy){const B=[];const talk=()=>{faceToward(n,me.x,me.y);npcSay(n,rnd1(NPCL[n.role]||['Xin chào!']));n.lineT=NOW+15000};
@@ -1627,6 +1727,7 @@ function npcMenu(n,sx,sy){const B=[];const talk=()=>{faceToward(n,me.x,me.y);npc
   if(n.role==='artist_npc'){B.push(['🎁 Xem Blind Box đợt mới',go(()=>{npcSay(n,'Chúc bạn mở phát trúng ngay hộp ẩn 1/12 nha 🌟');openShop('blindbox2')}),1]);B.push(['🎨 Xem hoạ cụ & DIY',go(()=>openShop('artcraft'))])}
   if(n.role==='astro_npc'){B.push(['🔮 Xem quẻ sao tình yêu hôm nay',go(()=>astroFortune(n)),1]);B.push(['🔭 Xem kính thiên văn & đèn sao',go(()=>openShop('telescopeshop'))])}
   if(n.role==='keeper_npc'){B.push(['🦈 Ngắm đường hầm Thuỷ Cung',go(openAquaTunnel),1]);B.push(['🐳 Xem quà lưu niệm biển',go(()=>openShop('aquagift'))])}
+  if(n.role==='ranger_npc'){B.push(['📘 Mở Sổ 15 Loài Hoang Dã',go(openSafariBook),1]);B.push(['🚙 Lên xe Jeep thám hiểm',go(openJeepTour)])}
   if(n.role==='skater_npc'){B.push(['⛸️ Lướt xoay vòng trên sân băng',go(skateNow),1]);B.push(['🧥 Xem đồ trượt băng Bắc Âu',go(()=>openShop('skateshop'))])}
   if(n.role==='petcafe_npc'){B.push(['🐾 Đút súp thưởng cho đàn Boss',go(playWithCafePets),1]);B.push(['🎁 Xem Blind Box Thú Cưng',go(()=>openShop('blindbox3'))])}
   if(n.role==='cupid_npc'){B.push(['💐 Nhận mưa hoa chúc phúc',go(()=>{for(let i=0;i<4;i++)setTimeout(()=>burst(me,rnd1(['🌸','🌹','💗','✨']),7),i*220);npcSay(n,'Chúc tình yêu của hai bạn luôn rực rỡ như pháo hoa đêm hội 💐💞');sfx.heart()}),1]);B.push(['💒 Tới Lễ Đường Hẹn Ước',go(openWeddingArch)])}
@@ -1634,7 +1735,7 @@ function npcMenu(n,sx,sy){const B=[];const talk=()=>{faceToward(n,me.x,me.y);npc
   if(n.role==='shopper'||n.role==='mshopper')B.push(['🤝 Khen đồ đẹp',go(()=>{me.emo={e:'👍',t:NOW+2000};send('emo',{e:'👍'});npcSay(n,'Ui cảm ơn nha, bạn cũng xinh quá 😆')})]);
   if(BUA_MENU[n.role])BUA_MENU[n.role](n,B,fn=>()=>{faceToward(me,n.x,n.y);faceToward(n,me.x,me.y);fn()})}// NPC bựa tự đi tới mình nên chạy ngay, không bắt đi tới (TTTM hay bị quầy chặn lối)
  else{if(n.stuck)B.push(['🔧 Gỡ kẹt',go(async()=>{n.stuck=0;n.busyT=0;n.emo={e:'🥰',t:NOW+2500};npcSay(n,'Cảm ơn sếp! Tui nhặt được 5.000đ dưới gầm giường 💰');await walletAdd(5000)}),1]);B.push(['🤲 Vuốt ve',go(()=>{burst(n,'💗',5);n.emo={e:n.role==='robot'?'😊':'😻',t:NOW+2500};npcSay(n,rnd1(NPCL[n.role]),2500);sfx.pop()}),1])}
- menu(sx,sy,n.name,{shopper:'Khách đi chợ',mshopper:'Khách mua sắm',staff:'Nhân viên siêu thị',advisor:'Tư vấn làm đẹp',dealer:'Tư vấn bán xe',stylist:'Tư vấn thời trang',waiter:'Nhân viên phục vụ',spa:'Chuyên viên chăm sóc da',mascot:'Linh vật phát quà may mắn',influencer:'Reviewer săn đồ hot',couple_npc:'Cặp đôi cùng đi dạo',florist_npc:'Tư vấn hoa & quà hẹn hò',bridal_npc:'Tư vấn váy cưới & đồ đôi',pastry_npc:'Bếp trưởng bánh ngọt Pháp',artist_npc:'Chuyên gia Blind Box & DIY',astro_npc:'Người gác đài ngắm sao',keeper_npc:'Chăm sóc đại dương',skater_npc:'Dạy trượt băng đôi',petcafe_npc:'Quản lý dàn Boss',cupid_npc:'Chúc phúc tình nhân',penguin:'Lạch bạch trên băng',seal:'Béo tròn thích vỗ bụng',otter:'Luôn nắm tay khi ngủ',cat:'Hay đi lang thang',robot:n.stuck?'Đang bị kẹt 😵':'Đang dọn nhà',bird:'Ghé chơi ban công'}[n.role]||BUA_ROLE[n.role]||'',B)}
+ menu(sx,sy,n.name,{shopper:'Khách đi chợ',mshopper:'Khách mua sắm',staff:'Nhân viên siêu thị',advisor:'Tư vấn làm đẹp',dealer:'Tư vấn bán xe',stylist:'Tư vấn thời trang',waiter:'Nhân viên phục vụ',spa:'Chuyên viên chăm sóc da',mascot:'Linh vật phát quà may mắn',influencer:'Reviewer săn đồ hot',couple_npc:'Cặp đôi cùng đi dạo',florist_npc:'Tư vấn hoa & quà hẹn hò',bridal_npc:'Tư vấn váy cưới & đồ đôi',pastry_npc:'Bếp trưởng bánh ngọt Pháp',artist_npc:'Chuyên gia Blind Box & DIY',astro_npc:'Người gác đài ngắm sao',keeper_npc:'Chăm sóc đại dương',skater_npc:'Dạy trượt băng đôi',petcafe_npc:'Quản lý dàn Boss',cupid_npc:'Chúc phúc tình nhân',penguin:'Lạch bạch trên băng',seal:'Béo tròn thích vỗ bụng',otter:'Luôn nắm tay khi ngủ',ranger_npc:'Hướng dẫn viên Safari',giraffe:'Cổ dài thích ăn lá non',panda:'Lăn tròn đòi măng tre',redpanda:'Đuôi xù siêu đáng yêu',flamingo:'Đứng một chân ghép tim',capybara:'Bình tĩnh đội quýt vàng',kangaroo:'Nhảy cao thích cà rốt',fox:'Nhanh nhẹn thích lửa trại',cat:'Hay đi lang thang',robot:n.stuck?'Đang bị kẹt 😵':'Đang dọn nhà',bird:'Ghé chơi ban công'}[n.role]||BUA_ROLE[n.role]||'',B)}
 
 /* ================= 🤖 Tự hoạt động: không chạm màn hình 10 giây → nhân vật tự đi xem đồ, dùng đồ, chơi với NPC ================= */
 let lastInput=performance.now(),autoNext=0;const AUTO_AFTER=10000;
@@ -1866,7 +1967,7 @@ function setCarPref(w){try{localStorage['car-'+ME]=w.slice(4,11);localStorage['c
 async function syncCarColor(){try{const cl=await loadS('closet',{})||{},cs=(cl[ME]||[]).map(wearOf).filter(w=>/^car:#[0-9a-f]{6}/i.test(w)),cp=carPref(),typeOf=w=>carTypeOf(w.slice(12));if(!cs.length){localStorage.removeItem('car-'+ME);localStorage.removeItem('cartype-'+ME)}else setCarPref(cs.find(w=>w.slice(4,11)===cp.c&&typeOf(w)===cp.t)||cs.find(w=>w.slice(4,11)===cp.c)||cs[cs.length-1])}catch(e){}}
 syncCarColor();
 window.addEventListener('pageshow',e=>{if(e.persisted){NAVING=false;const c=document.getElementById('carLoad');if(c)c.parentNode.removeChild(c)}});
-function nav(url){if(NAVING)return;NAVING=true;UM.pos={x:me.x,y:me.y};saveS(UK(ME),UM);const quick=(homeKind(location.href)!==null&&homeKind(url)!==null)||(aquaKind(location.href)!==null&&aquaKind(url)!==null),ms=quick?0:loadMs();showCarLoading(ms);
+function nav(url){if(NAVING)return;NAVING=true;UM.pos={x:me.x,y:me.y};saveS(UK(ME),UM);const quick=(homeKind(location.href)!==null&&homeKind(url)!==null)||(aquaKind(location.href)!==null&&aquaKind(url)!==null)||(safariKind(location.href)!==null&&safariKind(url)!==null),ms=quick?0:loadMs();showCarLoading(ms);
  // đích là room.html: chuyển sớm khi xe mới chạy nửa đường, trang mới dựng lại xe và chỉ mở màn khi phòng sẵn sàng; trang khác thì xe chạy hết mới chuyển
  let early=false;if(ms&&new URL(url,location.href).pathname.endsWith('/room.html')){try{const cp=carPref();sessionStorage.setItem('carNav',JSON.stringify({t:Date.now(),ms,ty:cp.t,png:carPngUrl(cp.c,cp.t)}));early=true}catch(e){}}
  setTimeout(()=>location.href=url,early?Math.round(ms*.5):ms||(DEMO?0:150))}
@@ -1923,6 +2024,17 @@ function itemMenu(it,sx,sy){const c=CAT[it.t];const B=[];let sub='';
  case'touchpool':sub='Vuốt sao biển & Mò vỏ trai tìm Ngọc Trai quý mỗi ngày';goUse('🦪 Mở vỏ trai tìm Ngọc Trai may mắn',huntPearl,1);goUse('⭐ Chạm tay vuốt Sao Biển & Hải Quỳ',()=>{aquaSee(['starfish','clownfish','seahorse']);burst(me,'⭐',6);sfx.water&&sfx.water();toast('⭐ Sao biển mềm mềm bám nhẹ lên ngón tay dễ thương ghê!')});break;
  case'minisub':sub='Tàu ngầm đôi lặn 3 tầng biển sâu tới Vực Mariana 4.000m';goUse('🚤 Lái Tàu Ngầm Vàng lặn thám hiểm',openSubDive,1);break;
  case'dolphinpool':sub='Xem Cá Heo nhảy vòng tim & Nàng Tiên Cá (+5 💗 khi xem chung)';goUse('🐬 Xem Show Cá Heo & Nàng Tiên Cá',watchDolphinShow,1);break;
+ case'jeepcar':sub='Lái xe Jeep đôi thám hiểm 3 cung đường Safari';goUse('🚙 Khởi hành Tour Xe Jeep Đôi',openJeepTour,1);goUse('📘 Mở Sổ 15 Loài Hoang Dã',openSafariBook);break;
+ case'giraffedeck':sub='Hươu cao cổ thò đầu xin lá non (+3 💗 khi đi đôi)';goUse('🌿 Đút lá non cho Hươu cao cổ (15k)',feedGiraffe,1);break;
+ case'safariboard':sub='Khám phá đủ 15 loài hoang dã nhận thưởng 200.000đ';goUse('📘 Mở Sổ Tay 15 Loài Hoang Dã',openSafariBook,1);break;
+ case'bamboogrove':sub='Ôm Gấu Trúc & đút măng tre non (+3 💗 khi đi đôi)';goUse('🎋 Đút măng non cho Gấu Trúc (15k)',feedPanda,1);break;
+ case'redpandatree':sub='Gấu Trúc Đỏ đuôi xù lăn tròn trên cầu gỗ';goUse('🍎 Tặng táo & chụp ảnh cùng Gấu Trúc Đỏ',()=>{safariSee(['redpanda','panda']);burst(me,'🍎',6);if(livePa()&&!lsGet('rpan-'+ME+'-'+ymd(),0)){lsSet('rpan-'+ME+'-'+ymd(),1);addLove(3)}kyAdd('🦊','Chụp ảnh cùng Gấu Trúc Đỏ ở Rừng Tre Safari');toast('🦊 Gấu Trúc Đỏ ôm quả táo lăn tròn siêu cưng! (Đã lưu Kỷ niệm)')},1);break;
+ case'flamingolake':sub='Đầm Hồng Hạc hồng pastel & Capybara đội quýt';goUse('🦩 Xem Đôi Hồng Hạc ghép Trái Tim',watchFlamingoHeart,1);break;
+ case'swanboat':sub='Đạp thuyền Thiên Nga Đôi vòng quanh đầm hồng';goUse('🦢 Đạp Thuyền Thiên Nga Đôi ngắm đầm',()=>{safariSee(['flamingo','capybara','swan']);burst(me,'🦢',6);if(livePa()&&!lsGet('swan-'+ME+'-'+ymd(),0)){lsSet('swan-'+ME+'-'+ymd(),1);addLove(3)}kyAdd('🦢','Đạp Thuyền Thiên Nga Đôi ở Đảo Hồng Hạc');toast('🦢 Hai bạn đạp thuyền Thiên Nga lướt êm trên đầm Hồng Hạc thật lãng mạn!')},1);break;
+ case'koalatree':sub='Gãi lưng & bế Koala ngủ gật trên cành bạch đàn';goUse('🐨 Bế & gãi lưng Koala ngủ khò',()=>{safariSee(['koala']);burst(me,'🐨',6);sfx.heart();toast('🐨 Bé Koala ôm chặt tay bạn ngủ khò ấm áp ghê!')},1);break;
+ case'kangaroodeck':sub='Đút cà rốt Chuột Túi & tìm kho báu thiên nhiên mỗi ngày';goUse('🥕 Đút cà rốt & săn kho báu rừng Úc',forageOutback,1);break;
+ case'glamptent':sub='Lều Glamping Đôi có đèn dây ấm áp giữa đêm sao';B.push(['⛺ Chui vào lều nằm ngắm sao',()=>sitOn(it,'lie'),1]);goUse('🌠 Ngắm mưa sao băng & cầu nguyện',watchMeteor);break;
+ case'campfire':sub='Đốt lửa trại bập bùng nướng Kẹo Dẻo Marshmallow đôi';goUse('🍡 Nướng Kẹo Dẻo Marshmallow đôi',openMarshmallow,1);goUse('🌠 Ngắm mưa sao băng đêm nay',watchMeteor);break;
  case'icerink':sub='Sân băng Bắc Âu · trượt chung +3 điểm yêu thương/ngày';goUse('⛸️ Lướt trượt băng trên sân',skateNow,1);goUse('⛄ Đắp người tuyết đôi',buildSnowmanDuo);break;
  case'petplayground':sub='Thiên đường mèo cún · tặng thêm điểm yêu cho bé ở nhà';goUse('🐾 Đút súp thưởng cho cả đàn (15k)',playWithCafePets,1);goUse('📸 Chụp ảnh ôm đàn Boss',()=>{kyAdd('🐾','Chơi cùng đàn mèo cún ở Pet Café T21');burst(me,'🐾',7);sfx.heart();toast('📸 Đã lưu ảnh ôm đàn mèo cún vào Kỷ niệm!')});break;
  case'ferriswheel':sub='Cabin đôi hoàng hôn · đi chung +5 điểm yêu thương/ngày';goUse('🎡 Lên cabin đôi ngắm thành phố đêm',openFerrisWheel,1);break;
@@ -1956,7 +2068,7 @@ function itemMenu(it,sx,sy){const c=CAT[it.t];const B=[];let sub='';
  case'wardrobe':goUse('👗 Thay đồ',openAvatar,1);break;
  case'teddy':goUse('🧸 Ôm gấu',()=>{burst(me,'💗',5);me.act='hug';me.actT=NOW+1500;send('emo',{e:'🧸',burst:'💗'})},1);break;
  case'swing':case'bench':B.push(['🪑 Ngồi xuống',()=>sitOn(it,'sit'),1]);break;
- case'telescope':goUse('🔭 Ngắm sao',()=>{const ph=dayPhase();me.emo={e:ph==='night'?'🌟':'☁️',t:NOW+3000};send('emo',{e:'🔭'});if(ph==='night'){for(let i=0;i<6;i++)setTimeout(()=>spawn(OX+(Math.random()-.5)*200,60+Math.random()*60,'⭐',{vy:-4,life:2}),i*200);toast('Trăng đêm nay '+moonName()+' 🌙')}else toast('Trời còn sáng, tối quay lại ngắm sao nhé ✨')},1);break;
+ case'telescope':if(IS_SAFARI){goUse('🌠 Ngắm mưa sao băng & cầu nguyện đôi',watchMeteor,1);break}goUse('🔭 Ngắm sao',()=>{const ph=dayPhase();me.emo={e:ph==='night'?'🌟':'☁️',t:NOW+3000};send('emo',{e:'🔭'});if(ph==='night'){for(let i=0;i<6;i++)setTimeout(()=>spawn(OX+(Math.random()-.5)*200,60+Math.random()*60,'⭐',{vy:-4,life:2}),i*200);toast('Trăng đêm nay '+moonName()+' 🌙')}else toast('Trời còn sáng, tối quay lại ngắm sao nhé ✨')},1);break;
  case'flowerbed':goUse('🌷 Hái tặng một bông',()=>{burst(me,'🌷',3);send('emo',{e:'🌷',burst:'🌷'});if(livePa())toPartner('kiss')},1);break;
  case'grill':goUse('🍢 Nướng đồ ăn',()=>{burst(me,'🍢',4);send('emo',{e:'🍢',burst:'🍢'});toast('Thơm quá! Lần gặp nhau đi ăn đồ nướng nhé 😋')},1);break;
  case'checkout':B.push(['🧾 Thanh toán',()=>{useItem(it);checkout()},1]);goUse('👀 Xem giỏ chung',openCart);break;
@@ -1968,7 +2080,7 @@ function itemMenu(it,sx,sy){const c=CAT[it.t];const B=[];let sub='';
 function wallMenu(wi,sx,sy){const c=WCAT[wi.t];const B=[];let sub='';const front=wi.w==='A'?[wi.p,0]:[0,wi.p];const tiles=new Set();for(let i=0;i<c.s;i++){const t=wi.w==='A'?[wi.p+i,0]:[0,wi.p+i];if(!BM[t[0]][t[1]])tiles.add(t.join(','))}
  const go=fn=>()=>{if(!tiles.size){fn();return}goNear(tiles,null,()=>{me.face='b';me.flip=wi.w==='B';fn()})};
  if(wi.t==='window'){B.push([raining()?'☀️ Cho tạnh mưa':'🌧️ Cho trời mưa',go(()=>{const on=!raining();R.rain=on;WX_AUTO=false;lsSet('wx-auto',false);saveRoom();wxUpdate(false)}),1]);B.push([WX_AUTO?'✓ Thời tiết tự chạy':'🔄 Thời tiết tự chạy',go(()=>{WX_AUTO=true;lsSet('wx-auto',true);R.rain=false;saveRoom();wxUpdate(false)})]);B.push(['🎧 Nghe lofi ngắm trời',go(()=>openPhone('music'))])}
- else if(wi.t==='door'){if(IS_HOME){B.push(['🐋 Đi Đại Thủy Cung 5 Khu',go(()=>nav(roomUrl('aqua'))),1]);B.push(['🛒 Đi siêu thị cùng nhau',go(()=>nav(roomUrl('market')))]);B.push(['🛍️ Đi TTTM 22 tầng',go(()=>nav(roomUrl('mall')))]);B.push(['🍽️ Đi ăn nhà hàng',go(()=>nav(roomUrl('resto')))]);B.push(['🛠️ Đi Phố Workshop',go(()=>nav(roomUrl('workshop')))]);B.push(['🏋️ Đi tập gym',go(()=>nav(roomUrl('gym')))])}else if(IS_AQUA){B.push(['🛍️ Qua Quầy Quà Thủy Cung (TTTM T19)',go(()=>nav(roomUrl('mall19'))),1]);B.push(['🏠 Về nhà',go(()=>nav(roomUrl('room')))])}else{B.push(['🏠 Về nhà',go(()=>nav(roomUrl('room'))),1]);if(R.kind==='market')B.push(['🍳 Mang đồ về bếp',go(()=>nav(roomUrl('kitchen')))])}B.push(['🏠 Về trang Nhà',go(()=>nav('./'))])}
+ else if(wi.t==='door'){if(IS_HOME){B.push(['🦁 Đi Sở Thú Safari & Cắm Trại Sao',go(()=>nav(roomUrl('safari'))),1]);B.push(['🐋 Đi Đại Thủy Cung 5 Khu',go(()=>nav(roomUrl('aqua')))]);B.push(['🛒 Đi siêu thị cùng nhau',go(()=>nav(roomUrl('market')))]);B.push(['🛍️ Đi TTTM 22 tầng',go(()=>nav(roomUrl('mall')))]);B.push(['🍽️ Đi ăn nhà hàng',go(()=>nav(roomUrl('resto')))]);B.push(['🛠️ Đi Phố Workshop',go(()=>nav(roomUrl('workshop')))]);B.push(['🏋️ Đi tập gym',go(()=>nav(roomUrl('gym')))])}else if(IS_SAFARI){B.push(['🐋 Qua Đại Thủy Cung 5 Khu',go(()=>nav(roomUrl('aqua'))),1]);B.push(['🏠 Về nhà',go(()=>nav(roomUrl('room')))])}else if(IS_AQUA){B.push(['🦁 Qua Sở Thú Safari & Cắm Trại Sao',go(()=>nav(roomUrl('safari'))),1]);B.push(['🛍️ Qua Quầy Quà Thủy Cung (TTTM T19)',go(()=>nav(roomUrl('mall19')))]);B.push(['🏠 Về nhà',go(()=>nav(roomUrl('room')))])}else{B.push(['🏠 Về nhà',go(()=>nav(roomUrl('room'))),1]);if(R.kind==='market')B.push(['🍳 Mang đồ về bếp',go(()=>nav(roomUrl('kitchen')))])}B.push(['🏠 Về trang Nhà',go(()=>nav('./'))])}
  else if(wi.t==='mirror'){B.push(['👗 Ngắm & thay đồ',go(openAvatar),1])}
  else if(wi.t==='calendar'){const d=daysToMeet();sub=d==null?'Chưa hẹn ngày gặp, đặt ở trang Nhà nhé':d<=0?'Hôm nay gặp nhau!':`Còn ${d} ngày nữa là gặp nhau`;B.push(['📅 Mở Lịch chung',go(()=>nav('calendar.html')),1])}
  else if(wi.t==='frame'){const dt=daysTogether();sub=dt?`Ngày thứ ${dt} bên nhau ♡`:'♡';B.push(['🗂️ Mở Album chung',go(()=>nav('album.html')),1])}
@@ -2165,6 +2277,11 @@ if(KIND==='aquajelly')$('#hint').textContent='🪼 Khu 2: Cung Điện Sứa Ph�
 if(KIND==='aquapenguin')$('#hint').textContent='🐧 Khu 3: Đảo Băng Cánh Cụt & Cá Voi Trắng Beluga · vuốt ve Cánh cụt & Hải cẩu lạch bạch quanh phòng';
 if(KIND==='aquacoral')$('#hint').textContent='🪸 Khu 4: Rạn San Hô & Vực Thẳm · 🦪 mò Ngọc Trai ở Hồ chạm · 🚤 lái Tàu Ngầm Vàng lặn xuống vực Mariana 4.000m';
 if(KIND==='aquashow')$('#hint').textContent='🐬 Khu 5: Sân Khấu Cá Heo & Bàn Ăn Đáy Biển · ngồi bàn ăn dưới lòng đại dương & bấm xem Show Cá Heo nhảy vòng tim';
+if(KIND==='safari')$('#hint').textContent='🚙 Sở Thú Safari · Khu 1: Thảo Nguyên Jeep · lên xe Jeep đi ngắm Sư Tử, Voi, Hà Mã & đút lá cho Hươu cao cổ';
+if(KIND==='safaripanda')$('#hint').textContent='🐼 Khu 2: Rừng Tre Gấu Trúc Đỏ · đút măng non cho Gấu Trúc & tặng táo chụp ảnh cùng Gấu Trúc Đỏ đuôi xù';
+if(KIND==='safariflamingo')$('#hint').textContent='🦩 Khu 3: Đảo Hồng Hạc & Capybara · xem đôi Hồng Hạc ghép tim, vuốt Capybara đội quýt & đạp Thuyền Thiên Nga Đôi';
+if(KIND==='safarikoala')$('#hint').textContent='🦘 Khu 4: Thung Lũng Úc · bế Koala ngủ khò, đút cà rốt Chuột Túi & săn kho báu rừng Úc mỗi ngày';
+if(KIND==='safaricamp')$('#hint').textContent='⛺ Khu 5: Cắm Trại Đêm Sao Glamping · nướng Kẹo Dẻo Marshmallow bên lửa trại, chui vào lều đôi & ngắm Mưa Sao Băng';
 if(KIND==='kitchen')$('#hint').textContent='Chạm bếp để nấu · tủ lạnh có đồ mua ở siêu thị · nấu xong ra bàn ngồi ăn cùng nhau nhé';
 function ptSave(){saveS('pantry',PT,500);if(!PRE_WAIT.has('pantry'))send('pt',{PT});window.DISHES=PT.dishes;drawCook()}
 async function stockPantry(cart){try{const pt=Object.assign({items:{},dishes:[]},await loadS('pantry',{}));pt.items=pt.items||{};for(const i of cart){const o=pt.items[i.n]||{e:i.e,q:0,tag:i.tag||''};o.q+=i.q;pt.items[i.n]=o}await saveS('pantry',pt);PT=pt;toast('Đồ đã cất vào tủ lạnh trong Bếp 🍳','Vào bếp',()=>nav('room.html?r=kitchen'+(DEMO?'&demo':'')))}catch(e){console.warn(e)}}
@@ -2919,7 +3036,7 @@ function updateAudio(){if(!AC)return;if(soundOn&&R.music)startMusic();else stopM
 function sweep(f0,f1,dur,type='sine',vol=.05,when=0,cut=0){if(!soundOn||!AC)return;const t=AC.currentTime+when,o=AC.createOscillator(),gn=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(vol,t+Math.min(.03,dur/4));gn.gain.exponentialRampToValueAtTime(.0008,t+dur);
  if(cut){const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=cut;o.connect(lp);lp.connect(gn)}else o.connect(gn);gn.connect(master);o.start(t);o.stop(t+dur+.05)}
 // giọng "líu lo" kiểu game: mỗi âm tiết một tiếng bíp ngắn theo cao độ riêng của từng người
-const VOICE={teacher:640,coach:320,gymrat:420,mstaff:560,mascot:740,influencer:650,couple_npc:580,florist_npc:680,bridal_npc:660,pastry_npc:460,artist_npc:540,astro_npc:410,keeper_npc:450,skater_npc:590,petcafe_npc:670,cupid_npc:720,me:440,pa:600,shopper:520,mshopper:620,staff:380,advisor:700,stylist:560,tech:480,waiter:340,spa:660};
+const VOICE={teacher:640,coach:320,gymrat:420,mstaff:560,mascot:740,influencer:650,couple_npc:580,florist_npc:680,bridal_npc:660,pastry_npc:460,artist_npc:540,astro_npc:410,keeper_npc:450,ranger_npc:430,skater_npc:590,petcafe_npc:670,cupid_npc:720,me:440,pa:600,shopper:520,mshopper:620,staff:380,advisor:700,stylist:560,tech:480,waiter:340,spa:660};
 function voice(text,base,type='triangle'){if(!soundOn||!AC||document.hidden)return;const n=Math.min(14,Math.max(2,Math.round(String(text).replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(/\s+/).length*1.3)));
  for(let i=0;i<n;i++){const f=base*(.82+Math.random()*.45)*(i===n-1&&/[?]/.test(text)?1.25:1);tone(f,.055,type,.022,i*.07)}}
 const meow=()=>{sweep(520,900,.18,'sawtooth',.03,0,1600);sweep(900,480,.3,'sawtooth',.03,.17,1600)};
@@ -2998,7 +3115,7 @@ $('#selSw').onclick=e=>{const b=e.target.closest('button');if(!b||!sel)return;se
 $('#wL').onclick=()=>{const wi=sel?.ref;if(wi&&wallFits(wi,wi.w,wi.p+(wi.w==='A'?-1:1)))wi.p+=wi.w==='A'?-1:1;saveRoom()};
 $('#wR').onclick=()=>{const wi=sel?.ref;if(wi&&wallFits(wi,wi.w,wi.p+(wi.w==='A'?1:-1)))wi.p+=wi.w==='A'?1:-1;saveRoom()};
 $('#wSide').onclick=()=>{const wi=sel?.ref;if(!wi)return;const w=wi.w==='A'?'B':'A';for(let p=0;p<N;p++)if(wallFits(wi,w,p)){wi.w=w;wi.p=p;saveRoom();return}toast('Bức tường bên kia hết chỗ rồi')};
-const DECOR_HIDE=new Set(['wstation','gamezone','cinema','clawmachine','photostudio','wishfountain','aquatunnel','icerink','petplayground','ferriswheel','weddingarch','glassfloor','feeddeck','aquaboard','jellypillar','penguinpool','touchpool','minisub','dolphinpool','checkout','cartrack','lift','consult','fitting','sample','promo','host','waiter','rtable','bar']);
+const DECOR_HIDE=new Set(['wstation','gamezone','cinema','clawmachine','photostudio','wishfountain','aquatunnel','icerink','petplayground','ferriswheel','weddingarch','glassfloor','feeddeck','aquaboard','jellypillar','penguinpool','touchpool','minisub','dolphinpool','jeepcar','giraffedeck','safariboard','bamboogrove','redpandatree','flamingolake','swanboat','koalatree','kangaroodeck','glamptent','campfire','checkout','cartrack','lift','consult','fitting','sample','promo','host','waiter','rtable','bar']);
 $('#dItems').innerHTML=Object.entries(CAT).filter(([k])=>!DECOR_HIDE.has(k)&&!(MD&&MD.COUNTERS[k])).map(([k,v])=>`<button data-k="${k}">${v.e}<small>${v.n}</small></button>`).join('');
 $('#dWall').innerHTML=Object.entries(WCAT).filter(([k,v])=>!v.fixed&&k!=='license'&&k!=='medal').map(([k,v])=>`<button data-k="${k}">${v.e}<small>${v.n}</small></button>`).join('');
 $('#dItems').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.k;const it={id:nid(),t,x:0,y:0,r:0,c:CAT[t].c};const order=[];for(let x=0;x<N;x++)for(let y=0;y<N;y++)order.push([x,y]);order.sort((a,b2)=>Math.hypot(a[0]-3.5,a[1]-3.5)-Math.hypot(b2[0]-3.5,b2[1]-3.5));
@@ -3159,10 +3276,10 @@ async function calcLove(){if(DEMO){LOVEB=Object.assign({pts:0},await loadS('love
  const[a,b,c2,d,e,f,g2]=await Promise.all([cnt('letters'),cnt('daily_answers'),cnt('album'),cnt('vgifts'),cnt('notes'),cnt('voices'),cnt('bucket',q=>q.eq('done',true))]);LOVE=a+Math.floor(b/2)+c2+d+e+f+g2*3+Math.floor(((R.plant&&R.plant.w)||0)/2)}catch(x){}LOVEB=Object.assign({pts:0},await loadS('love-bonus',{}));LOVE+=LOVEB.pts||0;renderRoomTabs();renderLove()}
 function renderRoomTabs(){const el=$('#roomTabs');if(!el)return;
  // 4 phòng trên một hàng (vuốt ngang nếu chật); trong siêu thị thêm một hàng tầng gọn T1·T2·T3
- const D=[['room','🏠','Nhà',IS_HOME],['aqua','🐋','Thủy cung',IS_AQUA],['market','🛒','Siêu thị',KIND.startsWith('market')],['mall','🛍️','TTTM',IS_MALL],['resto','🍽️','Nhà hàng',IS_RT],['workshop','🛠️','Workshop',KIND==='workshop'],['gym','🏋️','Gym',KIND==='gym']];
+ const D=[['room','🏠','Nhà',IS_HOME],['aqua','🐋','Thủy cung',IS_AQUA],['safari','🦁','Safari',IS_SAFARI],['market','🛒','Siêu thị',KIND.startsWith('market')],['mall','🛍️','TTTM',IS_MALL],['resto','🍽️','Nhà hàng',IS_RT],['workshop','🛠️','Workshop',KIND==='workshop'],['gym','🏋️','Gym',KIND==='gym']];
  const dk=$('#dock');if(dk)dk.innerHTML=D.map(([r,e,n,on],i)=>`<button data-r="${r}" class="${on?'on':''} ${i===0?'home':''}"><i>${e}</i><span>${n}</span></button>`).join('');
- el.innerHTML=`${IS_MK?`<div class="ftabs ${myFloors().length>3?'many':''}">${myFloors().length>3?'':'<span>🛗</span>'}${myFloors().map(([k,f])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${f.n}"><b>${f.s}</b> ${({market:'Tươi sống',market2:'Đồ khô · uống',market3:'Đặc sản',mall:'Cao cấp',mall2:'Bình dân',mall3:'Thời trang',mall4:'Hàn Nhật',mall5:'Âu Mỹ',mall6:'Công nghệ',mall7:'Showroom xe',mall8:'Sách · đồ chơi',mall9:'Nội thất',mall10:'Ẩm thực',mall11:'Thể thao · trang sức',mall12:'Nội thất · decor',mall13:'Công nghệ 2026',mall14:'Hoa · gấu bông',mall15:'Váy cưới · đồ đôi',mall16:'Bánh ngọt · trà',mall17:'Sáng tạo · blind box',mall18:'Sky Lounge',mall19:'Thuỷ cung',mall20:'Trượt băng',mall21:'Pet Café',mall22:'Đu quay · Lễ đường'})[k]}</button>`).join('')}</div>`:IS_AQUA?`<div class="ftabs many">${AQUA_ROOMS.map(([k,e,n])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${n}">${e} ${n}</button>`).join('')}</div>`:IS_HOME?`<div class="ftabs many">${HOME_ROOMS.map(([k,e,n])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${n}">${houseHas(k)?e:'🔒'} ${n}</button>`).join('')}</div>`:''}`}
-document.addEventListener('click',e=>{const b=e.target.closest('#roomTabs button,#dock button');if(!b)return;const r=b.dataset.r;if(r===KIND||(r==='room'&&IS_HOME&&b.closest('#dock'))||(r==='aqua'&&IS_AQUA&&b.closest('#dock'))||(r==='market'&&KIND.startsWith('market'))||(r==='mall'&&IS_MALL)||(r==='resto'&&IS_RT))return;if(!houseHas(r)){houseBuy(r);return}if(r==='balcony'&&LOVE<UNLOCK){toast(`Cần ${UNLOCK} điểm yêu thương để mở ban công. Gửi thư, ảnh, trả lời câu hỏi mỗi ngày… để tích điểm nhé`);return}nav((r==='room'?'room.html':'room.html?r='+r)+(DEMO?(r==='room'?'?':'&')+'demo':''))});
+ el.innerHTML=`${IS_MK?`<div class="ftabs ${myFloors().length>3?'many':''}">${myFloors().length>3?'':'<span>🛗</span>'}${myFloors().map(([k,f])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${f.n}"><b>${f.s}</b> ${({market:'Tươi sống',market2:'Đồ khô · uống',market3:'Đặc sản',mall:'Cao cấp',mall2:'Bình dân',mall3:'Thời trang',mall4:'Hàn Nhật',mall5:'Âu Mỹ',mall6:'Công nghệ',mall7:'Showroom xe',mall8:'Sách · đồ chơi',mall9:'Nội thất',mall10:'Ẩm thực',mall11:'Thể thao · trang sức',mall12:'Nội thất · decor',mall13:'Công nghệ 2026',mall14:'Hoa · gấu bông',mall15:'Váy cưới · đồ đôi',mall16:'Bánh ngọt · trà',mall17:'Sáng tạo · blind box',mall18:'Sky Lounge',mall19:'Thuỷ cung',mall20:'Trượt băng',mall21:'Pet Café',mall22:'Đu quay · Lễ đường'})[k]}</button>`).join('')}</div>`:IS_AQUA?`<div class="ftabs many">${AQUA_ROOMS.map(([k,e,n])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${n}">${e} ${n}</button>`).join('')}</div>`:IS_SAFARI?`<div class="ftabs many">${SAFARI_ROOMS.map(([k,e,n])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${n}">${e} ${n}</button>`).join('')}</div>`:IS_HOME?`<div class="ftabs many">${HOME_ROOMS.map(([k,e,n])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${n}">${houseHas(k)?e:'🔒'} ${n}</button>`).join('')}</div>`:''}`}
+document.addEventListener('click',e=>{const b=e.target.closest('#roomTabs button,#dock button');if(!b)return;const r=b.dataset.r;if(r===KIND||(r==='room'&&IS_HOME&&b.closest('#dock'))||(r==='aqua'&&IS_AQUA&&b.closest('#dock'))||(r==='safari'&&IS_SAFARI&&b.closest('#dock'))||(r==='market'&&KIND.startsWith('market'))||(r==='mall'&&IS_MALL)||(r==='resto'&&IS_RT))return;if(!houseHas(r)){houseBuy(r);return}if(r==='balcony'&&LOVE<UNLOCK){toast(`Cần ${UNLOCK} điểm yêu thương để mở ban công. Gửi thư, ảnh, trả lời câu hỏi mỗi ngày… để tích điểm nhé`);return}nav((r==='room'?'room.html':'room.html?r='+r)+(DEMO?(r==='room'?'?':'&')+'demo':''))});
 calcLove();
 /* ================= first run ================= */
 if(!UM.av){setTimeout(openAvatar,500)}else afterSetup();
@@ -4237,6 +4354,148 @@ function watchDolphinShow(){
 }
 document.addEventListener('click',e=>{const db=e.target.closest('#subBox [data-dive]');if(db){ac();tone(660,.1,'sine',.04);drawSubScene(+db.dataset.dive)}});
 if(DEMO){console.assert(AQUA_ROOMS.length===5&&AQUA_SPECIES.length===18,'grand oceanarium 5 zones & 18 species');Object.assign(window.__mallExp,{openAquaBook,feedWhaleShark,feedPenguinPool,huntPearl,openSubDive,drawSubScene,watchDolphinShow,aquaSeenSet})}
+
+/* ================= 🦁 SỞ THÚ SAFARI & KHU CẮM TRẠI ĐÊM SAO (5 KHU): 15 Loài Hoang Dã · Tour Xe Jeep · Nướng Kẹo Dẻo · Mưa Sao Băng ================= */
+const SAFARI_SPECIES=[
+ ['giraffe','🦒','Hươu Cao Cổ Thảo Nguyên','Khu 1 · Thảo nguyên','Cúi chiếc cổ dài ngoằng xin lá non siêu hiền'],
+ ['lion','🦁','Sư Tử Bờm Vàng','Tour Jeep · Đồi Sư Tử','Chúa tể thảo nguyên thích nằm sưởi nắng chiều'],
+ ['zebra','🦓','Ngựa Vằn Chạy Đàn','Tour Jeep · Đồi Sư Tử','Mỗi chú có hoa văn sọc đen trắng không trùng ai'],
+ ['hippo','🦛','Hà Mã Tắm Bùn','Tour Jeep · Hồ Hà Mã','Ngâm mình mát rượi dưới hồ, há miệng cực to'],
+ ['elephant','🐘','Voi Thảo Nguyên Gia Đình','Tour Jeep · Rừng Voi','Luôn đi thành đàn bảo vệ các bé voi con'],
+ ['fennec','🦊','Cáo Sa Mạc Tai To','Khu 1 & Đêm Glamping','Tai to dễ thương, thích chạy quanh lửa trại'],
+ ['panda','🐼','Gấu Trúc Khổng Lồ','Khu 2 · Rừng Tre','Thích lăn tròn ôm ống tre non cả ngày'],
+ ['redpanda','🧡','Gấu Trúc Đỏ Đuôi Xù','Khu 2 · Rừng Tre','Bộ lông đỏ cam mềm mại, mê ăn táo đỏ'],
+ ['flamingo','🦩','Hồng Hạc Trái Tim','Khu 3 · Đảo Hồng Hạc','Đôi hồng hạc cúi cổ ghép thành hình trái tim'],
+ ['capybara','🦫','Capybara Đội Quýt Vàng','Khu 3 & 4 · Thung lũng','Thân thiện số 1 hành tinh, lúc nào cũng bình tĩnh'],
+ ['swan','🦢','Thiên Nga Trắng Đôi','Khu 3 · Đầm Hồng Hạc','Lướt nhẹ trên mặt nước tượng trưng cho chung thuỷ'],
+ ['koala','🐨','Gấu Túi Koala Bạch Đàn','Khu 4 · Thung lũng Úc','Ngủ 20 tiếng một ngày, ôm chặt cành cây'],
+ ['kangaroo','🦘','Chuột Túi Bật Nhảy','Khu 4 · Thung lũng Úc','Nhảy xa tít tắp, thích ăn cà rốt giòn'],
+ ['firefly','✨','Đom Đóm Rừng Đêm','Khu 5 · Đêm Glamping','Bay lập lòe quanh lều tạo bầu trời cổ tích'],
+ ['meteor','🌠','Mưa Sao Băng Đêm Hè','Khu 5 · Đêm Glamping','Bắt gặp sao băng cùng người ấy thì ước gì cũng linh'],
+];
+function safariSeenSet(){return new Set(lsGet('safari-seen-'+ME,[]))}
+function safariSee(ids){
+ const S=safariSeenSet();let added=0;
+ for(const id of ids)if(!S.has(id)){S.add(id);added++}
+ if(added)lsSet('safari-seen-'+ME,[...S]);
+ return S;
+}
+if(IS_SAFARI){
+ const smap={safari:['giraffe','fennec'],safaripanda:['panda'],safariflamingo:['flamingo','capybara'],safarikoala:['kangaroo','capybara'],safaricamp:['fennec','firefly']};
+ if(smap[KIND])safariSee(smap[KIND]);
+}
+function openSafariBook(){
+ const S=safariSeenSet(),done=S.size===SAFARI_SPECIES.length,claimed=lsGet('safari-claim-'+ME,0);
+ $('#infoT').textContent=`🦁 Sổ Tay 15 Loài Hoang Dã (${S.size}/${SAFARI_SPECIES.length})`;
+ $('#infoB').innerHTML=`<div id="sfBookBox"><p class="note" style="text-align:center">Đi khắp 5 khu Sở Thú Safari, lái Xe Jeep, nướng Kẹo Dẻo & ngắm Sao Băng để mở đủ 15 loài · trọn bộ thưởng <b>200.000đ</b>!</p>${done&&!claimed?'<button class="btn primary block" id="btnSfClaim" style="margin:8px 0">🏆 Nhận thưởng Nhà Thám Hiểm +200.000đ</button>':done?'<p style="text-align:center;color:#2e7d32;font-weight:700">🏆 Đã sưu tập trọn bộ 15/15 loài Safari!</p>':''}<div style="max-height:260px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">${SAFARI_SPECIES.map(([id,e,n,wh,d])=>{const ok=S.has(id);return`<div style="padding:7px 8px;border-radius:10px;background:${ok?'#f1f8e9':'#f5f5f5'};opacity:${ok?1:.6};font-size:12px"><div style="font-size:20px">${ok?e:'❓'} <b style="font-size:12px">${ok?esc(n):'Chưa bắt gặp'}</b></div><small style="color:#558b2f;display:block">${esc(wh)}</small><small style="opacity:.8">${ok?esc(d):'Hãy ghé khu này & tương tác để khám phá'}</small></div>`}).join('')}</div></div>`;
+ $('#mInfo').classList.add('on');
+ const cb=$('#btnSfClaim');if(cb)cb.onclick=async()=>{lsSet('safari-claim-'+ME,1);await walletAdd(200000);sfxChaching();burst(me,'🏆',10);kyAdd('🦁','Khám phá trọn bộ 15 loài Sở Thú Safari');toast('🏆 Chúc mừng Nhà Thám Hiểm Safari! +200.000đ vào ví chung');openSafariBook()};
+}
+function openJeepTour(){
+ $('#infoT').textContent='🚙 Tour Xe Jeep Safari Đôi';
+ $('#infoB').innerHTML=`<div id="jeepBox" style="text-align:center"><canvas id="jeepCv" width="320" height="165" style="width:100%;border-radius:12px;background:#f4b961"></canvas><p class="note" id="jeepMsg" style="margin:8px 0">Chọn cung đường lái xe Jeep thám hiểm cùng người ấy 🚙</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><button class="btn primary" data-jroute="lion">🦁 Đồi Sư Tử</button><button class="btn primary" data-jroute="hippo">🦛 Hồ Hà Mã</button><button class="btn primary" data-jroute="elephant">🐘 Rừng Voi</button></div></div>`;
+ $('#mInfo').classList.add('on');
+ drawJeepScene('lion');
+}
+function drawJeepScene(route){
+ const c=$('#jeepCv');if(!c)return;const x=c.getContext('2d'),gr=x.createLinearGradient(0,0,0,165);
+ if(route==='lion'){gr.addColorStop(0,'#ff9f43');gr.addColorStop(.55,'#feca57');gr.addColorStop(1,'#c8a055');safariSee(['lion','zebra','giraffe'])}
+ else if(route==='hippo'){gr.addColorStop(0,'#48dbfb');gr.addColorStop(.55,'#81ecec');gr.addColorStop(1,'#00a8a8');safariSee(['hippo','flamingo'])}
+ else{gr.addColorStop(0,'#55efc4');gr.addColorStop(.55,'#81c784');gr.addColorStop(1,'#2e7d32');safariSee(['elephant','giraffe'])}
+ x.fillStyle=gr;x.fillRect(0,0,320,165);
+ x.fillStyle='rgba(93,64,55,.45)';x.fillRect(0,126,320,39);
+ x.font='34px sans-serif';x.textAlign='center';x.fillText('🚙',56,130);
+ const beasts=route==='lion'?[['🦁',175,92],['🦓',250,104],['🦒',286,74]]:route==='hippo'?[['🦛',168,110],['🦩',248,96],['💧',210,124]]:[['🐘',180,96],['🐘',248,108],['🌴',290,74]];
+ for(const[e,cx,cy]of beasts){x.font='30px sans-serif';x.fillText(e,cx,cy)}
+ x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=3;x.strokeRect(6,6,308,153);
+ const m=$('#jeepMsg');
+ if(m)m.innerHTML=route==='lion'?'🦁 <b>Đồi Sư Tử:</b> Bắt gặp Sư Tử Bờm Vàng sưởi nắng & đàn Ngựa Vằn phi nước đại!':route==='hippo'?'🦛 <b>Hồ Hà Mã:</b> Chú Hà Mã ngâm mình mát rượi, vẫy tai chào xe Jeep của hai bạn!':'🐘 <b>Rừng Voi:</b> Gia đình Voi Thảo Nguyên vẫy vòi phun nước cầu vồng tặng hai đứa!';
+}
+async function feedGiraffe(){
+ const bal=await walletBal();if(bal<15000){toast('Cần 15.000đ mua bó lá non cho Hươu cao cổ 🦒');return}
+ await walletAdd(-15000);safariSee(['giraffe','fennec']);
+ for(let i=0;i<4;i++)setTimeout(()=>burst(me,rnd1(['🦒','🌿','💗','✨']),6),i*200);
+ NPCS.filter(n=>n.type==='giraffe').forEach(c=>burst(c,'🌿',5));
+ [659,784,988].forEach((f,i)=>tone(f,.12,'triangle',.04,i*.09));
+ if(livePa()&&!lsGet('gfeed-'+ME+'-'+ymd(),0)){lsSet('gfeed-'+ME+'-'+ymd(),1);addLove(3)}
+ toast('🦒 Hươu cao cổ cúi chiếc cổ dài ăn lá non rồi liếm má hai bạn siêu đáng yêu!');
+}
+async function feedPanda(){
+ const bal=await walletBal();if(bal<15000){toast('Cần 15.000đ mua giỏ măng non cho Gấu Trúc 🐼');return}
+ await walletAdd(-15000);safariSee(['panda','redpanda']);
+ for(let i=0;i<4;i++)setTimeout(()=>burst(me,rnd1(['🐼','🎋','💗','🍎']),6),i*200);
+ NPCS.filter(n=>n.type==='panda'||n.type==='redpanda').forEach(c=>burst(c,'🎋',5));
+ [784,988,1175].forEach((f,i)=>tone(f,.12,'triangle',.04,i*.09));
+ if(livePa()&&!lsGet('pfeed-'+ME+'-'+ymd(),0)){lsSet('pfeed-'+ME+'-'+ymd(),1);addLove(3)}
+ toast('🐼 Gấu Trúc Bánh Bao ôm giỏ măng lăn 3 vòng cảm ơn hai bạn!');
+}
+function watchFlamingoHeart(){
+ safariSee(['flamingo','capybara','swan']);
+ [523,659,784,1047].forEach((f,i)=>tone(f,.15,'sine',.05,i*.09));
+ for(let i=0;i<5;i++)setTimeout(()=>burst(me,rnd1(['🦩','💗','🦫','✨']),7),i*210);
+ send('emo',{e:'🦩',burst:'💗'});
+ if(livePa()&&!lsGet('flm-'+ME+'-'+ymd(),0)){lsSet('flm-'+ME+'-'+ymd(),1);addLove(3);kyAdd('🦩','Ngắm Đôi Hồng Hạc ghép Trái Tim ở Đảo Hồng Hạc')}
+ toast('🦩 Đôi Hồng Hạc cùng cúi đầu ghép thành trái tim hồng rực · Capybara gật gù vỗ tay!');
+}
+async function forageOutback(){
+ const k='outback-'+ME+'-'+ymd();
+ if(lsGet(k,0)){toast('🦘 Hôm nay bạn đã đút cà rốt & săn kho báu rừng Úc rồi, mai ghé tiếp nha!');return}
+ lsSet(k,1);safariSee(['kangaroo','koala','capybara']);
+ const r=Math.random();
+ const pr=r<.18?['🧡','Đá Hổ Phách Cổ Đại Quý Hiếm','neck:#ff8f00',180000]:r<.55?['🪶','Trâm Lông Công Óng Ánh','acc:flower',80000]:['🪵','Vòng Tay Gỗ Trầm Hương May Mắn','brace:#8d6e63',50000];
+ await closetAdd({n:pr[1],e:pr[0],w:pr[2]});await walletAdd(pr[3]);
+ [1047,1319,1568].forEach((f,i)=>tone(f,.14,'sine',.05,i*.08));
+ burst(me,'🦘',8);sfxChaching();
+ toast(`🦘 Chuột túi ăn cà rốt xong chỉ bạn kho báu: ${pr[1]} (đã vào 🎒) + thưởng ${vnd(pr[3])}!`);
+}
+let MSH_TM=0,MSH_P=0,MSH_DIR=1;
+function openMarshmallow(){
+ clearInterval(MSH_TM);MSH_P=10;MSH_DIR=1;
+ $('#infoT').textContent='🔥 Nướng Kẹo Dẻo Marshmallow Đôi';
+ $('#infoB').innerHTML=`<div id="mshBox" style="text-align:center"><p class="note">Bấm <b>🍢 Rút xiên!</b> đúng lúc thanh trượt vào <b>vùng vàng ruộm (55%–80%)</b> để kẹo dẻo thơm ngon nhất!</p><div style="font-size:48px;margin:6px 0" id="mshIco">🍡🔥</div><div style="position:relative;height:20px;border-radius:10px;background:#eceff1;overflow:hidden;margin:10px 0"><div style="position:absolute;left:55%;width:25%;top:0;bottom:0;background:#ffd54f"></div><div style="position:absolute;left:80%;right:0;top:0;bottom:0;background:#5d4037;opacity:.5"></div><div id="mshBar" style="position:absolute;left:10%;top:0;bottom:0;width:8px;border-radius:4px;background:#ff4081"></div></div><button class="btn primary block" data-msh="stop">🍢 Rút xiên kẹo ngay!</button><p class="note" id="mshMsg" style="margin-top:8px">Kẹo chín vàng ruộm bên lửa trại (+5 💗 khi nướng cùng nhau)</p></div>`;
+ $('#mInfo').classList.add('on');
+ MSH_TM=setInterval(()=>{
+  if(!$('#mshBar')||!$('#mInfo').classList.contains('on')){clearInterval(MSH_TM);return}
+  MSH_P+=MSH_DIR*3.5;if(MSH_P>=96){MSH_P=96;MSH_DIR=-1}else if(MSH_P<=4){MSH_P=4;MSH_DIR=1}
+  $('#mshBar').style.left=MSH_P+'%';
+ },45);
+}
+function stopMarshmallow(){
+ clearInterval(MSH_TM);
+ const ok=MSH_P>=55&&MSH_P<=80,burn=MSH_P>80;
+ const m=$('#mshMsg'),ic=$('#mshIco');
+ safariSee(['firefly']);
+ if(ok){
+  if(ic)ic.textContent='🍡✨😋';if(m)m.innerHTML='✨ <b>HOÀN HẢO!</b> Kẹo dẻo Marshmallow vàng ruộm tan chảy trong miệng!';
+  [784,988,1175,1568].forEach((f,i)=>tone(f,.14,'triangle',.05,i*.08));
+  burst(me,'🍡',8);send('eat',{e:'🍡',drink:false});
+  const duo=livePa(),k='msh-'+ME+'-'+ymd();
+  if(duo&&!lsGet(k,0)){lsSet(k,1);addLove(5);kyAdd('🔥','Nướng Kẹo Dẻo Marshmallow vàng ruộm đêm Glamping')}
+  toast(duo?'🔥🍡 Kẹo dẻo chín vàng ruộm ngọt lịm cùng người ấy · +5 điểm yêu thương 💗!':'🔥🍡 Kẹo dẻo Marshmallow chín vàng hoàn hảo, ngon xỉu!');
+ }else if(burn){
+  if(ic)ic.textContent='🖤💨😆';if(m)m.innerHTML='😆 Ôi hơi khét xíu rồi! Thử xiên mới nha!';
+  tone(220,.18,'sawtooth',.03);
+ }else{
+  if(ic)ic.textContent='🍡❄️';if(m)m.innerHTML='🥺 Kẹo còn hơi sống, để lâu thêm chút nữa nha!';
+  tone(330,.12,'sine',.03);
+ }
+ const btn=document.querySelector('#mshBox [data-msh]');if(btn){btn.dataset.msh='again';btn.textContent='🔥 Nướng thêm xiên nữa'}
+}
+function watchMeteor(){
+ window.__meteorT=NOW+12000;
+ safariSee(['meteor','firefly']);
+ [1047,1319,1568,2093].forEach((f,i)=>tone(f,.18,'sine',.04,i*.1));
+ for(let i=0;i<6;i++)setTimeout(()=>burst(me,rnd1(['🌠','✨','🌌','💗']),7),i*220);
+ send('emo',{e:'🌠',burst:'✨'});
+ const duo=livePa(),k='met-'+ME+'-'+ymd();
+ if(duo&&!lsGet(k,0)){lsSet(k,1);addLove(3);kyAdd('🌠','Cùng ngắm Mưa Sao Băng ở Khu Cắm Trại Đêm Sao')}
+ toast(duo?`🌠 Mưa sao băng rực sáng trên bầu trời Glamping! Hai bạn cùng nhắm mắt ước nguyện · +3 💗`:'🌠 Mưa sao băng đang xẹt ngang bầu trời đêm Glamping! Nhanh tay nhắm mắt cầu nguyện nào ✨');
+}
+document.addEventListener('click',e=>{
+ const jr=e.target.closest('#jeepBox [data-jroute]');if(jr){ac();tone(520,.09,'sine',.04);drawJeepScene(jr.dataset.jroute);return}
+ const mb=e.target.closest('#mshBox [data-msh]');if(mb){ac();if(mb.dataset.msh==='stop')stopMarshmallow();else openMarshmallow()}
+});
+if(DEMO){console.assert(SAFARI_ROOMS.length===5&&SAFARI_SPECIES.length===15,'safari 5 zones & 15 species');window.__safari={openSafariBook,openJeepTour,drawJeepScene,feedGiraffe,feedPanda,watchFlamingoHeart,forageOutback,openMarshmallow,stopMarshmallow,watchMeteor,safariSeenSet}}
 
 if(DEMO)window.__bua={buaSpawn,NPC_AV,BUA_LINES,BUA_MENU,npcMenu,get NPCS(){return NPCS}};// chỉ để thử ở demo
 </script>

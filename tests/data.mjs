@@ -262,3 +262,15 @@ console.log('grand oceanarium 5 zones ok');
   assert((src.match(/\{e:'[^']+',n:'[^']+',d:'/g) || []).length >= 8, 'cần ít nhất 8 mẫu phòng');
 }
 console.log('room templates ok');
+// --- Sở Thú Safari & Khu Cắm Trại Đêm Sao (5 Khu) ---
+{
+  const src = readFileSync(new URL('../room.html', import.meta.url), 'utf8');
+  for (const r of ['safari', 'safaripanda', 'safariflamingo', 'safarikoala', 'safaricamp']) {
+    assert(src.includes("'room-" + r + "':'đang"), 'thiếu nhãn trạng thái safari ' + r);
+  }
+  for (const t of ['jeepcar', 'giraffedeck', 'safariboard', 'bamboogrove', 'redpandatree', 'flamingolake', 'swanboat', 'koalatree', 'kangaroodeck', 'glamptent', 'campfire']) {
+    assert(src.includes(' ' + t + ':{n:'), 'thiếu khu Safari trong CAT: ' + t);
+  }
+  assert(src.includes('const SAFARI_SPECIES=['), 'thiếu sổ loài Safari SAFARI_SPECIES');
+}
+console.log('safari 5 zones ok');

@@ -12,7 +12,7 @@ Phiên mới đọc file này trước. Nếu file và code nói khác nhau, tin
 ## App
 - Đây là PWA (web app cài lên điện thoại như app) cho một cặp đôi, viết bằng HTML/JS thuần, không có bước build. Repo `hiull/tomortle`, chạy trên **GitHub Pages**.
 - **Triển khai (kèm kiểm tra TRƯỚC và SAU mỗi lần push):**
-  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v117`).
+  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v118`).
   - Mỗi lần sửa `app.css`, tăng `?v=` của nó trong mọi trang `.html` và trong `sw.js` (hiện là `v=17`).
   - **Trước khi push:** chạy `node tests/data.mjs` + bài thử Playwright trên máy chủ tại chỗ (`python -m http.server 8765`, mở với `?demo`).
   - **Push:** Commit rồi `git push origin main` (chủ app đã đồng ý đẩy thẳng lên `main`).
@@ -123,6 +123,10 @@ Khối cuối `room.html` (tìm `Tết · 🎹`). Hook demo: `window.__plus3`. T
   - `mall19` (Thuỷ Cung Đại Dương + `aquatunnel` Đường hầm kính ngắm cá & cho rùa ăn + `keeper_npc`), `mall20` (Sân Trượt Băng Bắc Âu + `icerink` lướt băng & đắp người tuyết đôi + `skater_npc`), `mall21` (Cà phê Thú Cưng + `petplayground` + 2 mèo Ragdoll/Munchkin chạy thật + `petcafe_npc`), `mall22` (Công viên Đu Quay & Lễ Đường Hoa + `ferriswheel` cabin đôi ngắm đêm + `weddingarch` trao nhẫn & lưu Lời Hẹn Ước chung khoá `vows` + `cupid_npc`).
   - App điện thoại mới `📖 Sổ Tượng` (`dex`): theo dõi đủ 11 bộ × 6 = **66 bé Blind Box** (thêm 2 bộ `pets`, `winter`), đủ 6/6 bé một bộ nhận thưởng 100.000đ (`dex-claim-<id>`), có nút đi thẳng tới quầy bán.
   - Ốp lưng điện thoại ở T6 (`pcase:#màu:kiểu` trong `WEAR_KEYS`): gắn ốp tai thỏ, gấu dâu, nơ ballet, mèo 3D, hoa nhí, sao băng lên thẳng điện thoại cầm trên tay (`drawPhoneHand`) và viền máy `#phF[data-case]`.
+- **🦁 Sở Thú Safari & Khu Cắm Trại Đêm Sao (`room.html`, `index.html`):**
+  - 5 khu độc lập (`SAFARI_ROOMS`: `safari` Thảo nguyên Jeep, `safaripanda` Rừng Gấu Trúc Đỏ, `safariflamingo` Đảo Hồng Hạc & Capybara, `safarikoala` Thung lũng Koala & Chuột Túi, `safaricamp` Khu Cắm Trại Đêm Sao Glamping), vào từ dock `🦁 Safari`, trang chủ `index.html`, cửa nhà, bản đồ `🗺️`. Chuyển giữa 5 khu 0ms (`safariKind`).
+  - Cảnh quan ngoài trời động `drawSafariWall(w)` (thảo nguyên bao báp, rừng tre đung đưa, đầm hồng hạc, đồi đỏ Úc, bầu trời đêm sao băng) + 11 đồ tương tác trong `CAT` (`jeepcar`, `giraffedeck`, `safariboard`, `bamboogrove`, `redpandatree`, `flamingolake`, `swanboat`, `koalatree`, `kangaroodeck`, `glamptent`, `campfire`).
+  - 7 thú chạy tự do (`giraffe`, `panda`, `redpanda`, `flamingo`, `capybara`, `kangaroo`, `fox`) + `ranger_npc` + Sổ 15 loài `SAFARI_SPECIES` (đủ 15/15 thưởng 200.000đ) + Tour Xe Jeep 3 tuyến (`openJeepTour`), Nướng Kẹo Dẻo Marshmallow căn độ chín (`openMarshmallow`), Săn kho báu rừng Úc (`forageOutback`), Ngắm Mưa Sao Băng (`watchMeteor`). Hook demo `window.__safari`.
 - **🏡 Mẫu phòng (`room.html`, tab đầu trong ✏️ Trang trí):** `ROOM_TPL` 8 mẫu (Công chúa hồng, Tối giản Hàn Quốc, Nhà gỗ, Góc game neon, Vườn nhiệt đới, Giáng sinh, Thư viện, Tổ ấm hai đứa). `tplApply`: phòng ngủ xếp lại toàn bộ; phòng khác trong nhà giữ đồ chức năng, chỉ thay đồ trong `TPL_DECO`; đồ mua về (`buy:1`, giờ `wallPlace` cũng gắn `buy`) luôn giữ. `TPL_UNDO` hoàn tác 1 bước; mẫu tự lưu ở localStorage `tpl-my-<id>` (tối đa 4). Hook demo `window.__tpl`.
 - **Đại Thủy Cung 5 Khu (`🐋 Thủy cung`, `room.html`, `index.html`):**
   - 5 khu độc lập (`AQUA_ROOMS`: `aqua` Vòm Cá Mập Voi, `aquajelly` Cung điện Sứa Phát Sáng, `aquapenguin` Đảo Băng Cánh Cụt & Beluga, `aquacoral` Rạn San Hô & Vực Thẳm, `aquashow` Sân Khấu Cá Heo & Bàn Ăn Đáy Biển), vào thẳng từ nút `🐋 Thủy cung` trên `#dock`, trang chủ `index.html`, cửa nhà, bản đồ `🗺️`, hoặc Đường hầm kính T19 TTTM.
