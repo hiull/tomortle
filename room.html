@@ -254,7 +254,8 @@ setTimeout(()=>window.__carDone(),9000)}catch(e){}})();
         <div class="sw" id="selSw" style="width:100%;margin:2px 0 0"></div>
         <div class="row hidden" id="wallMove" style="gap:6px;width:100%"><button class="btn small" id="wL">◀</button><button class="btn small" id="wR">▶</button><button class="btn small" id="wSide">Đổi bức tường</button></div>
       </div>
-      <div class="tabs2" id="dTabs"><button data-t="items" class="on">Đồ đạc</button><button data-t="wall">Đồ treo tường</button><button data-t="style">Tường & sàn</button></div>
+      <div class="tabs2" id="dTabs"><button data-t="tpl">🏡 Mẫu phòng</button><button data-t="items" class="on">Đồ đạc</button><button data-t="wall">Đồ treo tường</button><button data-t="style">Tường & sàn</button></div>
+      <div id="dTpl" class="hidden"></div>
       <div id="dItems" class="cat"></div>
       <div id="dWall" class="cat hidden"></div>
       <div id="dStyle" class="hidden">
@@ -305,6 +306,7 @@ setTimeout(()=>window.__carDone(),9000)}catch(e){}})();
 .rcp{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}.rcp>b{font-size:30px;width:40px;text-align:center}.rcp span{flex:1;font-size:14px}.rcp small{display:block;font-size:12px;color:var(--muted)}.rcp small i{font-style:normal}.rcp small i.no{color:#e63946;text-decoration:line-through}.rcp button{white-space:nowrap}
 .dirf{margin:10px 0 6px;font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px}.dirf small{font-weight:600;color:var(--muted)}.dirg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.dirg button{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px;cursor:pointer;color:var(--ink);font-weight:700;font-size:13px}.dirg button b{font-size:22px}.dirg button small{display:block;font-weight:600;color:var(--muted);font-size:11px}.dirg button.here{border-color:var(--accent)}
 .wxchip{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:4;border:1px solid var(--line);background:rgba(255,255,255,.88);border-radius:999px;padding:5px 11px;font:800 13px "Be Vietnam Pro",sans-serif;color:#3a2430;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.tplg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}.tplc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px;cursor:pointer;color:var(--ink);font-family:inherit}.tplc b{font-size:13px}.tplc small{font-size:11px;color:var(--muted);line-height:1.25}.tplsw{width:100%;height:40px;border-radius:10px;display:grid;place-items:center;font-size:22px;margin-bottom:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.tplc i{position:absolute;top:4px;right:7px;font-style:normal;font-size:13px}
 .loveb{position:absolute;top:10px;right:10px;background:rgba(255,255,255,.88);border-radius:999px;padding:5px 11px;font-weight:800;font-size:13px;color:#e0457b;box-shadow:0 2px 8px rgba(224,69,123,.2);pointer-events:none}
 .scene{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:20px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4);z-index:5;padding:20px}.scene.on{display:flex;animation:scfade .6s}.scene small{font-size:14px;font-weight:600;display:block;margin-top:6px}
 .scene.steam{background:radial-gradient(circle at 50% 60%,rgba(255,255,255,.85),rgba(190,230,255,.92));color:#2a6f97;text-shadow:none;backdrop-filter:blur(6px)}
@@ -2468,7 +2470,7 @@ const USE_RE=/^(wall|book|stat|toy|blind|fig|pet|home|appl|kit|sleep|gym|med):/;
 const USE_LBL={wall:'🖼️ Treo lên tường',book:'📖 Đọc',stat:'✍️ Viết thư',toy:'🎈 Chơi',blind:'🎁 Mở hộp',fig:'👀 Ngắm',pet:'🐾 Cho bé',home:'🏠 Đặt vào phòng',appl:'🔌 Bật',kit:'🍳 Mang vào bếp',sleep:'😴 Dùng',gym:'💪 Tập',med:'💊 Dùng'};
 const BOOKQ={novel:['“Khi bạn thật lòng mong muốn điều gì, cả vũ trụ sẽ hợp lực giúp bạn.”','“Người ta chỉ nhìn thấy rõ bằng trái tim.”','Đọc tới chương cảm động, rơm rớm nước mắt 🥲'],self:['Ghi chú: khen người ấy 3 lần mỗi ngày ✍️','“Hãy thành thật khen ngợi người khác.” · nghe có lý ghê','Đọc xong thấy mình tốt lên 1% 🌱'],comic:['Cười muốn xỉu ở trang 12 🤣','Mèo máy lại lấy bảo bối ra rồi 🔮','Hung thủ là… thôi không spoil 🤫'],love:['Ngôn ngữ yêu của người ấy là gì nhỉ? Lời nói, quà, thời gian, cử chỉ hay chạm 🤔','Đọc xong muốn đi ôm người ấy liền 🫂','Điều số 37: cùng ngắm bình minh 🌅'],cook:['Học được món canh chua, tối nay nấu thử 🍲','Bí quyết: nêm nếm bằng cả tình yêu 🧂'],learn:['Học thêm 10 từ mới: I miss you, I love you… 📚','Practice makes perfect 💪'],travel:['Đánh dấu chỗ muốn đi: Hà Giang, Phú Quốc, Đà Lạt 📍','Nhìn ảnh mà muốn xách balo lên đi 🎒']};
 function bagTake(n){const L=BAG.cl[ME]||[];const i=L.findIndex(y=>y.n===n);if(i<0)return false;L.splice(i,1);return true}
-function wallPlace(t,c){if(!WCAT[t])return false;const wi={id:nid(),t,w:'A',p:0};if(c)wi.c=c;for(const w of['A','B'])for(let p=0;p<N;p++)if(wallFits(wi,w,p)){wi.w=w;wi.p=p;R.walls.push(wi);saveRoom();return true}return false}
+function wallPlace(t,c){if(!WCAT[t])return false;const wi={id:nid(),t,w:'A',p:0,buy:1};if(c)wi.c=c;for(const w of['A','B'])for(let p=0;p<N;p++)if(wallFits(wi,w,p)){wi.w=w;wi.p=p;R.walls.push(wi);saveRoom();return true}return false}
 function xmasGift(){const k='xmas-'+ME+'-'+ymd();if(lsGet(k,0)){toast('🎅 Hôm nay mở quà rồi, mai quay lại nha');return}lsSet(k,1);const n=rnd1([20000,50000,50000,100000,200000]);walletAdd(n);burst(me,'🎁',6);[784,988,1175,1568].forEach((f,i)=>tone(f,.15,'triangle',.05,i*.1));toast(`🎁 Mở quà dưới cây thông: lì xì ${vnd(n)} vào ví chung 🎄`)}
 function homePlace(t,c){if(!CAT[t])return false;const it={id:nid(),t,x:0,y:0,r:0,c:c||CAT[t].c,buy:1};const order=[];for(let x=0;x<N;x++)for(let y=0;y<N;y++)order.push([x,y]);order.sort((a,b2)=>Math.hypot(a[0]-3.5,a[1]-3.5)-Math.hypot(b2[0]-3.5,b2[1]-3.5));
  for(const[x,y]of order)for(const r of[0,1])if(fits(it,x,y,r)&&!(Math.floor(me.x)===x&&Math.floor(me.y)===y&&!CAT[t].flat)){it.x=x;it.y=y;it.r=r;R.items.push(it);BM=blockedMap();saveRoom();return true}return false}
@@ -3003,7 +3005,7 @@ $('#dItems').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t
  for(const[x,y]of order)for(const r of[0,1])if(fits(it,x,y,r)&&!(Math.floor(me.x)===x&&Math.floor(me.y)===y&&!CAT[t].flat)){it.x=x;it.y=y;it.r=r;R.items.push(it);sel={kind:'item',ref:it};BM=blockedMap();saveRoom();syncDecorUI();toast('Đã đặt '+CAT[t].n+' · kéo để dời chỗ');return}
  toast('Phòng hết chỗ rồi 😅 cất bớt đồ nhé')};
 $('#dWall').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.k;const wi={id:nid(),t,w:'A',p:0};for(const w of['A','B'])for(let p=0;p<N;p++)if(wallFits(wi,w,p)){wi.w=w;wi.p=p;R.walls.push(wi);sel={kind:'wall',ref:wi};saveRoom();syncDecorUI();return}toast('Tường hết chỗ rồi')};
-$('#dTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#dTabs button').forEach(x=>x.classList.toggle('on',x===b));$('#dItems').classList.toggle('hidden',b.dataset.t!=='items');$('#dWall').classList.toggle('hidden',b.dataset.t!=='wall');$('#dStyle').classList.toggle('hidden',b.dataset.t!=='style');syncStyleUI()};
+$('#dTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#dTabs button').forEach(x=>x.classList.toggle('on',x===b));$('#dTpl').classList.toggle('hidden',b.dataset.t!=='tpl');if(b.dataset.t==='tpl')drawTpl();$('#dItems').classList.toggle('hidden',b.dataset.t!=='items');$('#dWall').classList.toggle('hidden',b.dataset.t!=='wall');$('#dStyle').classList.toggle('hidden',b.dataset.t!=='style');syncStyleUI()};
 function syncStyleUI(){$('#swWall').innerHTML=WALLC.map(c=>`<button data-c="${c}" style="background:${c}" class="${R.wall.c===c?'on':''}"></button>`).join('');$('#swFloor').innerHTML=FLOORC.map(c=>`<button data-c="${c}" style="background:${c}" class="${R.floor.c===c?'on':''}"></button>`).join('');
  $('#chWall').innerHTML=Object.entries(WPAT).map(([k,v])=>`<button data-p="${k}" class="${R.wall.p===k?'on':''}">${v}</button>`).join('');$('#chFloor').innerHTML=Object.entries(FPAT).map(([k,v])=>`<button data-p="${k}" class="${R.floor.p===k?'on':''}">${v}</button>`).join('')}
 $('#swWall').onclick=e=>{const b=e.target.closest('button');if(!b)return;R.wall.c=b.dataset.c;saveRoom();syncStyleUI()};
@@ -3011,6 +3013,58 @@ $('#swFloor').onclick=e=>{const b=e.target.closest('button');if(!b)return;R.floo
 $('#chWall').onclick=e=>{const b=e.target.closest('button');if(!b)return;R.wall.p=b.dataset.p;saveRoom();syncStyleUI()};
 $('#chFloor').onclick=e=>{const b=e.target.closest('button');if(!b)return;R.floor.p=b.dataset.p;saveRoom();syncStyleUI()};
 $('#bReset').onclick=()=>{if(!confirm('Đưa phòng về mặc định? (thú cưng và cây vẫn giữ)'))return;const d=defRoom();d.pet=R.pet;d.plant=R.plant;R=d;sel=null;BM=blockedMap();saveRoom();syncStyleUI();syncDecorUI()};
+/* ================= 🏡 Mẫu phòng: áp nhanh cả phong cách (tường, sàn, đồ đạc, đồ treo) · lưu mẫu riêng · hoàn tác ================= */
+// phòng ngủ: xếp lại toàn bộ theo mẫu · phòng khác trong nhà: giữ đồ chức năng (bếp, bồn tắm, xe…), chỉ thay đồ trang trí trong TPL_DECO · đồ mua về (buy) luôn giữ
+const TPL_DECO=new Set(['rug','plant','lamp','vase','teddy','armchair','beanbag','sidetable','screen','fireplace','monstera','cactus','xmastree','aquarium','cattree','grandclock','shelf','record','balloon','gift','petbed','figshelf','lantern']);
+const ROOM_TPL=[
+ {e:'🌸',n:'Công chúa hồng',d:'Giường hồng, bàn trang điểm, gấu bông, đèn dây',wall:{c:'#f9cfe0',p:'hearts'},floor:{c:'#fde4ec',p:'carpet'},
+  items:[['bed',0,0,0,'#ffb3c9'],['rug',2,2,0,'#ffd6e5'],['wardrobe',2,0,0,'#f6e1ea'],['vanity',3,0,0,'#fbeff2'],['lamp',5,0,0,'#ffe08a'],['plant',6,0,0],['teddy',7,0,0,'#f8bbd0'],['armchair',7,3,3,'#f4a6c0'],['sidetable',7,4,3,0,{on:1}],['beanbag',5,5,0,'#ffafcc'],['vase',0,3,1],['petbed',3,5,0],['balloon',7,7,0]],
+  walls:[['fairy','A',0],['window','A',3],['painting','A',6,'#ffafcc'],['mirror','B',1],['clock','B',3]]},
+ {e:'☁️',n:'Tối giản Hàn Quốc',d:'Trắng kem, gỗ sáng, ít đồ mà thoáng',wall:{c:'#fff5e1',p:'plain'},floor:{c:'#f1d3b3',p:'wood'},
+  items:[['bed',0,0,0,'#ffffff'],['sidetable',2,0,0],['lamp',3,0,0,'#fff1e6'],['shelf',6,0,0,'#d9a87c'],['plant',7,0,0],['desk',7,2,3,'#e9c9a8'],['chair',6,2,0,'#ffffff'],['rug',2,3,0,'#fff1e6'],['beanbag',3,4,0,'#f6f0e8'],['record',7,4,3],['monstera',7,6,0],['petbed',4,6,0]],
+  walls:[['frame','A',2],['window','A',4],['clock','B',2],['wallshelf','B',3]]},
+ {e:'🪵',n:'Nhà gỗ ấm cúng',d:'Lò sưởi, ghế bành, đồng hồ quả lắc',wall:{c:'#d8c3a5',p:'brick'},floor:{c:'#c69c72',p:'herring'},
+  items:[['bed',0,0,0,'#e9c46a'],['shelf',2,0,0,'#c99b74'],['fireplace',3,0,0,0,{on:1}],['grandclock',5,0,0],['plant',7,0,0],['rug',3,2,0,'#a26769'],['armchair',3,2,2,'#a26769'],['armchair',4,2,2,'#a26769'],['sidetable',2,2,0,0,{on:1}],['vase',0,3,1],['record',7,4,3],['petbed',4,5,0],['teddy',6,6,0,'#d4a373'],['cattree',7,7,0]],
+  walls:[['painting','A',1,'#e9c46a'],['window','A',6],['frame','B',2],['wallplant','B',3]]},
+ {e:'🎮',n:'Góc game neon',d:'Hai bàn máy, ghế lười, đèn neon tím xanh',wall:{c:'#3d3459',p:'stripes'},floor:{c:'#cdb4db',p:'carpet'},
+  items:[['bed',0,0,0,'#9b86d1'],['plant',2,0,0],['desk',3,0,0,'#6d6875'],['desk',4,0,0,'#6d6875'],['chair',3,1,0,'#e63946'],['chair',4,1,0,'#e63946'],['tv',6,0,0,'#2b2d42'],['rug',4,3,0,'#7b2cbf'],['beanbag',5,3,0,'#b8a1e3'],['beanbag',6,3,0,'#80cbc4'],['gametable',5,4,0],['record',0,3,1],['figshelf',7,6,3],['petbed',2,5,0]],
+  walls:[['clock','A',1],['neon','A',3,'#ff4fd8'],['painting','A',6,'#7b2cbf'],['neon','B',2,'#33e1ff']]},
+ {e:'🌴',n:'Vườn nhiệt đới',d:'Cây xanh, bể cá, võng đung đưa',wall:{c:'#e8f1d8',p:'flowers'},floor:{c:'#c69c72',p:'deck'},
+  items:[['bed',0,0,0,'#b5e48c'],['monstera',2,0,0],['cactus',3,0,0],['plant',4,0,0],['aquarium',5,0,0],['monstera',7,0,0],['rug',2,3,0,'#90be6d'],['beanbag',6,3,0,'#80cbc4'],['hammock',4,5,0,'#ffcc80'],['petbed',3,6,0],['lantern',7,6,0],['flowerbed',0,7,0]],
+  walls:[['wallplant','A',1],['window','A',3],['wallplant','A',6],['garland','B',1],['clock','B',3]]},
+ {e:'🎄',n:'Giáng sinh ấm áp',d:'Cây thông, lò sưởi, hộp quà, dây đèn',wall:{c:'#fde2c8',p:'gingham'},floor:{c:'#c69c72',p:'wood'},
+  items:[['bed',0,0,0,'#e63946'],['sidetable',2,0,0,0,{on:1}],['fireplace',3,0,0,0,{on:1}],['lamp',5,0,0,'#ffe08a'],['gift',6,0,0,'#ff8fab'],['xmastree',7,0,0],['gift',7,1,0,'#e63946'],['armchair',3,2,2,'#c62828'],['armchair',4,2,2,'#c62828'],['rug',3,3,0,'#e63946'],['teddy',0,3,0,'#d4a373'],['record',7,4,3],['petbed',5,5,0]],
+  walls:[['fairy','A',0],['window','A',5],['garland','B',1],['frame','B',3]]},
+ {e:'📚',n:'Thư viện mơ màng',d:'Kệ sách kín tường, đàn piano, kính thiên văn',wall:{c:'#dbe7f3',p:'panel'},floor:{c:'#9c6b4f',p:'herring'},
+  items:[['bed',0,0,0,'#cdb4db'],['shelf',2,0,0],['shelf',3,0,0],['shelf',4,0,0],['shelf',5,0,0],['grandclock',6,0,0],['plant',7,0,0],['desk',0,3,1,'#e9c9a8'],['chair',1,3,0,'#a2d2ff'],['lamp',6,2,0],['armchair',5,3,0,'#3d5a80'],['sidetable',6,3,0,0,{on:1}],['rug',4,4,0,'#bde0fe'],['piano',7,5,3],['telescope',7,7,0],['petbed',2,6,0]],
+  walls:[['clock','A',1],['painting','A',3,'#90caf9'],['wallshelf','A',5],['window','B',2]]},
+ {e:'💑',n:'Tổ ấm hai đứa',d:'Đủ đồ hẹn hò: TV, sofa, caro, máy ảnh, hòm thư',wall:{c:'#ffe5ec',p:'polka'},floor:{c:'#f1d3b3',p:'wood'},
+  items:[['bed',0,0,0,'#ff8fab'],['teddy',2,0,0,'#d4a373'],['tv',3,0,0],['lamp',5,0,0],['plant',6,0,0],['fridge',7,0,0],['phone',7,2,3],['record',7,3,3],['rug',3,2,0,'#ffd6e5'],['sofa',3,4,2,'#f4a6c0'],['desk',0,3,1],['wardrobe',0,4,1],['gametable',6,4,0],['chair',6,5,0],['radio',7,5,3],['camera',7,6,3],['gift',7,7,0],['mailbox',0,7,1],['petbed',3,6,0],['easel',5,7,0]],
+  walls:[['garland','A',0],['window','A',3],['clock','A',5],['calendar','A',6],['frame','B',1],['mirror','B',3]]}];
+if(DEMO)console.assert(ROOM_TPL.every(T=>T.items.every(i=>CAT[i[0]])&&T.walls.every(w=>WCAT[w[0]])),'mẫu phòng có đồ lạ');
+const TPL_MY='tpl-my-'+ME;let TPL_UNDO=null;
+const tplWallKeep=w=>WCAT[w.t].fixed||w.buy||w.t==='license'||w.t==='medal';
+function tplApply(T,ask=true){if(!IS_HOME){toast('🏡 Mẫu phòng chỉ dùng trong nhà nha');return null}const full=KIND==='room'||T.kind===KIND;
+ if(ask&&!confirm(`Áp mẫu “${T.n}”? ${full?'Đồ đạc sẽ được xếp lại theo mẫu':'Giữ đồ chức năng của phòng, chỉ đổi tường, sàn & đồ trang trí'} · không thích thì bấm ↩️ Hoàn tác`))return null;
+ TPL_UNDO=JSON.parse(JSON.stringify({items:R.items,walls:R.walls,wall:R.wall,floor:R.floor}));
+ R.wall=Object.assign({},T.wall);R.floor=Object.assign({},T.floor);R.items=R.items.filter(i=>i.buy||(!full&&!TPL_DECO.has(i.t)));R.walls=R.walls.filter(tplWallKeep);
+ const order=[];for(let x=0;x<N;x++)for(let y=0;y<N;y++)order.push([x,y]);order.sort((a,b)=>Math.hypot(a[0]-3.5,a[1]-3.5)-Math.hypot(b[0]-3.5,b[1]-3.5));
+ let placed=0,total=0;for(const[t,x,y,r,c,ex]of T.items){if(!CAT[t]||(!full&&!TPL_DECO.has(t)))continue;total++;const it=Object.assign({id:nid(),t,x,y,r:r|0,c:c||CAT[t].c},ex||{});
+  // shortcut: chỗ trong mẫu bị đồ giữ lại chiếm thì đặt vào ô trống gần giữa phòng nhất
+  let ok=fits(it,x,y,it.r);if(!ok)for(const[a,b]of order){for(const rr of[0,1])if(fits(it,a,b,rr)){it.x=a;it.y=b;it.r=rr;ok=true;break}if(ok)break}if(ok){R.items.push(it);placed++}}
+ let wp=0;for(const[t,w,p,c]of T.walls){if(!WCAT[t])continue;const wi={id:nid(),t,w,p};if(c)wi.c=c;let ok=wallFits(wi,w,p);if(!ok)for(const w2 of['A','B']){for(let p2=0;p2<N;p2++)if(wallFits(wi,w2,p2)){wi.w=w2;wi.p=p2;ok=true;break}if(ok)break}if(ok){R.walls.push(wi);wp++}}
+ sel=null;BM=blockedMap();fixMe();saveRoom();syncStyleUI();syncDecorUI();drawTpl();burst(me,T.e,8);[659,784,988,1319].forEach((f,i)=>tone(f,.14,'triangle',.04,i*.08));toast(`${T.e} Đã áp mẫu “${T.n}” · người ấy thấy ngay 💗`);return{placed,total,walls:wp}}
+function tplUndo(){if(!TPL_UNDO)return;Object.assign(R,TPL_UNDO);TPL_UNDO=null;sel=null;BM=blockedMap();fixMe();saveRoom();syncStyleUI();syncDecorUI();drawTpl();toast('↩️ Đã trả phòng về như cũ')}
+function tplSave(){const n=(prompt('Đặt tên cho mẫu phòng của bạn','Phòng của hai đứa')||'').trim().slice(0,24);if(!n)return;
+ const L=lsGet(TPL_MY,[]);L.unshift({my:1,e:'💾',n,d:'Lưu từ '+((HOME_ROOMS.find(h=>h[0]===KIND)||[0,'',''])[2]),kind:KIND,wall:Object.assign({},R.wall),floor:Object.assign({},R.floor),
+  items:R.items.filter(i=>!i.buy).map(i=>[i.t,i.x,i.y,i.r|0,i.c,Object.assign({},i.on?{on:1}:{},i.off?{off:1}:{})]),walls:R.walls.filter(w=>!tplWallKeep(w)).map(w=>[w.t,w.w,w.p,w.c])});
+ lsSet(TPL_MY,L.slice(0,4));drawTpl();sfx.pop();toast('💾 Đã lưu mẫu “'+n+'” · tối đa 4 mẫu, áp được ở mọi phòng trong nhà')}
+function drawTpl(){const el=$('#dTpl');if(!el)return;if(!IS_HOME){el.innerHTML='<p class="note">🏡 Mẫu phòng dùng ở các phòng trong nhà (phòng ngủ, phòng khách, bếp…)</p>';return}
+ const my=lsGet(TPL_MY,[]),card=(T,i,m)=>`<button class="tplc" data-tpl="${m?'m':'b'}${i}"><span class="tplsw" style="background:linear-gradient(135deg,${esc(T.wall.c)} 52%,${esc(T.floor.c)} 52%)">${T.e}</span><b>${esc(T.n)}</b><small>${esc(T.d)}</small>${m?`<i data-tpldel="${i}">✕</i>`:''}</button>`;
+ el.innerHTML=`${TPL_UNDO?'<button class="btn small" id="tplUndo" style="margin:4px 0 8px">↩️ Hoàn tác mẫu vừa áp</button>':''}<p class="note" style="margin:4px 0 6px">${KIND==='room'?'Chạm một mẫu để xếp lại cả phòng ngủ':'Phòng này giữ đồ chức năng, mẫu chỉ đổi tường, sàn & đồ trang trí'} · đồ mua về luôn được giữ</p><div class="tplg">${ROOM_TPL.map((T,i)=>card(T,i)).join('')}</div><h4 class="sub">💾 Mẫu của bạn</h4>${my.length?`<div class="tplg">${my.map((T,i)=>card(T,i,1)).join('')}</div>`:'<p class="note">Chưa lưu mẫu nào</p>'}<button class="btn small" id="tplSave" style="margin-top:6px">💾 Lưu phòng hiện tại thành mẫu</button>`}
+$('#dTpl').onclick=e=>{if(e.target.closest('#tplUndo')){tplUndo();return}if(e.target.closest('#tplSave')){tplSave();return}const d=e.target.closest('[data-tpldel]');if(d){const L=lsGet(TPL_MY,[]);L.splice(+d.dataset.tpldel,1);lsSet(TPL_MY,L);drawTpl();return}
+ const b=e.target.closest('[data-tpl]');if(!b)return;const v=b.dataset.tpl,T=v[0]==='m'?lsGet(TPL_MY,[])[+v.slice(1)]:ROOM_TPL[+v.slice(1)];if(T)tplApply(T)};
+if(DEMO)window.__tpl={ROOM_TPL,tplApply,tplUndo,tplSave,drawTpl};
 
 /* ================= avatar editor ================= */
 let AVD=null;const pv=$('#avPrev'),pg=pv.getContext('2d');

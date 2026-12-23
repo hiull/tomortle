@@ -255,3 +255,10 @@ console.log('wonderland 19-22 + pcase + dex ok');
   assert(src.includes('const AQUA_SPECIES=['), 'thiếu sổ sinh vật biển AQUA_SPECIES');
 }
 console.log('grand oceanarium 5 zones ok');
+// --- Mẫu phòng (template) ---
+{
+  const src = readFileSync(new URL('../room.html', import.meta.url), 'utf8');
+  assert(src.includes('const ROOM_TPL=[') && src.includes('data-t="tpl"') && src.includes('id="dTpl"'), 'thiếu tab Mẫu phòng');
+  assert((src.match(/\{e:'[^']+',n:'[^']+',d:'/g) || []).length >= 8, 'cần ít nhất 8 mẫu phòng');
+}
+console.log('room templates ok');
