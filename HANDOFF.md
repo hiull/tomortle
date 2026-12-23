@@ -12,7 +12,7 @@ Phiên mới đọc file này trước. Nếu file và code nói khác nhau, tin
 ## App
 - Đây là PWA (web app cài lên điện thoại như app) cho một cặp đôi, viết bằng HTML/JS thuần, không có bước build. Repo `hiull/tomortle`, chạy trên **GitHub Pages**.
 - **Triển khai (kèm kiểm tra TRƯỚC và SAU mỗi lần push):**
-  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v115`).
+  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v116`).
   - Mỗi lần sửa `app.css`, tăng `?v=` của nó trong mọi trang `.html` và trong `sw.js` (hiện là `v=17`).
   - **Trước khi push:** chạy `node tests/data.mjs` + bài thử Playwright trên máy chủ tại chỗ (`python -m http.server 8765`, mở với `?demo`).
   - **Push:** Commit rồi `git push origin main` (chủ app đã đồng ý đẩy thẳng lên `main`).
@@ -123,3 +123,7 @@ Khối cuối `room.html` (tìm `Tết · 🎹`). Hook demo: `window.__plus3`. T
   - `mall19` (Thuỷ Cung Đại Dương + `aquatunnel` Đường hầm kính ngắm cá & cho rùa ăn + `keeper_npc`), `mall20` (Sân Trượt Băng Bắc Âu + `icerink` lướt băng & đắp người tuyết đôi + `skater_npc`), `mall21` (Cà phê Thú Cưng + `petplayground` + 2 mèo Ragdoll/Munchkin chạy thật + `petcafe_npc`), `mall22` (Công viên Đu Quay & Lễ Đường Hoa + `ferriswheel` cabin đôi ngắm đêm + `weddingarch` trao nhẫn & lưu Lời Hẹn Ước chung khoá `vows` + `cupid_npc`).
   - App điện thoại mới `📖 Sổ Tượng` (`dex`): theo dõi đủ 11 bộ × 6 = **66 bé Blind Box** (thêm 2 bộ `pets`, `winter`), đủ 6/6 bé một bộ nhận thưởng 100.000đ (`dex-claim-<id>`), có nút đi thẳng tới quầy bán.
   - Ốp lưng điện thoại ở T6 (`pcase:#màu:kiểu` trong `WEAR_KEYS`): gắn ốp tai thỏ, gấu dâu, nơ ballet, mèo 3D, hoa nhí, sao băng lên thẳng điện thoại cầm trên tay (`drawPhoneHand`) và viền máy `#phF[data-case]`.
+- **Đại Thủy Cung 5 Khu (`🐋 Thủy cung`, `room.html`, `index.html`):**
+  - 5 khu độc lập (`AQUA_ROOMS`: `aqua` Vòm Cá Mập Voi, `aquajelly` Cung điện Sứa Phát Sáng, `aquapenguin` Đảo Băng Cánh Cụt & Beluga, `aquacoral` Rạn San Hô & Vực Thẳm, `aquashow` Sân Khấu Cá Heo & Bàn Ăn Đáy Biển), vào thẳng từ nút `🐋 Thủy cung` trên `#dock`, trang chủ `index.html`, cửa nhà, bản đồ `🗺️`, hoặc Đường hầm kính T19 TTTM.
+  - Tường kính toàn cảnh `drawAquaWall(w)` cao 150px ôm trọn 2 vách phòng (vẽ vector Cá Mập Voi đốm trắng 12m, Cá Đuối Manta, Sứa phát quang, Cá voi trắng Beluga & tảng băng, đàn cá san hô, Cá Heo nhảy nước, luồng nắng & bọt khí) kèm sàn nước gợn sáng `F.p === 'ocean'`.
+  - 8 mô hình tương tác mới trong `CAT` (`glassfloor`, `feeddeck`, `aquaboard`, `jellypillar` đổi màu đèn sứa, `penguinpool`, `touchpool` mò Ngọc Trai Đen/Hồng/Trắng mỗi ngày `huntPearl`, `minisub` Tàu Ngầm Vàng lặn 3 tầng 200m / 1.200m / 4.000m Mariana `openSubDive`, `dolphinpool` xem Show Cá Heo & Nàng Tiên Cá nhảy vòng tim `watchDolphinShow`) + 3 thú biển chạy tự do (`penguin`, `seal`, `otter`) + `📘 Sổ Sinh Vật Đại Dương` 18 loài (`AQUA_SPECIES`, đủ 18/18 thưởng +200.000đ).

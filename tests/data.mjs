@@ -243,3 +243,15 @@ console.log('mega mall 14-18 ok');
   assert(cases.length >= 8, 'thiếu ốp lưng gắn được: ' + cases.length);
 }
 console.log('wonderland 19-22 + pcase + dex ok');
+// --- Đại Thủy Cung 5 Khu (Grand Oceanarium) ---
+{
+  const src = readFileSync(new URL('../room.html', import.meta.url), 'utf8');
+  for (const r of ['aqua', 'aquajelly', 'aquapenguin', 'aquacoral', 'aquashow']) {
+    assert(src.includes("'room-" + r + "':'đang"), 'thiếu nhãn trạng thái thủy cung ' + r);
+  }
+  for (const t of ['glassfloor', 'feeddeck', 'aquaboard', 'jellypillar', 'penguinpool', 'touchpool', 'minisub', 'dolphinpool']) {
+    assert(src.includes(' ' + t + ':{n:'), 'thiếu khu trưng bày thủy cung trong CAT: ' + t);
+  }
+  assert(src.includes('const AQUA_SPECIES=['), 'thiếu sổ sinh vật biển AQUA_SPECIES');
+}
+console.log('grand oceanarium 5 zones ok');
