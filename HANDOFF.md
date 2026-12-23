@@ -12,7 +12,7 @@ Phiên mới đọc file này trước. Nếu file và code nói khác nhau, tin
 ## App
 - Đây là PWA (web app cài lên điện thoại như app) cho một cặp đôi, viết bằng HTML/JS thuần, không có bước build. Repo `hiull/tomortle`, chạy trên **GitHub Pages**.
 - **Triển khai (kèm kiểm tra TRƯỚC và SAU mỗi lần push):**
-  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v114`).
+  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v115`).
   - Mỗi lần sửa `app.css`, tăng `?v=` của nó trong mọi trang `.html` và trong `sw.js` (hiện là `v=17`).
   - **Trước khi push:** chạy `node tests/data.mjs` + bài thử Playwright trên máy chủ tại chỗ (`python -m http.server 8765`, mở với `?demo`).
   - **Push:** Commit rồi `git push origin main` (chủ app đã đồng ý đẩy thẳng lên `main`).
@@ -119,3 +119,7 @@ Khối cuối `room.html` (tìm `Tết · 🎹`). Hook demo: `window.__plus3`. T
   - `mall13` (Công nghệ & Đời sống 2026), `mall14` (Hoa tươi · Gấu bông & Quà hẹn hò), `mall15` (Váy cưới · Đầm dạ hội & Đồ đôi + phụ kiện `crown`, `veil`, `bunny` vẽ trên đầu chibi), `mall16` (Phố bánh ngọt & Trà chiều thế giới), `mall17` (Sáng tạo · 4 bộ Blind Box mới `ocean`/`zodiac`/`cafe`/`garden` & Sưu tầm), `mall18` (Sky Lounge sân thượng & Ngắm sao).
   - 3 máy tương tác mới: `clawmachine` (Máy gắp thú bông ở T14/T17, đi đôi tỉ lệ trúng 80%), `photostudio` (Bốt chụp ảnh đôi Hàn Quốc ở T15), `wishfountain` (Đài phun nước ước nguyện ở T18, lưu chung khoá `wishes`).
   - Mỗi tầng TTTM có **4 NPC** (thêm `mascot` tặng bóng bay + voucher ngày, `influencer` chỉ quầy hot + chụp ké, `couple_npc`, `florist_npc`, `bridal_npc`, `pastry_npc` mời ăn thử bánh, `artist_npc`, `astro_npc` xem quẻ sao ngày) và 4 việc làm mới trong `JOBS`. Hook demo: `window.__mallExp`.
+- **Wonderland T19–T22, Sổ Tượng 66 bé & Ốp lưng điện thoại (`mallplus.js`, `market.js`, `room.html`):**
+  - `mall19` (Thuỷ Cung Đại Dương + `aquatunnel` Đường hầm kính ngắm cá & cho rùa ăn + `keeper_npc`), `mall20` (Sân Trượt Băng Bắc Âu + `icerink` lướt băng & đắp người tuyết đôi + `skater_npc`), `mall21` (Cà phê Thú Cưng + `petplayground` + 2 mèo Ragdoll/Munchkin chạy thật + `petcafe_npc`), `mall22` (Công viên Đu Quay & Lễ Đường Hoa + `ferriswheel` cabin đôi ngắm đêm + `weddingarch` trao nhẫn & lưu Lời Hẹn Ước chung khoá `vows` + `cupid_npc`).
+  - App điện thoại mới `📖 Sổ Tượng` (`dex`): theo dõi đủ 11 bộ × 6 = **66 bé Blind Box** (thêm 2 bộ `pets`, `winter`), đủ 6/6 bé một bộ nhận thưởng 100.000đ (`dex-claim-<id>`), có nút đi thẳng tới quầy bán.
+  - Ốp lưng điện thoại ở T6 (`pcase:#màu:kiểu` trong `WEAR_KEYS`): gắn ốp tai thỏ, gấu dâu, nơ ballet, mèo 3D, hoa nhí, sao băng lên thẳng điện thoại cầm trên tay (`drawPhoneHand`) và viền máy `#phF[data-case]`.

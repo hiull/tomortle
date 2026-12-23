@@ -46,6 +46,8 @@ export const BLIND = {
   zodiac: ['♈ Bé Cừu Bông', '♌ Bé Sư Tử Ngái Ngủ', '♎ Bé Thiên Bình Hồng', '♓ Bé Cá Mơ Màng', '♐ Bé Nhân Mã Bay', '🌟 Nữ Thần Ngân Hà (ẩn)'],
   cafe: ['☕ Bé Latte Art', '🥐 Bé Sừng Bò', '🧋 Bé Trân Châu', '🍰 Bé Bánh Dâu', '🍵 Bé Matcha', '🌟 Chủ Quán Gấu Vàng (ẩn)'],
   garden: ['🧚 Tiên Hoa Đào', '🍄 Bé Nấm Đỏ', '🦋 Bướm Pha Lê', '🐝 Ong Mật Ngọt', '🐞 Bọ Rùa May Mắn', '🌟 Nữ Hoàng Hoa Hồng (ẩn)'],
+  pets: ['🐱 Mèo Hoàng Thượng', '🐶 Cún Corgi Mông To', '🐹 Hamster Má Phính', '🐰 Thỏ Lông Xù', '🦊 Cáo Tuyết Nhỏ', '🌟 Mèo Thần Tài Vàng (ẩn)'],
+  winter: ['⛄ Bé Người Tuyết Hồng', '🦌 Bé Tuần Lộc Mũi Đỏ', '🐧 Cánh Cụt Đội Len', '🐻‍❄️ Gấu Bắc Cực Ôm Sao', '🎄 Bé Cây Thông Nhỏ', '🌟 Công Chúa Băng Giá (ẩn)'],
 };
 const F = (rows) => rows.map(([e, n, p, w = '']) => [e, n, p, '', w]);
 export const PLUS_PROD = {
@@ -543,3 +545,176 @@ PLUS_LAYOUT.mall17 = [['blindbox2', 0, 0, 0], ['artcraft', 2, 0, 0], ['boardgame
   ['clawmachine', 3, 3, 0], ['figshelf', 5, 3, 0], ['checkout', 5, 6, 2], ['cartrack', 7, 7, 0], ['lift', 0, 7, 1]];
 PLUS_LAYOUT.mall18 = [['skyspa', 0, 0, 0], ['skybar', 2, 0, 0], ['skyplant', 4, 0, 0], ['outdoorchill', 6, 0, 0], ['telescopeshop', 0, 2, 1],
   ['wishfountain', 3, 3, 0], ['telescope', 7, 2, 3], ['hammock', 0, 5, 1], ['flowerbed', 6, 4, 0], ['checkout', 5, 6, 2], ['cartrack', 7, 7, 0], ['lift', 0, 7, 1]];
+/* ================= ĐỢT 2 WONDERLAND: TẦNG 19 – TẦNG 22 (Thuỷ Cung · Sân Trượt Băng · Pet Café · Công Viên Đu Quay & Lễ Đường Hoa) ================= */
+Object.assign(PLUS_COUNTERS, {
+  // Tầng 19 · Thuỷ Cung Đại Dương & Bảo Tàng Biển Sâu (f: 22)
+  aquagift: { n: 'Quà lưu niệm Thuỷ Cung', e: '🐳', w: 2, h: 62, c: '#e1f5fe', s: 'tall', f: 22 },
+  pearlshop: { n: 'Ngọc trai biển & Trang sức sò', e: '🦪', w: 2, h: 30, c: '#fff8fa', s: 'low', f: 22 },
+  beachwear: { n: 'Đồ đi biển & Resort đôi', e: '🏖️', w: 2, h: 62, c: '#e0f7fa', s: 'tall', f: 22 },
+  aquacafe: { n: 'Ocean Café & Kem Cá Heo', e: '🐬', w: 2, h: 32, c: '#b3e5fc', s: 'deli', f: 22, food: 1 },
+  marinedecor: { n: 'Bể san hô & Đèn sứa biển', e: '🪼', w: 2, h: 30, c: '#e8eaf6', s: 'low', f: 22 },
+  // Tầng 20 · Sân Trượt Băng Tuyết & Làng Mùa Đông Bắc Âu (f: 23)
+  skateshop: { n: 'Giày trượt băng & Đồ tuyết', e: '⛸️', w: 2, h: 62, c: '#e3f2fd', s: 'tall', f: 23 },
+  nordicgift: { n: 'Quà Giáng Sinh Bắc Âu', e: '🦌', w: 2, h: 30, c: '#ffebee', s: 'low', f: 23 },
+  hotdrink: { n: 'Sô-cô-la nóng & Bánh quế', e: '☕', w: 2, h: 32, c: '#fbe9e7', s: 'deli', f: 23, food: 1 },
+  furcoat: { n: 'Áo choàng lông cừu & Khăn đan', e: '🧥', w: 2, h: 62, c: '#f5f5f5', s: 'tall', f: 23 },
+  snowdecor: { n: 'Đèn bông tuyết & Lò sưởi trắng', e: '❄️', w: 2, h: 30, c: '#eceff1', s: 'low', f: 23 },
+  // Tầng 21 · Quán Cà Phê Thú Cưng · Spa Boss & Hội Con Sen (f: 24)
+  petcafe_menu: { n: 'Bánh & Nước Cà phê Thú Cưng', e: '🐾', w: 2, h: 32, c: '#fff3e0', s: 'deli', f: 24, food: 1 },
+  petfashion: { n: 'Thời trang & Vương miện cho Boss', e: '🎀', w: 2, h: 30, c: '#fce4ec', s: 'low', f: 24 },
+  pethotel: { n: 'Biệt thự gỗ & Máy chăm Boss', e: '🏰', w: 2, h: 62, c: '#efebe9', s: 'tall', f: 24 },
+  catlover: { n: 'Đồ đôi Hội Con Sen (cho người)', e: '🐱', w: 2, h: 62, c: '#fff8e1', s: 'tall', f: 24 },
+  blindbox3: { n: 'Blind Box Thú Cưng & Tuyết', e: '🎁', w: 2, h: 30, c: '#f3e5f5', s: 'low', f: 24 },
+  // Tầng 22 · Công Viên Đu Quay Đêm & Lễ Đường Hoa Sân Thượng (f: 25)
+  carnivalfood: { n: 'Ẩm thực Lễ hội & Công viên đêm', e: '🍭', w: 2, h: 32, c: '#ffe0b2', s: 'deli', f: 25, food: 1 },
+  fairygift: { n: 'Đồ phát sáng & Quà công viên', e: '🎡', w: 2, h: 30, c: '#f3e5f5', s: 'low', f: 25 },
+  musicboxshop: { n: 'Đu quay Ngựa gỗ & Hộp nhạc', e: '🎠', w: 2, h: 62, c: '#fff8fa', s: 'tall', f: 25 },
+  vowring: { n: 'Nhẫn Hẹn Ước & Kỷ vật Lễ Đường', e: '💍', w: 2, h: 30, c: '#e1f5fe', s: 'low', f: 25 },
+  fireworkshop: { n: 'Trang trí Tiệc & Kỷ niệm đôi', e: '💒', w: 2, h: 62, c: '#fce4ec', s: 'tall', f: 25 },
+});
+Object.assign(PLUS_FLOORS, {
+  mall19: { n: 'Tầng 19 · Thuỷ Cung Đại Dương & Biển sâu', s: 'T19' },
+  mall20: { n: 'Tầng 20 · Sân trượt băng & Làng Bắc Âu', s: 'T20' },
+  mall21: { n: 'Tầng 21 · Cà phê Thú Cưng & Hội Con Sen', s: 'T21' },
+  mall22: { n: 'Tầng 22 · Công viên Đu Quay & Lễ Đường Hoa', s: 'T22' },
+});
+Object.assign(PLUS_PROD, {
+  // --- T19: Thuỷ cung ---
+  aquagift: F([
+    ['🦈', 'Gấu bông Cá mập voi xanh khổng lồ', 690000, 'home:teddy:#64b5f6'], ['🪼', 'Thú bông Sứa biển hồng tua rua mềm', 390000, 'toy:🪼'],
+    ['🐢', 'Rùa biển nhồi bông mai xanh ngọc', 450000, 'home:teddy:#80cbc4'], ['🦦', 'Móc khoá đôi Rái cá biển nắm tay nhau', 190000, 'toy:🦦'],
+    ['🔮', 'Quả cầu nước Cá heo nhảy qua cầu vồng', 520000, 'toy:🐬'], ['🐬', 'Cốc sứ Cá heo xanh đổi màu theo nhiệt', 240000, 'kit:'],
+    ['📘', 'Sách ảnh Bí ẩn lòng đại dương phát sáng', 340000, 'book:learn'], ['🫧', 'Súng thổi bong bóng hình Cá voi xanh', 160000, 'toy:🫧'],
+  ]),
+  pearlshop: F([
+    ['🦪', 'Dây chuyền Ngọc trai biển Akoya ánh hồng', 14900000, 'neck:#fff0f5'], ['🐚', 'Nhẫn bạc Vỏ sò ôm viên ngọc trai nhỏ', 3290000, 'ring:#fafafa'],
+    ['⭐', 'Lắc tay Sao biển & đá Aquamarine xanh biếc', 4590000, 'brace:#81d4fa'], ['🧜‍♀️', 'Kẹp tóc Nàng tiên cá ánh xà cừ lấp lánh', 290000, 'acc:flower'],
+    ['💧', 'Dây chuyền Giọt nước đại dương Sapphire', 19900000, 'neck:#4fc3f7'], ['👑', 'Vương miện Ngọc trai Công chúa Biển Cả', 11900000, 'acc:crown'],
+    ['👜', 'Túi cầm tay hình Vỏ sò ngọc trai dự tiệc', 5490000, 'bag:#fff8fa'], ['💍', 'Nhẫn đôi Sóng biển khắc ngày kỷ niệm', 8900000, 'ring:#b3e5fc'],
+  ]),
+  beachwear: F([
+    ['@tee/ffffff/81d4fa/Maxi', 'Đầm Maxi voan trắng dạo biển tung bay', 1490000, 'top:gown:#ffffff'],
+    ['@tee/80deea/006064/Hawaii', 'Áo sơ mi đôi Hawaii lá dừa xanh ngọc', 790000, 'top:shirt:#80deea'],
+    ['@tee/fff59d/f57f17/Sun', 'Đầm hai dây vàng nắng biển Phú Quốc', 1190000, 'top:dress:#fff59d'],
+    ['👒', 'Mũ đi biển vành rộng thắt nơ kem', 350000, 'acc:bow'], ['🕶️', 'Kính râm gọng trắng tráng gương xanh biển', 890000, 'acc:glasses'],
+    ['🧺', 'Túi lưới đi biển đính vỏ ốc tự nhiên', 490000, 'bag:#ffe0b2'], ['🩴', 'Sandal đan dây đi biển màu cát trắng', 590000, 'shoe:#efe3d0'],
+    ['🧣', 'Khăn choàng voan lụa màu hoàng hôn biển', 420000, 'neck:#ffab91'],
+  ]),
+  aquacafe: F([
+    ['🍹', 'Soda Đại Dương Xanh lớp kem mây muối biển', 89000], ['🧁', 'Bánh Macaron hình vỏ sò kẹp kem ngọc trai', 75000],
+    ['🍦', 'Kem ốc quế đuôi Nàng tiên cá xanh dâu', 79000], ['🪼', 'Thạch Sứa biển trong suốt vị vải hoa đậu biếc', 69000],
+    ['🐬', 'Bánh Su kem tạo hình Cá heo mỉm cười', 65000], ['🍧', 'Đá bào Tuyết Biển Xanh topping trân châu trắng', 115000],
+    ['🍰', 'Bánh Mousse San Hô hồng vị đào sữa chua', 99000], ['🥥', 'Nước dừa dứa xanh Blue Lagoon mát lạnh', 85000],
+  ]),
+  marinedecor: F([
+    ['🪼', 'Đèn ngủ Bể sứa nhân tạo bơi đổi màu LED', 1590000, 'home:lamp:#81d4fa'], ['🐠', 'Bể san hô phát sáng mini đặt bàn làm việc', 3490000, 'home:aquarium:#00bcd4'],
+    ['🖼️', 'Tranh sơn dầu Sóng biển xanh vỗ bờ cát trắng', 1690000, 'wall:painting:#4fc3f7'], ['🎐', 'Chuông gió kết vỏ ốc & sao biển tự nhiên', 280000, 'toy:🎐'],
+    ['🐚', 'Đèn ngủ hình Vỏ trai ôm viên ngọc phát sáng', 690000, 'home:lamp:#fce4ec'], ['🧶', 'Thảm trải sàn hình Vỏ sò lông mềm xanh phấn', 890000, 'home:rug:#b3e5fc'],
+    ['🕯️', 'Nến thơm gel trong suốt ốc đảo đại dương', 390000, 'appl:aroma'], ['🛋️', 'Ghế lười hình Cá voi xanh êm ái', 1390000, 'home:beanbag:#64b5f6'],
+  ]),
+  // --- T20: Sân trượt băng & Làng Bắc Âu ---
+  skateshop: F([
+    ['⛸️', 'Giày trượt băng nghệ thuật trắng cổ lông êm', 2490000, 'shoe:#fafafa'], ['⛸️', 'Giày trượt băng đôi xanh băng chuyên nghiệp', 2690000, 'shoe:#b3e5fc'],
+    ['@tee/f8bbd0/ffffff/Ski', 'Áo khoác trượt tuyết hồng phấn lót lông vũ', 2990000, 'top:coat:#f8bbd0'],
+    ['@tee/bbdefb/0d47a1/Ski', 'Áo khoác trượt tuyết xanh băng chống gió', 2990000, 'top:coat:#bbdefb'],
+    ['🧶', 'Mũ len Bắc Âu quả bông trắng tuyết', 320000, 'acc:beanie'], ['🐰', 'Bịt tai giữ ấm lông thỏ trắng muốt', 260000, 'acc:bunny'],
+    ['🧤', 'Đôi găng tay len thêu bông tuyết Bắc Âu', 290000, 'brace:#90caf9'], ['🧣', 'Khăn quàng cổ len cừu trắng dày sụ', 490000, 'neck:#fafafa'],
+  ]),
+  nordicgift: F([
+    ['🦌', 'Đèn lồng bão xoay hình tuần lộc tuyết rơi', 790000, 'home:lantern:#fff8e1'], ['🎶', 'Hộp nhạc gỗ thông Ngôi làng tuyết Giáng Sinh', 890000, 'toy:🎶'],
+    ['💂', 'Búp bê gỗ Kẹp hạt dẻ Nutcracker sơn tay', 650000, 'toy:💂'], ['🎄', 'Vòng nguyệt quế lá thông tươi treo tường', 590000, 'wall:garland'],
+    ['🧦', 'Đôi tất len đỏ thêu tên treo lò sưởi', 220000, 'toy:🧦'], ['🎁', 'Blind box Mùa Đông Cổ Tích (bản đặc biệt)', 320000, 'blind:winter'],
+    ['🕯️', 'Nến thơm hương rừng thông tuyết & quế ấm', 480000, 'appl:aroma'], ['⛄', 'Gấu bông Người tuyết đội mũ len đỏ', 420000, 'home:teddy:#fafafa'],
+  ]),
+  hotdrink: F([
+    ['☕', 'Sô-cô-la nóng Bỉ khuấy kẹo gậy bạc hà', 89000], ['🍪', 'Cặp bánh quy gừng Gingerbread đôi nắm tay', 65000],
+    ['🍎', 'Trà táo đỏ nấu quế hồi nóng hổi thơm lừng', 79000], ['🥨', 'Bánh quế cuộn Cinnamon Roll phủ phô mai nóng', 85000],
+    ['🍎', 'Táo đỏ bọc đường caramel giòn kiểu lễ hội', 59000], ['🧇', 'Bánh Waffle Bỉ nướng nóng phủ kem tươi & dâu', 95000],
+    ['🥛', 'Sữa tươi trứng nướng kem vani ấm bụng', 75000], ['🌰', 'Túi hạt dẻ nướng mật ong nóng hổi cầm tay', 70000],
+  ]),
+  furcoat: F([
+    ['@tee/fff8e1/5d4037/Wool', 'Áo dạ dáng dài màu kem tuyết thanh lịch', 3490000, 'top:coat:#fff8e1'],
+    ['@tee/d7ccc8/3e2723/Cardi', 'Áo Cardigan len vặn thừng dày ấm áp', 1290000, 'top:hoodie:#d7ccc8'],
+    ['@tee/ffcdd2/880e4f/Cape', 'Áo choàng dạ hồng dâu cổ lông trắng tiểu thư', 3890000, 'top:coat:#ffcdd2'],
+    ['@tee/37474f/ffffff/Coat', 'Áo măng tô dạ đen cổ điển phong cách châu Âu', 3690000, 'top:coat:#37474f'],
+    ['🥾', 'Boot da lộn lót lông cừu đi tuyết cổ cao', 2190000, 'shoe:#d7b98e'], ['🧣', 'Khăn choàng Cashmere kẻ đỏ mùa lễ hội', 1390000, 'neck:#c62828'],
+    ['👜', 'Túi lông cừu trắng mềm đeo chéo mùa đông', 990000, 'bag:#fafafa'], ['🛌', 'Chăn lông tuyết Bắc Âu đắp chung trên sofa', 1790000, 'sleep:'],
+  ]),
+  snowdecor: F([
+    ['🔥', 'Lò sưởi trắng phong cách Bắc Âu ấm cúng', 11900000, 'home:fireplace:#fafafa'], ['🧶', 'Thảm lông trắng dày mềm như tuyết mới rơi', 1990000, 'home:rug:#f5f5f5'],
+    ['❄️', 'Đèn cây pha lê chiếu hoa tuyết lên trần nhà', 2290000, 'home:lamp:#e1f5fe'], ['🎄', 'Cây thông phủ tuyết trắng 2m đèn vàng ấm', 2790000, 'home:xmastree:#eceff1'],
+    ['✨', 'Rèm đèn sao băng rủ sáng lấp lánh treo tường', 350000, 'wall:fairy'], ['🖼️', 'Tranh ngôi nhà gỗ giữa rừng tuyết Phần Lan', 1390000, 'wall:painting:#bbdefb'],
+    ['🪑', 'Ghế bành lông cừu trắng kem ngồi đọc sách', 4190000, 'home:armchair:#fffaf0'], ['💙', 'Đèn neon hình Bông tuyết băng giá treo tường', 1090000, 'wall:neon:#80d8ff'],
+  ]),
+  // --- T21: Cà phê Thú Cưng & Hội Con Sen ---
+  petcafe_menu: F([
+    ['☕', 'Cà phê Latte vẽ bọt sữa bàn chân mèo nổi 3D', 85000], ['🐶', 'Bánh Mousse kem phô mai hình cún Shiba ngủ gật', 115000],
+    ['🧋', 'Trà sữa kem trứng nướng đính bánh tai mèo', 79000], ['🦴', 'Hộp bánh quy bơ Pháp hình khúc xương cún', 69000],
+    ['🐱', 'Pudding sữa tươi mèo tam thể rung rinh', 75000], ['🍓', 'Sữa dâu tươi lắc kem mây hồng Puppy Kiss', 82000],
+    ['🥞', 'Bánh Pancake in hình dấu chân mèo mật ong', 95000], ['🍵', 'Matcha đá xay kem tươi tạo hình bé thỏ trắng', 89000],
+  ]),
+  petfashion: F([
+    ['👑', 'Áo choàng nhung đỏ & vương miện cho Boss', 290000, 'pet:acc'], ['🎂', 'Set mũ sinh nhật & yếm thêu tên cho mèo cún', 180000, 'pet:acc'],
+    ['🔔', 'Vòng cổ lụa đính chuông vàng nhỏ xinh', 150000, 'pet:acc'], ['🕶️', 'Kính râm ngầu lòi cho Boss chụp ảnh sống ảo', 120000, 'pet:acc'],
+    ['🚀', 'Balo phi hành gia trong suốt đưa mèo đi dạo', 690000, 'pet:toy'], ['🍣', 'Khay sushi cá hồi tươi thượng hạng cho mèo', 140000, 'pet:food'],
+    ['🥩', 'Bít tết bò sấy lạnh dinh dưỡng cho cún cưng', 160000, 'pet:food'], ['🫧', 'Bọt tắm khô thảo mộc hương phấn em bé cho Boss', 210000, 'pet:bath'],
+  ]),
+  pethotel: F([
+    ['🏰', 'Biệt thự gỗ thông 2 tầng có cầu trượt cho mèo', 4590000, 'home:cattree:#e0c48c'], ['⛲', 'Đài phun nước uống lọc sạch tự động cho Boss', 790000, 'pet:toy'],
+    ['📷', 'Máy cho thú cưng ăn tự động có camera gọi thoại', 2190000, 'pet:food'], ['🛋️', 'Giường sofa nhung hồng mini riêng cho hoàng thượng', 890000, 'home:petbed:#f48fb1'],
+    ['🌵', 'Trụ cào móng hình cây nấm đỏ khổng lồ', 1190000, 'home:cattree:#ef5350'], ['🛏️', 'Ổ đệm lông cừu ấm hình bàn chân mèo lớn', 590000, 'home:petbed:#fff3e0'],
+    ['🪶', 'Máy xoay cần câu lông vũ tự động cho mèo vờn', 350000, 'pet:toy'], ['🛁', 'Lồng sấy lông thú cưng êm ái tại nhà', 5900000, 'pet:bath'],
+  ]),
+  catlover: F([
+    ['@tee/ffe0b2/5d4037/Meow', 'Áo hoodie có mũ tai mèo & túi trước ôm Boss', 890000, 'top:hoodie:#ffe0b2'],
+    ['@tee/fce4ec/c2185b/Puppy', 'Áo thun đôi in hình mèo cún cụng đầu dễ thương', 550000, 'top:tee:#fce4ec'],
+    ['🐾', 'Dép bông đi trong nhà hình bàn chân mèo mập', 260000, 'shoe:#f8bbd0'], ['🐱', 'Bờm tóc tai mèo lông xù đính chuông nhỏ', 160000, 'acc:cat'],
+    ['👜', 'Túi đeo chéo lông mềm hình mặt cún Corgi', 490000, 'bag:#ffcc80'], ['☕', 'Cốc sứ giữ nhiệt có nắp tai mèo & thìa chân mèo', 280000, 'kit:'],
+    ['🧸', 'Gối tựa lưng ghế làm việc hình mèo lười dài 1m', 450000, 'sleep:'], ['🖼️', 'Tranh canvas đôi mèo ngắm trăng trên mái nhà', 790000, 'wall:painting:#ffd54f'],
+  ]),
+  blindbox3: F([
+    ['🎁', 'Blind box Boss Hoàng Thượng', 290000, 'blind:pets'], ['🎁', 'Blind box Mùa Đông Cổ Tích', 310000, 'blind:winter'],
+    ['📦', 'Thùng full-set Boss Hoàng Thượng (6 hộp)', 1680000, 'blind:pets'], ['📦', 'Thùng full-set Mùa Đông Cổ Tích (6 hộp)', 1790000, 'blind:winter'],
+    ['🎁', 'Hộp quà Gacha Đôi Tình Nhân may mắn', 350000, 'blind:couple'], ['🎁', 'Hộp quà Gacha Tiệm Bánh Ngọt may mắn', 240000, 'blind:sweets'],
+    ['🧸', 'Kệ gỗ sồi 3 tầng trưng trọn bộ Blind Box', 1390000, 'home:figshelf:#d7b98e'], ['🌟', 'Tượng Mèo Hoàng Thượng Hoàng Kim cỡ đại', 8900000, 'toy:🐱'],
+  ]),
+  // --- T22: Công viên Đu Quay & Lễ Đường Hoa ---
+  carnivalfood: F([
+    ['🌭', 'Xúc xích Đức nướng phô mai kéo sợi nóng hổi', 79000], ['🥖', 'Bánh Churros Tây Ban Nha phủ quế chấm sô-cô-la', 75000],
+    ['🍭', 'Kẹo bông gòn cầu vồng phát sáng que đèn LED', 85000], ['🍓', 'Bánh Crepe Pháp cuộn dâu tươi & kem Whipping', 95000],
+    ['🍋', 'Nước chanh hồng lấp lánh ánh nhũ thực phẩm', 69000], ['🥨', 'Bánh vòng Pretzel nướng bơ muối ấm nóng', 65000],
+    ['🍿', 'Xô bỏng ngô đôi hình Vòng đu quay kỷ niệm', 149000], ['🍨', 'Kem Sundae pháo bông kẹo nổ lách tách', 99000],
+  ]),
+  fairygift: F([
+    ['🐰', 'Bờm tai thỏ phát sáng đèn LED đi công viên đêm', 190000, 'acc:bunny'], ['👑', 'Vương miện đèn LED lấp lánh đêm lễ hội', 220000, 'acc:crown'],
+    ['✨', 'Hộp que pháo bông ánh sao an toàn chụp ảnh đêm', 120000, 'toy:✨'], ['🎡', 'Chong chóng cầu vồng khổng lồ quay theo gió', 95000, 'toy:🎡'],
+    ['🏮', 'Đèn lồng pha lê ngôi sao cầm tay dạo phố', 260000, 'home:lantern:#e1bee7'], ['🫧', 'Máy thổi bong bóng trái tim có nhạc & đèn', 290000, 'toy:🫧'],
+    ['🎈', 'Chùm bóng bay phát sáng Galaxy trong suốt', 180000, 'home:balloon:#ce93d8'], ['🎀', 'Nơ cài tóc phát sáng sợi quang lung linh', 150000, 'acc:bow'],
+  ]),
+  musicboxshop: F([
+    ['🎠', 'Hộp nhạc Đu quay Ngựa gỗ Carousel mạ vàng trắng', 1890000, 'toy:🎠'], ['🎡', 'Mô hình Vòng quay Mặt Trời xoay tự động có đèn', 2490000, 'home:lamp:#ffd54f'],
+    ['🏰', 'Quả cầu pha lê Lâu đài pháo hoa phát nhạc', 1590000, 'home:lamp:#f8bbd0'], ['🌙', 'Đèn ngủ Đôi tình nhân ngồi trên trăng khuyết', 990000, 'home:lamp:#fff59d'],
+    ['🎶', 'Đàn hộp nhạc pha lê 30 nốt giai điệu tình yêu', 2990000, 'toy:🎶'], ['🕰️', 'Đồng hồ quả lắc lâu đài cổ tích màu kem vàng', 11900000, 'home:grandclock:#efe3d0'],
+    ['💎', 'Tượng pha lê Đôi thiên nga trái tim để bàn', 3290000, 'toy:🦢'], ['🎹', 'Đàn Piano trắng Lễ Đường bản kỷ niệm đặc biệt', 26900000, 'home:piano:#fff8fa'],
+  ]),
+  vowring: F([
+    ['💍', 'Cặp nhẫn Hẹn Ước Ánh Trăng khắc ngày bên nhau', 24900000, 'ring:#e1f5fe'], ['🔐', 'Dây chuyền Ổ khoá tình yêu & Chìa khoá vàng hồng', 9900000, 'neck:#f48fb1'],
+    ['🧶', 'Vòng tay Chỉ đỏ định mệnh đính charm kim cương nhỏ', 6900000, 'brace:#e53935'], ['👑', 'Vương miện Cô dâu Thiên Thần đính ngọc trai', 14900000, 'acc:crown'],
+    ['👰', 'Khăn voan Lễ Đường dài thêu hoa linh lan trắng', 3900000, 'acc:veil'], ['💎', 'Nhẫn Kim cương Hồng Vĩnh Cửu 2 carat', 158000000, 'ring:#f8bbd0'],
+    ['📿', 'Vòng cổ Pha lê Sao Băng lấp lánh dự tiệc đêm', 11900000, 'neck:#b3e5fc'], ['💌', 'Sổ nhung trắng lưu giữ Lời Hẹn Ước trọn đời', 590000, 'book:love'],
+  ]),
+  fireworkshop: F([
+    ['💗', 'Đèn neon chữ “Marry Me” hồng ấm treo tường', 1890000, 'wall:neon:#ff69b4'], ['💐', 'Bình hoa hồng trắng Lễ Đường cao cấp đặt phòng', 1590000, 'home:vase:#ffffff'],
+    ['🎈', 'Trụ bóng bay hồng trắng trang trí tiệc kỷ niệm', 390000, 'home:balloon:#f8bbd0'], ['🧶', 'Thảm trải cánh hoa hồng lãng mạn trong nhà', 1490000, 'home:rug:#ffcdd2'],
+    ['🌷', 'Bồn hoa hồng trắng Pháp trang trí sân vườn', 1290000, 'home:flowerbed:#fff0f5'], ['🎁', 'Tháp hộp quà kỷ niệm ngày yêu thắt nơ lụa', 690000, 'home:gift:#f48fb1'],
+    ['✨', 'Dây đèn pha lê ánh vàng ấm giăng tiệc tối', 290000, 'wall:fairy'], ['🖼️', 'Khung ảnh vàng chạm nổi lưu ảnh cưới hai đứa', 890000, 'wall:frame'],
+  ]),
+});
+PLUS_LAYOUT.mall19 = [['aquagift', 0, 0, 0], ['pearlshop', 2, 0, 0], ['beachwear', 4, 0, 0], ['aquacafe', 6, 0, 0], ['marinedecor', 0, 2, 1],
+  ['aquatunnel', 3, 3, 0], ['aquarium', 7, 2, 3], ['checkout', 5, 6, 2], ['cartrack', 7, 7, 0], ['lift', 0, 7, 1]];
+PLUS_LAYOUT.mall20 = [['skateshop', 0, 0, 0], ['nordicgift', 2, 0, 0], ['hotdrink', 4, 0, 0], ['furcoat', 6, 0, 0], ['snowdecor', 0, 2, 1],
+  ['icerink', 3, 3, 0], ['xmastree', 7, 2, 3], ['fireplace', 0, 5, 1], ['checkout', 5, 6, 2], ['cartrack', 7, 7, 0], ['lift', 0, 7, 1]];
+PLUS_LAYOUT.mall21 = [['petcafe_menu', 0, 0, 0], ['petfashion', 2, 0, 0], ['pethotel', 4, 0, 0], ['catlover', 6, 0, 0], ['blindbox3', 0, 2, 1],
+  ['petplayground', 3, 3, 0], ['cattree', 7, 2, 3], ['petbed', 0, 5, 1], ['checkout', 5, 6, 2], ['cartrack', 7, 7, 0], ['lift', 0, 7, 1]];
+PLUS_LAYOUT.mall22 = [['carnivalfood', 0, 0, 0], ['fairygift', 2, 0, 0], ['musicboxshop', 4, 0, 0], ['vowring', 6, 0, 0], ['fireworkshop', 0, 2, 1],
+  ['ferriswheel', 2, 3, 0], ['weddingarch', 5, 3, 0], ['flowerbed', 7, 3, 3], ['checkout', 5, 6, 2], ['cartrack', 7, 7, 0], ['lift', 0, 7, 1]];

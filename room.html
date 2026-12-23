@@ -84,6 +84,7 @@ h4.sub{margin:12px 0 4px;font-size:13px;color:var(--muted);text-transform:upperc
 .ph-f[data-style=brick]{border-radius:22px!important;padding:14px 12px 26px!important}
 .ph-f[data-style=brick] .ph-island{width:44px;height:10px;border-radius:5px}
 .ph-model-pill{font-size:11px;opacity:.85;background:rgba(0,0,0,.28);color:#fff;padding:2px 10px;border-radius:999px;margin-top:6px;display:inline-block}
+.ph-f[data-case]{box-shadow:0 20px 50px rgba(0,0,0,.45),0 0 0 4px var(--case-col,#f8bbd0),inset 0 0 0 2px rgba(255,255,255,.55)}
 .ph-s{position:relative;height:100%;border-radius:37px;overflow:hidden;display:flex;flex-direction:column;color:#fff;font-family:"Be Vietnam Pro",sans-serif}
 .ph-island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:14px;background:#000;z-index:5}
 .ph-bar{display:flex;justify-content:space-between;padding:13px 24px 4px;font-size:12px;text-shadow:0 1px 2px rgba(0,0,0,.4);z-index:4}.ph-bar span{font-size:10px;opacity:.9}
@@ -444,11 +445,11 @@ setTimeout(()=>window.__carDone(),9000)}catch(e){}})();
 <script type="module">
 import {carIconSvg,carTypeOf,carPngUrl} from './car.js';
 const DEMO=new URLSearchParams(location.search).has('demo');
-const KIND=({balcony:'balcony',market:'market',market2:'market2',market3:'market3',mall:'mall',mall2:'mall2',mall3:'mall3',mall4:'mall4',mall5:'mall5',mall6:'mall6',mall7:'mall7',mall8:'mall8',mall9:'mall9',mall10:'mall10',mall11:'mall11',mall12:'mall12',mall13:'mall13',mall14:'mall14',mall15:'mall15',mall16:'mall16',mall17:'mall17',mall18:'mall18',gym:'gym',workshop:'workshop',garden:'garden',hobby:'hobby',kitchen:'kitchen',spa:'spa',living:'living',bath:'bath',office:'office',garage:'garage',resto:'resto',resto2:'resto2'})[new URLSearchParams(location.search).get('r')]||'room';const RK=KIND==='room'?'room':'room-'+KIND;const PAGE=RK;const UNLOCK=0; // ban công đã mở cho cả hai
+const KIND=({balcony:'balcony',market:'market',market2:'market2',market3:'market3',mall:'mall',mall2:'mall2',mall3:'mall3',mall4:'mall4',mall5:'mall5',mall6:'mall6',mall7:'mall7',mall8:'mall8',mall9:'mall9',mall10:'mall10',mall11:'mall11',mall12:'mall12',mall13:'mall13',mall14:'mall14',mall15:'mall15',mall16:'mall16',mall17:'mall17',mall18:'mall18',mall19:'mall19',mall20:'mall20',mall21:'mall21',mall22:'mall22',gym:'gym',workshop:'workshop',garden:'garden',hobby:'hobby',kitchen:'kitchen',spa:'spa',living:'living',bath:'bath',office:'office',garage:'garage',resto:'resto',resto2:'resto2'})[new URLSearchParams(location.search).get('r')]||'room';const RK=KIND==='room'?'room':'room-'+KIND;const PAGE=RK;const UNLOCK=0; // ban công đã mở cho cả hai
 // Nhà = các phòng có thanh tab chung; chuyển giữa chúng không hiện xe chạy
 const HOME_ROOMS=[['room','🛏️','Phòng ngủ'],['living','🛋️','Phòng khách'],['kitchen','🍳','Bếp'],['bath','🛁','Phòng tắm'],['office','📚','Làm việc'],['spa','🧴','Skincare'],['balcony','🌙','Ban công'],['garage','🚗','Gara'],['garden','🌷','Sân vườn'],['hobby','🎨','Sở thích']];
 const IS_HOME=HOME_ROOMS.some(h=>h[0]===KIND);
-const MAP_ROOMS=[...HOME_ROOMS.map(([k,e,n])=>[k,e+' '+n]),['market','🛒 Siêu thị'],['mall','🛍️ TTTM'],['mall6','📱 Cửa hàng điện thoại'],['mall7','🚗 Showroom ô tô'],['mall8','🧸 Sách · đồ chơi · thú cưng'],['mall9','🛋️ Nội thất · gia dụng'],['mall10','🍔 Khu ẩm thực · rạp phim'],['mall11','💎 Thể thao · trang sức · nhà thuốc'],['mall12','🏡 Tổ Ấm Home · nội thất & decor'],['mall13','✨ Công nghệ & Đời sống 2026'],['mall14','💐 Hoa tươi · Gấu bông & Quà hẹn hò'],['mall15','👰 Váy cưới · Đầm dạ hội & Đồ đôi'],['mall16','🥐 Phố bánh ngọt & Trà chiều thế giới'],['mall17','🎨 Sáng tạo · Blind Box mới & Sưu tầm'],['mall18','🌌 Sky Lounge sân thượng & Ngắm sao'],['resto','🍽️ Nhà hàng'],['gym','🏋️ Phòng gym'],['workshop','🛠️ Phố Workshop'],['@arcade.html?g=drive','🚦 Sân tập lái'],['@arcade.html?g=runner','🛣️ Đường đua vô tận']];
+const MAP_ROOMS=[...HOME_ROOMS.map(([k,e,n])=>[k,e+' '+n]),['market','🛒 Siêu thị'],['mall','🛍️ TTTM'],['mall6','📱 Cửa hàng điện thoại'],['mall7','🚗 Showroom ô tô'],['mall8','🧸 Sách · đồ chơi · thú cưng'],['mall9','🛋️ Nội thất · gia dụng'],['mall10','🍔 Khu ẩm thực · rạp phim'],['mall11','💎 Thể thao · trang sức · nhà thuốc'],['mall12','🏡 Tổ Ấm Home · nội thất & decor'],['mall13','✨ Công nghệ & Đời sống 2026'],['mall14','💐 Hoa tươi · Gấu bông & Quà hẹn hò'],['mall15','👰 Váy cưới · Đầm dạ hội & Đồ đôi'],['mall16','🥐 Phố bánh ngọt & Trà chiều thế giới'],['mall17','🎨 Sáng tạo · Blind Box mới & Sưu tầm'],['mall18','🌌 Sky Lounge sân thượng & Ngắm sao'],['mall19','🪼 Thuỷ Cung Đại Dương & Biển sâu'],['mall20','⛸️ Sân trượt băng & Làng Bắc Âu'],['mall21','🐾 Cà phê Thú Cưng & Hội Con Sen'],['mall22','🎡 Công viên Đu Quay & Lễ Đường Hoa'],['resto','🍽️ Nhà hàng'],['gym','🏋️ Phòng gym'],['workshop','🛠️ Phố Workshop'],['@arcade.html?g=drive','🚦 Sân tập lái'],['@arcade.html?g=runner','🛣️ Đường đua vô tận']];
 const roomUrl=r=>'room.html'+(r&&r!=='room'?'?r='+r:'')+(DEMO?((r&&r!=='room')?'&':'?')+'demo':'');
 function homeKind(url){try{const u=new URL(url,location.href);if(!/(^|\/)room\.html$/.test(u.pathname))return null;const r=u.searchParams.get('r')||'room';return HOME_ROOMS.some(h=>h[0]===r)?r:null}catch(e){return null}}
 const C=DEMO?null:await import('./common.js');
@@ -551,6 +552,11 @@ const CAT={
  clawmachine:{n:'Máy gắp thú bông',e:'🧸',w:1,d:1,h:62,c:'#ff80ab'},
  photostudio:{n:'Bốt chụp ảnh đôi',e:'📸',w:2,d:1,h:60,c:'#f8bbd0'},
  wishfountain:{n:'Đài phun nước ước nguyện',e:'⛲',w:2,d:2,h:34,c:'#b3e5fc'},
+ aquatunnel:{n:'Đường hầm Thuỷ Cung',e:'🦈',w:2,d:2,h:64,c:'#0288d1'},
+ icerink:{n:'Sân trượt băng đôi',e:'⛸️',w:2,d:2,h:4,c:'#b3e5fc',flat:1},
+ petplayground:{n:'Sân chơi Cà phê Thú Cưng',e:'🐾',w:2,d:2,h:22,c:'#c5e1a5'},
+ ferriswheel:{n:'Vòng quay Mặt Trời',e:'🎡',w:2,d:1,h:88,c:'#ff80ab'},
+ weddingarch:{n:'Cổng hoa Lễ Đường',e:'💒',w:2,d:1,h:70,c:'#fff0f5'},
  treadmill:{n:'Máy chạy bộ',e:'🏃',w:1,d:2,h:40,c:'#37474f'},
  dumbbell:{n:'Giá tạ tay',e:'🏋️',w:2,d:1,h:34,c:'#455a64'},
  benchpress:{n:'Ghế đẩy tạ',e:'💪',w:2,d:1,h:30,c:'#263238'},
@@ -591,7 +597,7 @@ const MLAYOUT={
  mall5:[['eumake',0,0,0],['euskin',2,0,0],['pharma',4,0,0],['hairbody',6,0,0],['consult',3,3,0],['fitting',7,3,3],['checkout',5,6,2],['cartrack',7,7,0],['lift',0,7,1]],
  market3:[['north',0,0,0],['central',2,0,0],['south',4,0,0],['gifts',6,0,0],['street',0,2,1],['sample',3,3,0],['promo',6,3,3],['lantern',0,5,0],['checkout',5,6,2],['cartrack',7,7,0],['lift',0,7,1]]};
 if(MD&&MD.PLUS_LAYOUT)Object.assign(MLAYOUT,MD.PLUS_LAYOUT);
-function defMarket(k=KIND){const ml=k.startsWith('mall');return{v:1,mv:k==='mall7'?8:k==='mall6'?6:5,lux:1,kind:k,wall:{c:{market:'#e3efe6',market2:'#f5ecdc',market3:'#f4e4e1',mall:'#efe6ea',mall2:'#f5e9ec',mall3:'#e9e4ef',mall4:'#f6ebee',mall5:'#e8edf4',mall6:'#eceff3',mall7:'#e8eef5',mall8:'#fdf3e1',mall9:'#eee8e0',mall10:'#fbe9e7',mall11:'#e8eaf6',mall12:'#f3ece4',mall13:'#e6eef5',mall14:'#fceef2',mall15:'#faf3f6',mall16:'#fdf3e7',mall17:'#f0ebf8',mall18:'#dfe7f6'}[k],p:ml?'panel':'plain'},floor:{c:ml?'#f3efe9':'#eee9e1',p:ml?'marble':'tiles'},light:true,music:true,rain:false,
+function defMarket(k=KIND){const ml=k.startsWith('mall');return{v:1,mv:k==='mall7'?8:k==='mall6'?6:5,lux:1,kind:k,wall:{c:{market:'#e3efe6',market2:'#f5ecdc',market3:'#f4e4e1',mall:'#efe6ea',mall2:'#f5e9ec',mall3:'#e9e4ef',mall4:'#f6ebee',mall5:'#e8edf4',mall6:'#eceff3',mall7:'#e8eef5',mall8:'#fdf3e1',mall9:'#eee8e0',mall10:'#fbe9e7',mall11:'#e8eaf6',mall12:'#f3ece4',mall13:'#e6eef5',mall14:'#fceef2',mall15:'#faf3f6',mall16:'#fdf3e7',mall17:'#f0ebf8',mall18:'#dfe7f6',mall19:'#cfe8f7',mall20:'#e3f2fd',mall21:'#fff6ea',mall22:'#e8dff5'}[k],p:ml?'panel':'plain'},floor:{c:ml?'#f3efe9':'#eee9e1',p:ml?'marble':'tiles'},light:true,music:true,rain:false,
  items:MLAYOUT[k].map(([t,x,y,r])=>({id:nid(),t,x,y,r,c:CAT[t].c})),
  walls:(k==='market'||k==='mall'?[{t:'door',w:'B',p:5},{t:'clock',w:'B',p:2}]:[{t:'window',w:'B',p:4}]).concat(ml?[{t:'frame',w:'A',p:1},{t:'mirror',w:'A',p:4}]:[{t:'frame',w:'A',p:1},{t:'clock',w:'A',p:5}]).map(o=>Object.assign({id:nid()},o)),pet:null,plant:{w:0,at:0,by:null}}}
 function defResto(k=KIND){const vip=k==='resto2';return{v:1,mv:vip?4:5,lux:1,kind:k,wall:{c:vip?'#3d1f2a':'#efe2cf',p:'panel'},floor:{c:vip?'#8a5a3c':'#b98a5e',p:'herring'},light:true,music:true,rain:false,
@@ -1037,6 +1043,11 @@ function drawItem(it){
  case'clawmachine':{parts(it,[[.08,.92,.08,.92,0,22,c],[.08,.92,.08,.92,22,34,'rgba(225,245,254,.68)'],[.04,.96,.04,.96,56,6,shade(c,-.15)]]);for(const[a,b,e]of[[.3,.55,'🧸'],[.68,.45,'🐰'],[.5,.7,'🐥']]){const q=lp3(it,a,b,28);emj(e,q[0],q[1],10)}const sw=.5+Math.sin(t*2.4)*.2,top=lp3(it,sw,.5,54),bot=lp3(it,sw,.5,41);g.strokeStyle='#78909c';g.lineWidth=1.4;g.beginPath();g.moveTo(top[0],top[1]);g.lineTo(bot[0],bot[1]);g.moveTo(bot[0]-3.5,bot[1]+3.5);g.lineTo(bot[0],bot[1]);g.lineTo(bot[0]+3.5,bot[1]+3.5);g.stroke();for(let k=0;k<4;k++){const l=lp3(it,.18+k*.21,.96,59);circ(l[0],l[1],1.7,(k+Math.floor(t*4))%2?'#fff59d':'#ff4081')}break}
  case'photostudio':{parts(it,[[0,1,.08,.92,0,56,c],[0,1,.04,.96,56,4,shade(c,-.18)],[-.01,.48,.88,.96,4,48,'#ec407a']]);const cam=lp3(it,.74,.5,36);circ(cam[0],cam[1],7,'#fff','#263238',1.5);circ(cam[0],cam[1],3.4,'#263238');const sg=lp3(it,.5,.95,62);emj('📸',sg[0]-10,sg[1],15);emj('💗',sg[0]+10,sg[1],13);if((Math.floor(t*2)%5)===0){const fl=lp3(it,.74,.9,42);spark(fl[0],fl[1],3)}break}
  case'wishfountain':{parts(it,[[.05,.95,.05,.95,0,10,'#eceff1'],[.14,.86,.14,.86,10,3,c],[.38,.62,.38,.62,10,20,'#cfd8dc'],[.32,.68,.32,.68,28,4,c]]);const top=lp3(it,.5,.5,34);for(let k=0;k<6;k++){const a=k*1.047+t*1.8,ph=(t*2+k*.33)%1,px=top[0]+Math.cos(a)*14*ph,py=top[1]-14*Math.sin(ph*Math.PI)+ph*10;circ(px,py,1.6,'rgba(129,212,250,.9)')}for(const[a,b]of[[.28,.32],[.7,.35],[.33,.72],[.68,.66]]){const cn=lp3(it,a,b,13);circ(cn[0],cn[1],1.7,'#ffd54f')}emj('⛲',top[0],top[1]-6,15);break}
+ case'aquatunnel':{parts(it,[[0,1,0,1,0,6,'#01579b'],[.05,.95,.05,.95,6,52,'rgba(3,169,244,.38)'],[.02,.98,.02,.98,58,4,'#81d4fa']]);for(const[sp,zz,em,sz]of[[.7,42,'🦈',18],[1.1,26,'🐢',13],[1.5,48,'🪼',13],[.9,18,'🐬',14]]){const u=(.5+Math.sin(t*sp+zz)*.38),v=(.5+Math.cos(t*sp*.7+zz)*.35),q=lp3(it,u,v,zz);emj(em,q[0],q[1],sz)}for(let k=0;k<5;k++){const ph=(t*1.4+k*.2)%1,q=lp3(it,.2+k*.15,.5,10+ph*46);circ(q[0],q[1],1.5,'rgba(225,245,254,.85)')}break}
+ case'icerink':{parts(it,[[0,1,0,1,0,3,'#e1f5fe'],[.05,.95,.05,.95,3,1,'rgba(179,229,252,.85)']]);const a=lp3(it,.2,.3,4),b=lp3(it,.8,.7,4),m=lp3(it,.5,.5,5);g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=1.5;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(a[0]+14,a[1]-7);g.moveTo(b[0]-12,b[1]+6);g.lineTo(b[0],b[1]);g.stroke();emj('⛸️',m[0],m[1]-4,15);if((Math.floor(t*3)%2)===0)spark(m[0]+Math.sin(t*2)*16,m[1]+Math.cos(t*2)*8,2);break}
+ case'petplayground':{parts(it,[[.03,.97,.03,.97,0,3,c],[.15,.45,.2,.55,3,16,'#ffe0b2'],[.45,.75,.25,.5,3,8,'#ffcc80']]);for(const[a,b,e]of[[.72,.32,'🐾'],[.28,.75,'🧶'],[.68,.72,'🦴']]){const q=lp3(it,a,b,6);emj(e,q[0],q[1],11)}const top=lp3(it,.3,.35,22);emj('🐱',top[0],top[1],13);break}
+ case'ferriswheel':{parts(it,[[.1,.9,.3,.7,0,6,'#5e35b1'],[.44,.56,.42,.58,6,46,'#ce93d8']]);const ctr=lp3(it,.5,.5,54),R2=26;circ(ctr[0],ctr[1],R2,null,'#ff80ab',2.2);circ(ctr[0],ctr[1],4,'#ffd54f');for(let k=0;k<6;k++){const ang=t*.7+k*Math.PI/3,px=ctr[0]+Math.cos(ang)*R2,py=ctr[1]+Math.sin(ang)*R2;g.strokeStyle='rgba(255,213,79,.7)';g.lineWidth=1;g.beginPath();g.moveTo(ctr[0],ctr[1]);g.lineTo(px,py);g.stroke();rr(px-4.5,py-2,9,7,3,['#ff80ab','#80d8ff','#ffd54f','#b388ff','#ff8a80','#a7ffeb'][k],'#fff')}break}
+ case'weddingarch':{parts(it,[[.06,.18,.38,.62,0,58,'#fff8fa'],[.82,.94,.38,.62,0,58,'#fff8fa'],[.04,.96,.35,.65,56,10,c]]);for(const[a,z,e]of[[.12,30,'🌹'],[.12,48,'🌸'],[.88,30,'🌹'],[.88,48,'🌸'],[.3,63,'💐'],[.5,66,'💒'],[.7,63,'💐']]){const q=lp3(it,a,.5,z);emj(e,q[0],q[1],e==='💒'?16:12)}break}
  case'treadmill':{parts(it,[[.1,.9,.05,1,0,5,'#263238'],[.18,.82,.15,.98,5,1,'#455a64'],[.1,.9,0,.12,0,38,c]]);const q=lp3(it,.5,.06,40);rr(q[0]-9,q[1]-6,18,7,2,'#81d4fa');break}
  case'dumbbell':{parts(it,[[0,1,.2,.8,0,26,c],[0,1,.15,.85,26,3,'#90a4ae']]);for(let k=0;k<4;k++){const q=lp3(it,.14+k*.24,.5,31);circ(q[0]-4,q[1]-2,3.6,'#212121');circ(q[0]+4,q[1]-2,3.6,'#212121');g.fillStyle='#b0bec5';g.fillRect(q[0]-4,q[1]-3,8,2)}break}
  case'benchpress':{parts(it,[[.1,.9,.35,.65,0,14,'#37474f'],[.1,.9,.32,.68,14,5,c],[.02,.08,.4,.6,0,40,'#90a4ae'],[.92,.98,.4,.6,0,40,'#90a4ae']]);const a=lp3(it,0,.5,40),b=lp3(it,1,.5,40);g.strokeStyle='#cfd8dc';g.lineWidth=3;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();circ(a[0],a[1],7,'#212121');circ(b[0],b[1],7,'#212121');break}
@@ -1228,7 +1239,7 @@ function drawChibi(av,sx,sy,o){
  accessory(av,0,hy,back);
  if(av.neck&&!back){g.strokeStyle=av.neck;g.lineWidth=1;g.beginPath();g.moveTo(-4.5,-25.2+by);g.quadraticCurveTo(0,-21+by,4.5,-25.2+by);g.stroke();circ(0,-21.6+by,1.5,av.neck);g.globalAlpha=.5+.5*Math.sin(NOW/250);circ(-.4,-22+by,.55,'#fff');g.globalAlpha=1}
  if(av.freshT>Date.now()&&!o.noShadow){const t4=NOW/900;g.strokeStyle='rgba(150,200,255,.75)';g.lineWidth=.8;for(let k=0;k<3;k++){const yy=-8-((t4*14+k*13)%38),xx=Math.sin(t4*2+k*2)*13;g.globalAlpha=1-(-yy-8)/38;g.beginPath();g.arc(xx,yy+by,1.6+k*.4,0,7);g.stroke()}g.globalAlpha=1}
- if(o.phone&&!o.noShadow){if(o.phoneUse){drawPhoneHand(o.phone,o.phoneN,0,-16.8+by,back,true,1)}else if(!o.hold){drawPhoneHand(o.phone,o.phoneN,back?-9.5:9.5,-15.5+by,back,false,.82)}}
+ if(o.phone&&!o.noShadow){if(o.phoneUse){drawPhoneHand(o.phone,o.phoneN,0,-16.8+by,back,true,1,av.pcase,av.pcaseT)}else if(!o.hold){drawPhoneHand(o.phone,o.phoneN,back?-9.5:9.5,-15.5+by,back,false,.82,av.pcase,av.pcaseT)}}
  if(o.hold){g.save();g.font='9px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#222';const hx=10;if(String(o.hold).startsWith('@')){g.restore();emj(o.hold,hx,-16+by,9)}else{g.fillText(o.hold,hx,-16+by);g.restore()}}
  if(av.bag&&!lie){const sd=back?-1:1;g.strokeStyle=shade(av.bag,-.3);g.lineWidth=1.2;g.beginPath();g.moveTo(-5*sd,-27+by);g.lineTo(9*sd,-15+by);g.stroke();rr(sd>0?7:-14,-16+by,7,7,2,av.bag,shade(av.bag,-.3));circ(sd>0?10.5:-10.5,-13+by,.9,'#e0c066')}
  if(av.scent){const t2=NOW/450+(o.seed||0);for(let k=0;k<3;k++){g.globalAlpha=.55+.45*Math.sin(t2*2+k);circ(Math.cos(t2+k*2.1)*15,-30+by+Math.sin(t2*1.3+k)*13,1.5,av.scent);circ(Math.cos(t2+k*2.1)*15,-30+by+Math.sin(t2*1.3+k)*13,.7,'#fff')}g.globalAlpha=1}
@@ -1238,9 +1249,14 @@ function spark(x,y,r){g.fillStyle='#fff7c2';g.beginPath();g.moveTo(x,y-r*2);g.li
 // phân loại kiểu dáng điện thoại khi cầm trên tay và khi mở màn hình
 function phoneStyle(n=''){const s=String(n||'');if(/trifold|mate xt/i.test(s))return'trifold';if(/fold|duo|mate x|find n|magic v|open/i.test(s))return'fold';if(/flip|razr/i.test(s))return'flip';if(/nokia|1280|3310|8800|105|blackberry|w800|\bm8\b|\bs3\b|iphone 4/i.test(s))return'brick';if(/pixel/i.test(s))return'visor';if(/xiaomi|vivo|huawei|oppo|honor|oneplus|iqoo|redmi|poco|realme|nothing/i.test(s))return'ring';if(/galaxy s|galaxy a|galaxy m/i.test(s))return'galaxy';return'iphone'}
 if(DEMO){console.assert(phoneStyle('iPhone Duo')==='fold','fold');console.assert(phoneStyle('Galaxy Z Flip8')==='flip','flip');console.assert(phoneStyle('Nokia 3310')==='brick','brick');console.assert(phoneStyle('Pixel 11 Pro')==='visor','visor')}
-function drawPhoneHand(col,name,x,y,back,active,scale=1){
+function drawPhoneHand(col,name,x,y,back,active,scale=1,pcase='',pcaseT=''){
  const st=phoneStyle(name),w=st==='trifold'?11.2:st==='fold'?9.8:st==='flip'?6.6:st==='brick'?5.6:7.0,h=st==='flip'?8.2:st==='brick'?9.6:9.8,r=st==='brick'?1.1:st==='fold'||st==='trifold'?1.3:1.7;
  g.save();g.translate(x,y);if(scale!==1)g.scale(scale,scale);if(!active)g.rotate(.24);
+ if(pcase){
+  if(pcaseT==='bunny'){ell(-2,-h/2-2.2,1.3,3,pcase,'#fff');ell(2,-h/2-2.2,1.3,3,pcase,'#fff')}
+  else if(pcaseT==='bear'||pcaseT==='cat'){circ(-w/2+1.1,-h/2-.6,1.6,pcase);circ(w/2-1.1,-h/2-.6,1.6,pcase)}
+  rr(-w/2-.55,-h/2-.55,w+1.1,h+1.1,r+.4,pcase,shade(pcase,-.25));
+ }
  rr(-w/2,-h/2,w,h,r,col,shade(col,-.35));
  if(back||!active){
   // mặt lưng: vẽ cụm camera đúng kiểu từng hãng / máy gập
@@ -1259,6 +1275,12 @@ function drawPhoneHand(col,name,x,y,back,active,scale=1){
   else{rr(-1.3,-h/2+1.3,2.6,.7,.35,'#111');circ(-1,-1.5,.65,'#fff')}
  }
  if(/vàng|24k|vertu|\brs\b|gold/i.test(name||'')&&((NOW/450|0)%2===0))spark(w/2-.5,-h/2+.5,1.2);
+ if(pcase&&(back||!active)){
+  if(pcaseT==='bow'){circ(0,1.6,1.1,'#e91e63');circ(-1.3,1.6,.9,'#f48fb1');circ(1.3,1.6,.9,'#f48fb1')}
+  else if(pcaseT==='flower'){circ(0,1.8,1.2,'#fff');circ(0,1.8,.6,'#ffd54f')}
+  else if(pcaseT==='heart'){circ(-.5,1.6,.8,'#ff4081');circ(.5,1.6,.8,'#ff4081')}
+  else if(pcaseT==='sparkle'&&((NOW/360|0)%2===0))spark(-w/2+.6,h/2-.8,1.1);
+ }
  g.restore();
 }
 function hairBack(av,x,y,lie){g.fillStyle=av.hc;const s=av.hair;
@@ -1335,7 +1357,7 @@ function offlineSpot(){const bed=R.items.find(i=>i.t==='bed');if(bed){const k=(m
  const s=R.items.find(i=>CAT[i.t].sit);if(s)return{seat:{id:s.id,k:0,kind:'sit'}};const p=UP.pos&&!BM[Math.floor(UP.pos.x)]?.[Math.floor(UP.pos.y)]?UP.pos:{x:5.5,y:5.5};return{x:p.x,y:p.y}}
 /* người ấy đang mở app (trang khác) → nhân vật tự đi lại, làm việc linh tinh thay vì ngủ */
 const busyPa=()=>!livePa()&&(DEMO?false:!!ctx.partnerOnline);
-const PG={home:'đang ở trang Nhà 🏠',booth:'đang chụp photobooth 📸',watch:'đang xem phim 🎬',call:'đang gọi video 📹',letters:'đang viết thư 💌',draw:'đang vẽ 🎨',games:'đang chơi game 🎮',study:'đang học bài 📚',album:'đang xem album 🗂️',calendar:'đang xem lịch 📅',daily:'đang trả lời câu hỏi 💭',fridge:'đang dán note 📝',gifts:'đang chọn quà 🎁',voice:'đang thu lời chào 🎙️',map:'đang xem bản đồ 🗺️',walk:'đang dạo phố 🚶',bucket:'đang xem bucket list ✅',fund:'đang xem quỹ gặp nhau 💰',heart:'đang đo nhịp tim 💓',recap:'đang xem tổng kết 📊',backup:'đang sao lưu 💾','room-balcony':'đang ở ban công 🌙','room-market':'đang đi siêu thị · tầng 1 🛒','room-market2':'đang đi siêu thị · tầng 2 🛒','room-market3':'đang đi siêu thị · tầng 3 🛒','room-mall':'đang dạo TTTM · mỹ phẩm cao cấp 💄','room-mall2':'đang dạo TTTM · mỹ phẩm 💋','room-mall3':'đang dạo TTTM · thời trang 👗','room-mall4':'đang dạo TTTM · mỹ phẩm Hàn Nhật 🍓','room-mall5':'đang dạo TTTM · mỹ phẩm Âu Mỹ 💅','room-resto':'đang ở nhà hàng 🍽️','room-resto2':'đang ở phòng riêng nhà hàng 🕯️','room-kitchen':'đang nấu ăn 🍳','room-living':'đang ở phòng khách 🛋️','room-bath':'đang tắm bồn 🛁','room-office':'đang ở phòng làm việc 📚','room-garage':'đang ở gara 🚗','room-spa':'đang làm skincare 🧴','room-mall6':'đang dạo TTTM · điện thoại & công nghệ 📱','room-mall7':'đang ngắm xe ở showroom 🚗','room-mall8':'đang dạo nhà sách & đồ chơi 🧸','room-mall9':'đang ngắm nội thất 🛋️','room-mall10':'đang ăn ở khu ẩm thực 🍔','room-mall11':'đang dạo đồ thể thao & trang sức 💎','room-gym':'đang tập gym 🏋️','room-mall12':'đang chọn đồ nội thất 🏡','room-mall13':'đang dạo phố công nghệ & đời sống ✨','room-mall14':'đang chọn hoa tươi & gấu bông 💐','room-mall15':'đang thử váy dạ hội & đồ đôi 👰','room-mall16':'đang ăn bánh ngọt & uống trà chiều 🥐','room-mall17':'đang mở blind box & góc sáng tạo 🎨','room-mall18':'đang ngắm sao ở Sky Lounge sân thượng 🌌','room-garden':'đang ở sân vườn 🌷','room-hobby':'đang ở phòng sở thích 🎨','room-workshop':'đang học workshop 🛠️',arcade:'đang ở Góc chơi 🕹️',room:'đang ở phòng ngủ 🛏️'};
+const PG={home:'đang ở trang Nhà 🏠',booth:'đang chụp photobooth 📸',watch:'đang xem phim 🎬',call:'đang gọi video 📹',letters:'đang viết thư 💌',draw:'đang vẽ 🎨',games:'đang chơi game 🎮',study:'đang học bài 📚',album:'đang xem album 🗂️',calendar:'đang xem lịch 📅',daily:'đang trả lời câu hỏi 💭',fridge:'đang dán note 📝',gifts:'đang chọn quà 🎁',voice:'đang thu lời chào 🎙️',map:'đang xem bản đồ 🗺️',walk:'đang dạo phố 🚶',bucket:'đang xem bucket list ✅',fund:'đang xem quỹ gặp nhau 💰',heart:'đang đo nhịp tim 💓',recap:'đang xem tổng kết 📊',backup:'đang sao lưu 💾','room-balcony':'đang ở ban công 🌙','room-market':'đang đi siêu thị · tầng 1 🛒','room-market2':'đang đi siêu thị · tầng 2 🛒','room-market3':'đang đi siêu thị · tầng 3 🛒','room-mall':'đang dạo TTTM · mỹ phẩm cao cấp 💄','room-mall2':'đang dạo TTTM · mỹ phẩm 💋','room-mall3':'đang dạo TTTM · thời trang 👗','room-mall4':'đang dạo TTTM · mỹ phẩm Hàn Nhật 🍓','room-mall5':'đang dạo TTTM · mỹ phẩm Âu Mỹ 💅','room-resto':'đang ở nhà hàng 🍽️','room-resto2':'đang ở phòng riêng nhà hàng 🕯️','room-kitchen':'đang nấu ăn 🍳','room-living':'đang ở phòng khách 🛋️','room-bath':'đang tắm bồn 🛁','room-office':'đang ở phòng làm việc 📚','room-garage':'đang ở gara 🚗','room-spa':'đang làm skincare 🧴','room-mall6':'đang dạo TTTM · điện thoại & công nghệ 📱','room-mall7':'đang ngắm xe ở showroom 🚗','room-mall8':'đang dạo nhà sách & đồ chơi 🧸','room-mall9':'đang ngắm nội thất 🛋️','room-mall10':'đang ăn ở khu ẩm thực 🍔','room-mall11':'đang dạo đồ thể thao & trang sức 💎','room-gym':'đang tập gym 🏋️','room-mall12':'đang chọn đồ nội thất 🏡','room-mall13':'đang dạo phố công nghệ & đời sống ✨','room-mall14':'đang chọn hoa tươi & gấu bông 💐','room-mall15':'đang thử váy dạ hội & đồ đôi 👰','room-mall16':'đang ăn bánh ngọt & uống trà chiều 🥐','room-mall17':'đang mở blind box & góc sáng tạo 🎨','room-mall18':'đang ngắm sao ở Sky Lounge sân thượng 🌌','room-mall19':'đang dạo Thuỷ Cung đại dương 🪼','room-mall20':'đang trượt băng ở làng Bắc Âu ⛸️','room-mall21':'đang chơi ở Cà phê Thú Cưng 🐾','room-mall22':'đang ở Công viên Đu Quay & Lễ Đường 🎡','room-garden':'đang ở sân vườn 🌷','room-hobby':'đang ở phòng sở thích 🎨','room-workshop':'đang học workshop 🛠️',arcade:'đang ở Góc chơi 🕹️',room:'đang ở phòng ngủ 🛏️'};
 const paDoing=()=>PG[ctx.partnerPage]||'đang dùng app ✨';
 const FEAT_PAGES=new Set(['booth','watch','call','letters','draw','games','study','album','calendar','daily','fridge','gifts','voice','map','walk','bucket','fund','heart','recap','backup','arcade']);
 function pageToUrl(p){if(!p)return null;if(p==='room')return roomUrl('room');if(p.startsWith('room-'))return roomUrl(p.slice(5));if(p==='home')return'./';if(FEAT_PAGES.has(p))return p+'.html'+(DEMO?'?demo':'');return null}
@@ -1359,7 +1381,7 @@ $('#bFindPa')&&($('#bFindPa').onclick=openFindPa);
 {const pc=$('#pchip');if(pc){pc.style.cursor='pointer';pc.onclick=openFindPa}}
 syncFindPa();
 const GYM_ITEMS=['treadmill','dumbbell','benchpress','punchbag','gymbike','yogamat','watercool'];
-const USE_EMO={clawmachine:'🧸',photostudio:'📸',wishfountain:'⛲',wstation:'🛠️',figshelf:'🧸',armchair:'🪑',beanbag:'😌',sidetable:'🕯️',fireplace:'🔥',hammock:'😴',monstera:'💧',cactus:'🌵',xmastree:'🎄',aquarium:'🐠',cattree:'🐈',grandclock:'🕰️',treadmill:'🏃',dumbbell:'🏋️',benchpress:'💪',punchbag:'🥊',gymbike:'🚴',yogamat:'🧘',watercool:'🚰',gamezone:'🕹️',cinema:'🍿',tv:'📺',desk:'📚',shelf:'📖',fridge:'🧃',plant:'💧',easel:'🎨',record:'🎵',teddy:'🧸',petbed:'🍖',vase:'🌸',camera:'📸',phone:'📱',mailbox:'💌',radio:'🎙️',gift:'🎁',wardrobe:'👗',gametable:'🎲',telescope:'🔭',flowerbed:'🌷',grill:'🍢',lamp:'💡',produce:'🍎',snacks:'🍪',drinks:'🥤',bakery:'🥐',checkout:'🧾',cartrack:'🛒',stove:'🍳',counter:'🫧',ktable:'🍽️',lift:'🛗',sample:'😋',promo:'🔥'};
+const USE_EMO={aquatunnel:'🦈',icerink:'⛸️',petplayground:'🐾',ferriswheel:'🎡',weddingarch:'💒',clawmachine:'🧸',photostudio:'📸',wishfountain:'⛲',wstation:'🛠️',figshelf:'🧸',armchair:'🪑',beanbag:'😌',sidetable:'🕯️',fireplace:'🔥',hammock:'😴',monstera:'💧',cactus:'🌵',xmastree:'🎄',aquarium:'🐠',cattree:'🐈',grandclock:'🕰️',treadmill:'🏃',dumbbell:'🏋️',benchpress:'💪',punchbag:'🥊',gymbike:'🚴',yogamat:'🧘',watercool:'🚰',gamezone:'🕹️',cinema:'🍿',tv:'📺',desk:'📚',shelf:'📖',fridge:'🧃',plant:'💧',easel:'🎨',record:'🎵',teddy:'🧸',petbed:'🍖',vase:'🌸',camera:'📸',phone:'📱',mailbox:'💌',radio:'🎙️',gift:'🎁',wardrobe:'👗',gametable:'🎲',telescope:'🔭',flowerbed:'🌷',grill:'🍢',lamp:'💡',produce:'🍎',snacks:'🍪',drinks:'🥤',bakery:'🥐',checkout:'🧾',cartrack:'🛒',stove:'🍳',counter:'🫧',ktable:'🍽️',lift:'🛗',sample:'😋',promo:'🔥'};
 if(MD)for(const[k,v]of Object.entries(MD.COUNTERS))USE_EMO[k]=v.e;
 function paIdle(){if(!busyPa()||pa.path.length||pa.act&&NOW<pa.actT)return;
  if(pa.pose==='lie'){standUp(pa)}
@@ -1421,11 +1443,15 @@ const NPCL={shopper:['Giá này mà không mua là có lỗi với ví 😤','Đ
  bridal_npc:['Chiếc váy cưới đẹp nhất là chiếc váy mặc cạnh đúng người 👰✨','Hai bạn thử đồ đôi hay đầm dạ hội đi, phom chuẩn cực kỳ 💑','Vương miện pha lê đội lên là lấp lánh như công chúa luôn 👑','Bốt chụp ảnh đôi ngay giữa tầng, nhớ ghé chụp kỷ niệm nha 📸'],
  pastry_npc:['Croissant bơ Pháp vừa ra lò nóng giòn thơm phức đây ạ 🥐','Ăn đồ ngọt chung với người thương là ngọt gấp đôi 🍰','Thử miếng bánh mới nướng miễn phí không hai bạn ơi 😋','Trà Bá Tước uống kèm bánh Tart dâu là hết nước chấm 🫖'],
  artist_npc:['Nghe đồn hôm nay tỉ lệ mở trúng hộp ẩn Blind Box cao lắm đó 🌟','Đồ tự tay tô màu tặng nhau lúc nào cũng ý nghĩa nhất 🎨','Lắc nhẹ hộp thấy hơi nặng tay là dễ trúng bé hiếm lắm nha 🤫','Máy gắp thú ngay giữa tầng, gắp đôi dễ trúng hơn gắp lẻ đó 🧸'],
- astro_npc:['Đêm nay sao Kim sáng lắm, cực hợp cho các cặp đôi ước nguyện 🌌','Tung một đồng xu xuống đài phun nước, điều ước sẽ thành hiện thực ⛲','Lên sân thượng uống Mocktail ngắm trăng là chuẩn bài hẹn hò 🍹','Qua kính thiên văn nhìn rõ cả vành đai Sao Thổ luôn đó 🔭']};
+ astro_npc:['Đêm nay sao Kim sáng lắm, cực hợp cho các cặp đôi ước nguyện 🌌','Tung một đồng xu xuống đài phun nước, điều ước sẽ thành hiện thực ⛲','Lên sân thượng uống Mocktail ngắm trăng là chuẩn bài hẹn hò 🍹','Qua kính thiên văn nhìn rõ cả vành đai Sao Thổ luôn đó 🔭'],
+ keeper_npc:['Rái cá biển lúc ngủ luôn nắm tay nhau để không bị sóng cuốn xa đó 🦦💕','Cá mập voi hiền khô à, bơi ngang nhớ vẫy tay chào bé nha 🦈','Đứng dưới vòm kính Thuỷ Cung chụp hình đôi là lung linh nhất 🪼','Sứa mặt trăng phát sáng đẹp như dải ngân hà dưới biển vậy ✨'],
+ skater_npc:['Bí quyết trượt băng: hơi trượt chân một xíu để có cớ nắm chặt tay người yêu ⛸️😆','Trượt chậm thôi nha, sân băng trơn nhưng tình cảm thì chắc chắn ❄️','Trượt xong ghé quầy làm ly sô-cô-la nóng kẹo bạc hà là ấm liền ☕','Hai bạn lướt đôi trên băng nhìn như phim tình cảm mùa đông luôn ⛄'],
+ petcafe_npc:['Mấy bé mèo Ragdoll ở đây quấn người lắm, cứ ngồi xuống là bé trèo lên đùi 🐱','Cầm gói súp thưởng trên tay là trở thành vua của cả quán liền 🐾','Latte chân mèo nổi 3D vừa xinh vừa thơm, nhớ thử nha ☕','Đừng quên ghé quầy Blind Box Thú Cưng săn bé Mèo Thần Tài ẩn 🌟'],
+ cupid_npc:['Lên Vòng quay Mặt Trời lúc hoàng hôn, lời tỏ tình nào cũng thành sự thật 🎡💗','Cổng hoa Lễ Đường đã kết sẵn hoa hồng trắng chờ hai bạn trao lời hẹn ước 💒','Đứng dưới cổng hoa nắm tay nhau là chuông hạnh phúc tự ngân vang 🔔','Chúc hai bạn trăm năm ngọt ngào như buổi hẹn hò hôm nay 💐✨']};
 // NPC nói chuyện với nhau: [câu hỏi, câu đáp]
 const NPC_CHAT=[['Hôm nay đông khách ghê','Đông mà toàn đi ngắm 😮‍💨'],['Ăn trưa chưa mậy?','Ăn rồi, ăn hành của sếp 🥲'],['Cặp kia dễ thương ghê','Ừ, nhìn mà muốn có bồ quá'],['Lương về chưa?','Về rồi… đi luôn rồi 💸'],['Ca này mệt quá','Ráng đi, còn có 7 tiếng nữa thôi 😵'],['Chào chị ạ!','Chào em, nay em đẹp trai đột xuất ha'],['Sếp đâu rồi?','Suỵt, sếp đứng sau lưng mày đó 😶'],['Nghe nói TTTM mới mở tới tầng 18 luôn!','Tan ca tụi mình lên Sky Lounge ngắm sao đi 🌌'],['Hộp Blind Box Thuỷ Cung xinh xỉu','Tui mở 3 hộp toàn cá voi, chưa ra Tiên Cá 😭'],['Bánh sừng bò tầng 16 thơm tới tận đây','Đừng nhắc nữa, bụng tui đang kêu rột rột nè 🥐']];
-const MALL_STAFF={mall8:'Nhân viên nhà sách',mall9:'Tư vấn nội thất',mall10:'Nhân viên khu ẩm thực',mall11:'Nhân viên thể thao',mall12:'Tư vấn decor nhà',mall13:'Chuyên viên Smart Life',mall14:'Cô chủ tiệm hoa',mall15:'Nhà thiết kế váy cưới',mall16:'Đầu bếp bánh ngọt',mall17:'Nghệ sĩ Art Toy',mall18:'Người gác đài sao'};
-const MALL_ROLE={mall3:'stylist',mall6:'tech',mall7:'dealer',mall13:'tech',mall14:'florist_npc',mall15:'bridal_npc',mall16:'pastry_npc',mall17:'artist_npc',mall18:'astro_npc'};
+const MALL_STAFF={mall8:'Nhân viên nhà sách',mall9:'Tư vấn nội thất',mall10:'Nhân viên khu ẩm thực',mall11:'Nhân viên thể thao',mall12:'Tư vấn decor nhà',mall13:'Chuyên viên Smart Life',mall14:'Cô chủ tiệm hoa',mall15:'Nhà thiết kế váy cưới',mall16:'Đầu bếp bánh ngọt',mall17:'Nghệ sĩ Art Toy',mall18:'Người gác đài sao',mall19:'Thợ lặn Thuỷ Cung',mall20:'HLV Trượt băng',mall21:'Chủ quán Pet Café',mall22:'Sứ giả Lễ Đường'};
+const MALL_ROLE={mall3:'stylist',mall6:'tech',mall7:'dealer',mall13:'tech',mall14:'florist_npc',mall15:'bridal_npc',mall16:'pastry_npc',mall17:'artist_npc',mall18:'astro_npc',mall19:'keeper_npc',mall20:'skater_npc',mall21:'petcafe_npc',mall22:'cupid_npc'};
 function npcDefs(){const L=npcDefs0();if(IS_HOME&&KIND!=='room'&&lsGet('robot-'+ME,0))L.push({type:'robot',role:'robot',name:'Robot hút bụi của bạn'});return L}
 function npcDefs0(){const k=KIND;
  if(k==='room')return[{type:'robot',role:'robot',name:'Robot hút bụi'}];
@@ -1435,7 +1461,13 @@ function npcDefs0(){const k=KIND;
  if(k.startsWith('market'))return[{type:'chibi',role:'shopper',name:'Khách đi chợ',av:NPC_AV(rnd1(['#a2d2ff','#ffc8dd','#caffbf','#fdffb6']),'#3d5a80')},{type:'chibi',role:'staff',name:'Nhân viên',av:NPC_AV('#e63946','#2b2d42',{acc:'cap'})}];
  if(k.startsWith('mall')){
   const fn=+(k.slice(4)||1),sr=MALL_ROLE[k]||(MALL_STAFF[k]?'mstaff':'advisor'),sn=k==='mall3'?'Stylist':k==='mall7'?'Tư vấn bán xe':k==='mall6'?'Chuyên viên công nghệ':MALL_STAFF[k]||'Beauty advisor';
-  const sav=sr==='florist_npc'?NPC_AV('#f8bbd0','#5d4037',{top:'dress',acc:'flower',hair:'long'}):sr==='bridal_npc'?NPC_AV('#fff8fa','#212121',{top:'gown',acc:'crown',hair:'bun'}):sr==='pastry_npc'?NPC_AV('#ffffff','#4e342e',{top:'shirt',acc:'cap'}):sr==='artist_npc'?NPC_AV('#ce93d8','#37474f',{top:'hoodie',acc:'beanie'}):sr==='astro_npc'?NPC_AV('#1a237e','#263238',{top:'coat',acc:'glasses'}):NPC_AV('#1b1b1b','#1b1b1b',{top:k==='mall3'?'coat':'shirt',lip:'#c2185b'});
+  const sav=sr==='florist_npc'?NPC_AV('#f8bbd0','#5d4037',{top:'dress',acc:'flower',hair:'long'}):sr==='bridal_npc'?NPC_AV('#fff8fa','#212121',{top:'gown',acc:'crown',hair:'bun'}):sr==='pastry_npc'?NPC_AV('#ffffff','#4e342e',{top:'shirt',acc:'cap'}):sr==='artist_npc'?NPC_AV('#ce93d8','#37474f',{top:'hoodie',acc:'beanie'}):sr==='astro_npc'?NPC_AV('#1a237e','#263238',{top:'coat',acc:'glasses'}):sr==='keeper_npc'?NPC_AV('#0288d1','#01579b',{top:'hoodie',acc:'cap'}):sr==='skater_npc'?NPC_AV('#b3e5fc','#1565c0',{top:'coat',acc:'beanie'}):sr==='petcafe_npc'?NPC_AV('#ffe0b2','#5d4037',{top:'hoodie',acc:'cat'}):sr==='cupid_npc'?NPC_AV('#fff0f5','#f48fb1',{top:'gown',acc:'crown',hair:'curly'}):NPC_AV('#1b1b1b','#1b1b1b',{top:k==='mall3'?'coat':'shirt',lip:'#c2185b'});
+  if(k==='mall21')return[
+   {type:'chibi',role:sr,name:sn,av:sav},
+   {type:'chibi',role:'couple_npc',name:'Khách mê mèo',av:NPC_AV('#ffccd5','#3d5a80',{top:'hoodie',acc:'cat'})},
+   {type:'cat',role:'cat',name:'Mèo Ragdoll Tuyết'},
+   {type:'cat',role:'cat',name:'Mèo Munchkin Chân Ngắn'}
+  ];
   const extra=fn%2===0?{type:'chibi',role:'mascot',name:'Gấu Mascot TTTM',av:NPC_AV('#ffafcc','#ff8fab',{top:'hoodie',acc:fn%4===0?'bunny':'cat',hair:'bob'})}:{type:'chibi',role:'influencer',name:'TikToker Review',av:NPC_AV('#bde0fe','#1d3557',{top:'crop',acc:'glasses',phone:'#f48fb1',phoneN:'iPhone Duo'})};
   return[
    {type:'chibi',role:'mshopper',name:'Khách mua sắm',av:NPC_AV(rnd1(['#cdb4db','#ffafcc','#bde0fe']),'#264653',{top:rnd1(['dress','crop','coat']),bag:'#f8bbd0'})},
@@ -1489,11 +1521,15 @@ function npcMenu(n,sx,sy){const B=[];const talk=()=>{faceToward(n,me.x,me.y);npc
   if(n.role==='pastry_npc'){B.push(['🥐 Ăn thử bánh mới ra lò (miễn phí)',go(()=>pastrySample(n)),1]);B.push(['🍰 Xem tủ bánh Pháp',go(()=>openShop('patisserie'))])}
   if(n.role==='artist_npc'){B.push(['🎁 Xem Blind Box đợt mới',go(()=>{npcSay(n,'Chúc bạn mở phát trúng ngay hộp ẩn 1/12 nha 🌟');openShop('blindbox2')}),1]);B.push(['🎨 Xem hoạ cụ & DIY',go(()=>openShop('artcraft'))])}
   if(n.role==='astro_npc'){B.push(['🔮 Xem quẻ sao tình yêu hôm nay',go(()=>astroFortune(n)),1]);B.push(['🔭 Xem kính thiên văn & đèn sao',go(()=>openShop('telescopeshop'))])}
+  if(n.role==='keeper_npc'){B.push(['🦈 Ngắm đường hầm Thuỷ Cung',go(openAquaTunnel),1]);B.push(['🐳 Xem quà lưu niệm biển',go(()=>openShop('aquagift'))])}
+  if(n.role==='skater_npc'){B.push(['⛸️ Lướt xoay vòng trên sân băng',go(skateNow),1]);B.push(['🧥 Xem đồ trượt băng Bắc Âu',go(()=>openShop('skateshop'))])}
+  if(n.role==='petcafe_npc'){B.push(['🐾 Đút súp thưởng cho đàn Boss',go(playWithCafePets),1]);B.push(['🎁 Xem Blind Box Thú Cưng',go(()=>openShop('blindbox3'))])}
+  if(n.role==='cupid_npc'){B.push(['💐 Nhận mưa hoa chúc phúc',go(()=>{for(let i=0;i<4;i++)setTimeout(()=>burst(me,rnd1(['🌸','🌹','💗','✨']),7),i*220);npcSay(n,'Chúc tình yêu của hai bạn luôn rực rỡ như pháo hoa đêm hội 💐💞');sfx.heart()}),1]);B.push(['💒 Tới Lễ Đường Hẹn Ước',go(openWeddingArch)])}
   if(n.role==='spa')B.push(['🧴 Hướng dẫn skincare',go(()=>{npcSay(n,'Mình làm từng bước nha chị!');openSkin()})]);
   if(n.role==='shopper'||n.role==='mshopper')B.push(['🤝 Khen đồ đẹp',go(()=>{me.emo={e:'👍',t:NOW+2000};send('emo',{e:'👍'});npcSay(n,'Ui cảm ơn nha, bạn cũng xinh quá 😆')})]);
   if(BUA_MENU[n.role])BUA_MENU[n.role](n,B,fn=>()=>{faceToward(me,n.x,n.y);faceToward(n,me.x,me.y);fn()})}// NPC bựa tự đi tới mình nên chạy ngay, không bắt đi tới (TTTM hay bị quầy chặn lối)
  else{if(n.stuck)B.push(['🔧 Gỡ kẹt',go(async()=>{n.stuck=0;n.busyT=0;n.emo={e:'🥰',t:NOW+2500};npcSay(n,'Cảm ơn sếp! Tui nhặt được 5.000đ dưới gầm giường 💰');await walletAdd(5000)}),1]);B.push(['🤲 Vuốt ve',go(()=>{burst(n,'💗',5);n.emo={e:n.role==='robot'?'😊':'😻',t:NOW+2500};npcSay(n,rnd1(NPCL[n.role]),2500);sfx.pop()}),1])}
- menu(sx,sy,n.name,{shopper:'Khách đi chợ',mshopper:'Khách mua sắm',staff:'Nhân viên siêu thị',advisor:'Tư vấn làm đẹp',dealer:'Tư vấn bán xe',stylist:'Tư vấn thời trang',waiter:'Nhân viên phục vụ',spa:'Chuyên viên chăm sóc da',mascot:'Linh vật phát quà may mắn',influencer:'Reviewer săn đồ hot',couple_npc:'Cặp đôi cùng đi dạo',florist_npc:'Tư vấn hoa & quà hẹn hò',bridal_npc:'Tư vấn váy cưới & đồ đôi',pastry_npc:'Bếp trưởng bánh ngọt Pháp',artist_npc:'Chuyên gia Blind Box & DIY',astro_npc:'Người gác đài ngắm sao',cat:'Hay đi lang thang',robot:n.stuck?'Đang bị kẹt 😵':'Đang dọn nhà',bird:'Ghé chơi ban công'}[n.role]||BUA_ROLE[n.role]||'',B)}
+ menu(sx,sy,n.name,{shopper:'Khách đi chợ',mshopper:'Khách mua sắm',staff:'Nhân viên siêu thị',advisor:'Tư vấn làm đẹp',dealer:'Tư vấn bán xe',stylist:'Tư vấn thời trang',waiter:'Nhân viên phục vụ',spa:'Chuyên viên chăm sóc da',mascot:'Linh vật phát quà may mắn',influencer:'Reviewer săn đồ hot',couple_npc:'Cặp đôi cùng đi dạo',florist_npc:'Tư vấn hoa & quà hẹn hò',bridal_npc:'Tư vấn váy cưới & đồ đôi',pastry_npc:'Bếp trưởng bánh ngọt Pháp',artist_npc:'Chuyên gia Blind Box & DIY',astro_npc:'Người gác đài ngắm sao',keeper_npc:'Chăm sóc đại dương',skater_npc:'Dạy trượt băng đôi',petcafe_npc:'Quản lý dàn Boss',cupid_npc:'Chúc phúc tình nhân',cat:'Hay đi lang thang',robot:n.stuck?'Đang bị kẹt 😵':'Đang dọn nhà',bird:'Ghé chơi ban công'}[n.role]||BUA_ROLE[n.role]||'',B)}
 
 /* ================= 🤖 Tự hoạt động: không chạm màn hình 10 giây → nhân vật tự đi xem đồ, dùng đồ, chơi với NPC ================= */
 let lastInput=performance.now(),autoNext=0;const AUTO_AFTER=10000;
@@ -1773,6 +1809,11 @@ function itemMenu(it,sx,sy){const c=CAT[it.t];const B=[];let sub='';
  case'clawmachine':sub='20.000đ / lượt · đi cùng người ấy tỉ lệ trúng x2!';goUse('🧸 Chơi gắp thú bông',openClaw,1);break;
  case'photostudio':sub='Chụp ảnh lưu Kỷ niệm · chụp chung +2 điểm yêu thương';goUse('📸 Vào chụp ảnh đôi ngay',openPhotoStudio,1);goUse('🎞️ Mở trang Photobooth',()=>nav('booth.html'+(DEMO?'?demo':'')));break;
  case'wishfountain':sub='Tung xu 10.000đ · viết điều ước chung của hai đứa';goUse('⛲ Tung đồng xu ước nguyện',openWishFountain,1);break;
+ case'aquatunnel':sub='Vòm kính biển sâu · cá mập voi, rùa biển & sứa phát sáng';goUse('🦈 Ngắm đại dương cùng nhau',openAquaTunnel,1);goUse('🐢 Cho rùa biển & cá heo ăn (15k)',feedAquaFish);break;
+ case'icerink':sub='Sân băng Bắc Âu · trượt chung +3 điểm yêu thương/ngày';goUse('⛸️ Lướt trượt băng trên sân',skateNow,1);goUse('⛄ Đắp người tuyết đôi',buildSnowmanDuo);break;
+ case'petplayground':sub='Thiên đường mèo cún · tặng thêm điểm yêu cho bé ở nhà';goUse('🐾 Đút súp thưởng cho cả đàn (15k)',playWithCafePets,1);goUse('📸 Chụp ảnh ôm đàn Boss',()=>{kyAdd('🐾','Chơi cùng đàn mèo cún ở Pet Café T21');burst(me,'🐾',7);sfx.heart();toast('📸 Đã lưu ảnh ôm đàn mèo cún vào Kỷ niệm!')});break;
+ case'ferriswheel':sub='Cabin đôi hoàng hôn · đi chung +5 điểm yêu thương/ngày';goUse('🎡 Lên cabin đôi ngắm thành phố đêm',openFerrisWheel,1);break;
+ case'weddingarch':sub='Cổng hoa hồng trắng · lưu Lời Hẹn Ước chung (+10 💗)';goUse('💍 Tổ chức Lễ Trao Nhẫn & Hẹn Ước',openWeddingArch,1);break;
  case'treadmill':sub=gymSub();goUse('🏃 Chạy bộ',()=>workout('run'),1);break;
  case'gymbike':sub=gymSub();goUse('🚴 Đạp xe',()=>workout('bike'),1);break;
  case'dumbbell':sub=gymSub();goUse('🏋️ Tập tạ tay',()=>workout('lift'),1);break;
@@ -1850,7 +1891,7 @@ const DEALS=MD?MD.dealsToday():{};
 const priceOf=p=>{const d=DEALS[p[1]];return d&&d.pct?Math.round(p[2]*(100-d.pct)/100/500)*500:p[2]};
 const prodObj=p=>{const d=DEALS[p[1]];return{e:p[0],n:p[1],p:priceOf(p),o:p[2],b2g1:!!(d&&d.b2g1),tag:p[3]||'',w:p[4]||''}};
 const lineTotal=i=>i.p*(i.q-(i.b2g1?Math.floor(i.q/3):0)); // mua 2 tặng 1: món thứ 3 miễn phí
-const floorOf=k=>MD?({1:'market',2:'market2',3:'market3',4:'mall',5:'mall2',6:'mall3',7:'mall4',8:'mall5',9:'mall6',10:'mall7',11:'mall8',12:'mall9',13:'mall10',14:'mall11',15:'mall12',16:'mall13',17:'mall14',18:'mall15',19:'mall16',20:'mall17',21:'mall18'})[MD.COUNTERS[k]?.f]:null;
+const floorOf=k=>MD?({1:'market',2:'market2',3:'market3',4:'mall',5:'mall2',6:'mall3',7:'mall4',8:'mall5',9:'mall6',10:'mall7',11:'mall8',12:'mall9',13:'mall10',14:'mall11',15:'mall12',16:'mall13',17:'mall14',18:'mall15',19:'mall16',20:'mall17',21:'mall18',22:'mall19',23:'mall20',24:'mall21',25:'mall22'})[MD.COUNTERS[k]?.f]:null;
 const BLD=IS_MALL?'mall':'mart',myFloors=()=>Object.entries(MD.FLOORS).filter(([k,f])=>f.b===BLD);
 let MK={cart:[],budget:500000,hist:[],list:[],points:0,life:0};
 // giỏ hàng dùng chung mọi tầng → kênh riêng 'market-cart'
@@ -2001,6 +2042,10 @@ if(KIND==='mall15')$('#hint').textContent='Váy Cưới · Đầm Dạ Hội & �
 if(KIND==='mall16')$('#hint').textContent='Phố Bánh Ngọt & Trà Chiều Thế Giới · 🥐 chạm Đầu bếp bánh ngọt để ăn thử miễn phí · bánh mua về vào tủ lạnh';
 if(KIND==='mall17')$('#hint').textContent='Sáng Tạo · Blind Box Đợt Mới & Sưu Tầm · 🎁 4 bộ Blind Box mới có tượng ẩn · 🧸 máy gắp thú ở giữa tầng';
 if(KIND==='mall18')$('#hint').textContent='Sky Lounge Sân Thượng · ⛲ tung xu viết điều ước chung ở Đài phun nước · 🔮 hỏi Người gác đài sao xem quẻ tình yêu';
+if(KIND==='mall19')$('#hint').textContent='Thuỷ Cung Đại Dương · 🦈 chạm Đường hầm kính giữa tầng để ngắm cá mập voi & sứa phát sáng · cho rùa biển ăn';
+if(KIND==='mall20')$('#hint').textContent='Sân Trượt Băng Bắc Âu · ⛸️ chạm mặt sân băng để trượt lướt vòng quanh & đắp người tuyết đôi (+3 💗 khi đi chung)';
+if(KIND==='mall21')$('#hint').textContent='Cà Phê Thú Cưng · 🐱 mèo Ragdoll & Munchkin chạy quanh tầng · chạm Sân chơi giữa tầng để đút súp thưởng cho cả đàn';
+if(KIND==='mall22')$('#hint').textContent='Công Viên Đu Quay & Lễ Đường Hoa · 🎡 lên Vòng quay Mặt Trời ngắm đêm · 💒 tới Cổng hoa trao nhẫn & viết Lời Hẹn Ước';
 if(KIND==='mall9')$('#hint').textContent='Nội thất mua xong đặt vào nhà ở 🎒 (🏠 Đặt vào phòng) · đồ điện bật được';
 if(KIND==='kitchen')$('#hint').textContent='Chạm bếp để nấu · tủ lạnh có đồ mua ở siêu thị · nấu xong ra bàn ngồi ăn cùng nhau nhé';
 function ptSave(){saveS('pantry',PT,500);if(!PRE_WAIT.has('pantry'))send('pt',{PT});window.DISHES=PT.dishes;drawCook()}
@@ -2160,7 +2205,11 @@ const JOBS=[{id:'cashier',e:'🧾',n:'Thu ngân siêu thị',where:'market',pay:
  {id:'bouquet',e:'💐',n:'Bó hoa tươi hẹn hò',where:'mall14',pay:160000,ask:'Khách đặt hoa',pool:['🌹','🌷','💐','🌻','🌸','🌺']},
  {id:'pastry',e:'🥐',n:'Trang trí bánh ngọt Pháp',where:'mall16',pay:170000,ask:'Khách chọn bánh',pool:['🥐','🍰','🧁','🍓','🍡','🍨']},
  {id:'skybar',e:'🍹',n:'Pha chế Mocktail sân thượng',where:'mall18',pay:190000,ask:'Bàn sân thượng gọi',pool:['🍹','🍸','🍑','🥥','🍓','🧀']},
+ {id:'aqua',e:'🦈',n:'Hướng dẫn viên Thuỷ Cung',where:'mall19',pay:180000,ask:'Khách muốn ngắm',pool:['🦈','🐢','🪼','🐬','🐠','🐙']},
+ {id:'skate',e:'⛸️',n:'Cho thuê giày trượt băng',where:'mall20',pay:160000,ask:'Khách cần mượn',pool:['⛸️','🧤','🧣','🧶','🧥','☕']},
+ {id:'petcafe',e:'🐾',n:'Phục vụ Cà phê Thú Cưng',where:'mall21',pay:170000,ask:'Boss & khách gọi',pool:['🐱','🐶','☕','🧁','🦴','🐟']},
  // việc cao cấp: mở khi làm tổng cộng 20 ca
+ {id:'carnival',vip:1,e:'🎡',n:'Quản lý Lễ Đường & Đu Quay',where:'mall22',pay:360000,ask:'Cặp đôi cần chuẩn bị',pool:['🎡','💒','💍','💐','🎠','🍭']},
  {id:'bridal',vip:1,e:'👰',n:'Stylist váy cưới & dạ hội',where:'mall15',pay:340000,ask:'Cô dâu muốn thử',pool:['👰','👑','💍','👠','👜','💐']},
  {id:'decor',vip:1,e:'🛋️',n:'Tư vấn nội thất Tổ Ấm',where:'mall12',pay:300000,ask:'Khách muốn mua',pool:['🛋️','🪑','🛏️','🪴','🕯️','🖼️']},
  {id:'jewel',vip:1,e:'💍',n:'Tư vấn trang sức',where:'mall11',pay:320000,ask:'Khách muốn xem',pool:['💍','📿','⌚','💎','👑','🕶️']},
@@ -2275,7 +2324,7 @@ function wearOf(x){if(x.w)return x.w;const n=x.n||'',m=/^@(\w+)\/([0-9a-f]{3,8})
  if(t==='perfume'||/^nước hoa(?! hồng)/i.test(n))return'scent:'+c1;
  if(t==='glasses'||/^kính/i.test(n))return'acc:glasses';if(t==='cap'||/^mũ|^nón/i.test(n))return'acc:cap';if(t==='bag'||/^túi/i.test(n))return'bag:'+c1;
  if(t==='nail'||/sơn móng/i.test(n))return'nail:'+c1;return''}
-const WEAR_KEYS=['phone','head','pods','lip','blush','scent','bag','nail','shoe','neck','ring','brace','watch','eye','lash','base','contour','hl','brow','liner','gloss','lens','freck','glit'];
+const WEAR_KEYS=['phone','pcase','head','pods','lip','blush','scent','bag','nail','shoe','neck','ring','brace','watch','eye','lash','base','contour','hl','brow','liner','gloss','lens','freck','glit'];
 // đồ chăm sóc dùng xong có hiệu ứng tạm thời trên nhân vật
 function careOf(x){const n=x.n||'';if(/bàn chải|kem đánh răng|nước súc miệng/i.test(n))return'teeth';if(/dầu gội|dầu xả|ủ tóc|dưỡng tóc|mặt nạ tóc|tinh dầu tóc|xịt tóc|dầu dưỡng (tóc|elixir|treatment)|elixir ultime|olaplex|moroccanoil/i.test(n))return'hair';
  if(/sữa tắm|bom tắm|dưỡng thể|bơ dưỡng|body|kem tay|rửa tay|tẩy da chết|tắm/i.test(n))return'body';if(/^mặt nạ|mask$/i.test(n))return'mask';if(SKIN_RE.test(n)||/niacinamide|hyaluronic|pad |^pad|nước bí đao|^gel|xịt khoáng|^kem |^nước dưỡng/i.test(n))return'face';return null}
@@ -2332,12 +2381,12 @@ async function bagUse(x){const[k,a,b]=x.w.split(':'),M2=MD||window.__MD,shut=()=
 
 async function openBag(){if(!MD&&!window.__MD){try{window.__MD=await import('./market.js')}catch(e){}}const cl=await loadS('closet',{})||{};const pt=Object.assign({items:{}},await loadS('pantry',{}));BAG={cl,pt};figsSync();drawBag();$('#mBag').classList.add('on')}
 function bagGroups(){const mine=(BAG.cl[ME]||[]);const cnt={};for(const x of mine)cnt[x.n]=(cnt[x.n]||0)+1;const uniq=mine.filter((x,i,a)=>a.findIndex(y=>y.n===x.n)===i).map(x=>Object.assign({},x,{w:wearOf(x),q:cnt[x.n]}));
- return{wear:uniq.filter(x=>x.w&&/^(top|bot|acc|bag|shoe|neck|ring|brace|watch|phone|head|pods)/.test(x.w)),makeup:uniq.filter(x=>x.w&&/^(lip|blush|scent|nail|eye|lash|base|contour|hl|brow|liner|gloss|lens|freck|glit)/.test(x.w)),skin:uniq.filter(x=>!x.w&&careOf(x)),
+ return{wear:uniq.filter(x=>x.w&&/^(top|bot|acc|bag|shoe|neck|ring|brace|watch|phone|pcase|head|pods)/.test(x.w)),makeup:uniq.filter(x=>x.w&&/^(lip|blush|scent|nail|eye|lash|base|contour|hl|brow|liner|gloss|lens|freck|glit)/.test(x.w)),skin:uniq.filter(x=>!x.w&&careOf(x)),
   food:Object.entries(BAG.pt.items||{}).filter(([,o])=>o.q>0).map(([n,o])=>({n,e:o.e,q:o.q,food:1})),other:uniq.filter(x=>USE_RE.test(x.w||'')||((!x.w||/^car:/.test(x.w))&&!careOf(x)))}}
 function drawBag(){const G=bagGroups(),av=UM.av||avOf(ME);const tabs=[['wear','👗 Quần áo · phụ kiện'],['makeup','💄 Trang điểm · nước hoa'],['skin','🧴 Dưỡng da · tắm gội'],['food','🍱 Đồ ăn · uống'],['other','📦 Khác']];
  $('#bagT').innerHTML=tabs.map(([k,v])=>`<button data-bt="${k}" class="${k===BAGT?'on':''}">${v} <small>${G[k].length}</small></button>`).join('');
  const L=G[BAGT];AVD=Object.assign({},av);
- $('#bagL').innerHTML=L.length?L.map((x,i)=>{const worn=x.w&&isWorn(x.w);const act=x.food?(isDrink(x)?'🥤 Uống':'😋 Ăn'):BAGT==='skin'?({hair:'🧴 Gội',body:'🛁 Tắm',teeth:'🪥 Đánh',mask:'🧖 Đắp'}[careOf(x)]||'✨ Dùng'):USE_RE.test(x.w||'')?USE_LBL[x.w.split(':')[0]]:/^car:/.test(x.w||'')?'🚗 Chọn xe':x.w?(worn?'✓ Tháo ra':(/^phone/.test(x.w)?'📱 Dùng':/^scent/.test(x.w)?'💨 Xịt':/^(lip|blush|eye|lash|base|nail|contour|hl|brow|liner|gloss|lens|freck|glit)/.test(x.w)?'💄 Dùng':'👗 Mặc')):'👀 Ngắm';
+ $('#bagL').innerHTML=L.length?L.map((x,i)=>{const worn=x.w&&isWorn(x.w);const act=x.food?(isDrink(x)?'🥤 Uống':'😋 Ăn'):BAGT==='skin'?({hair:'🧴 Gội',body:'🛁 Tắm',teeth:'🪥 Đánh',mask:'🧖 Đắp'}[careOf(x)]||'✨ Dùng'):USE_RE.test(x.w||'')?USE_LBL[x.w.split(':')[0]]:/^car:/.test(x.w||'')?'🚗 Chọn xe':x.w?(worn?'✓ Tháo ra':(/^phone/.test(x.w)?'📱 Dùng':/^pcase/.test(x.w)?'🎀 Lắp ốp':/^scent/.test(x.w)?'💨 Xịt':/^(lip|blush|eye|lash|base|nail|contour|hl|brow|liner|gloss|lens|freck|glit)/.test(x.w)?'💄 Dùng':'👗 Mặc')):'👀 Ngắm';
   return`<div class="cl"><b>${icoH(x.e)}</b><span>${esc(x.n)}<br><small class="note">×${x.q}${worn?(BAGT==='wear'?' · đang mặc':' · đang dùng'):''}</small></span><button class="btn small ${worn?'':'primary'}" style="flex:none;white-space:nowrap" data-use="${i}">${act}</button>${x.food?'':`<button class="btn small" style="flex:none" data-gift="${i}" title="Tặng người ấy">🎁</button>`}</div>`}).join('')
   :`<p class="note">Chưa có gì ở mục này · mua ở ${BAGT==='food'?'🛒 Siêu thị':'🛍️ TTTM'} nhé</p>`;
  $('#bagL').dataset.t=BAGT}
@@ -2378,8 +2427,8 @@ function phClose(){$('#mPhone').classList.remove('on');phoneUse(false);PHAPP=nul
 /* ================= 📱 Điện thoại hoàn thiện: khoá màn hình, widget, dock, badge, app mới ================= */
 let PHLOCK=false,CAMF=phLS('camf','none'),CAMSELF=false,PHPIC=0,SNAKE=null,CALC={s:'0',acc:null,op:null,fresh:true},TT_PART=0;
 const DOCK=['msg','call','cam','tt'];
-const GRID=['xmas','tet','jobs','heo','house','fit','ky','live','games','pass','pics','music','wallet','map','light','weather','cal','notes','calc','set'];
-const APPI=Object.fromEntries([['tt','🎵','TikTok','#111'],['msg','💬','Tin nhắn','#34c759'],['call','📞','Điện thoại','#30d158'],['cam','📷','Camera','#8e8e93'],['pics','🖼️','Ảnh','#ff9f0a'],['music','🎧','Nhạc','#ff375f'],['wallet','💳','Ví','#0a84ff'],['pass','🏷️','Chợ Pass','#ff6b35'],['live','🔴','Live','#ff2d55'],['map','🗺️','Đi đâu','#64d2ff'],['game','🐍','Rắn săn mồi','#2e7d32'],['games','🎮','Trò chơi','#5e5ce6'],['jobs','💼','Việc làm','#bf5af2'],['xmas','🎄','Noel','#c62828'],['tet','🧧','Tết','#d32f2f'],['heo','🐷','Heo đất','#ff8fab'],['house','🏡','Nhà mới','#34c759'],['fit','🏅','Thử thách','#ff9500'],['ky','📸','Kỷ niệm','#ff9f0a'],['light','🔦','Đèn pin','#ffd60a'],['weather','🌦️','Thời tiết','#5ac8fa'],['cal','📅','Lịch','#ff3b30'],['notes','📝','Ghi chú','#ffcc00'],['calc','🧮','Máy tính','#3a3a3c'],['set','⚙️','Cài đặt','#636366']].map(a=>[a[0],a]));
+const GRID=['xmas','tet','dex','jobs','heo','house','fit','ky','live','games','pass','pics','music','wallet','map','light','weather','cal','notes','calc','set'];
+const APPI=Object.fromEntries([['tt','🎵','TikTok','#111'],['msg','💬','Tin nhắn','#34c759'],['call','📞','Điện thoại','#30d158'],['cam','📷','Camera','#8e8e93'],['pics','🖼️','Ảnh','#ff9f0a'],['music','🎧','Nhạc','#ff375f'],['wallet','💳','Ví','#0a84ff'],['pass','🏷️','Chợ Pass','#ff6b35'],['live','🔴','Live','#ff2d55'],['map','🗺️','Đi đâu','#64d2ff'],['game','🐍','Rắn săn mồi','#2e7d32'],['games','🎮','Trò chơi','#5e5ce6'],['jobs','💼','Việc làm','#bf5af2'],['dex','📖','Sổ Tượng','#ec407a'],['xmas','🎄','Noel','#c62828'],['tet','🧧','Tết','#d32f2f'],['heo','🐷','Heo đất','#ff8fab'],['house','🏡','Nhà mới','#34c759'],['fit','🏅','Thử thách','#ff9500'],['ky','📸','Kỷ niệm','#ff9f0a'],['light','🔦','Đèn pin','#ffd60a'],['weather','🌦️','Thời tiết','#5ac8fa'],['cal','📅','Lịch','#ff3b30'],['notes','📝','Ghi chú','#ffcc00'],['calc','🧮','Máy tính','#3a3a3c'],['set','⚙️','Cài đặt','#636366']].map(a=>[a[0],a]));
 const unreadMsg=()=>phLS('chat',[]).filter(m=>m.who===PA&&m.at>phLS('readMsg',0)).length;
 function appIcon(k,badge){const a=APPI[k];if(!a)return'';return`<button data-app="${k}"><i style="background:${a[3]}">${a[1]}${badge?`<em>${badge>9?'9+':badge}</em>`:''}</i><span>${a[2]}</span></button>`}
 function phHome(av){const d=new Date(),[we,wn]=WXT[WX.k],dm=(()=>{const v=daysToMeet();return v!=null&&v>=0?v:null})(),um=unreadMsg();
@@ -2519,7 +2568,7 @@ function drawTorch(){for(const c of[me,pa]){if(!c.torch||(c===pa&&!livePa()))con
  g.save();g.globalCompositeOperation='lighter';const gx=sx+dir*44,gy=sy-8+(c.face==='f'?14:-14),gr=g.createRadialGradient(gx,gy,4,gx,gy,70);gr.addColorStop(0,`rgba(255,240,190,${.55*k})`);gr.addColorStop(1,'rgba(255,240,190,0)');g.fillStyle=gr;g.beginPath();g.moveTo(sx+dir*6,sy-22);g.lineTo(gx+dir*40,gy-40);g.lineTo(gx+dir*40,gy+40);g.closePath();g.fill();g.beginPath();g.arc(gx,gy,70,0,7);g.fill();g.restore()}}
 
 function drawPhone(){try{lvBigSync()}catch(e){}const av=UM.av||avOf(ME),wall=PH_WALL[phLS('wall',0)]||PH_WALL[0],d=new Date();
- $('#phF').style.setProperty('--frame',av.phone||'#222');$('#phF').dataset.style=phoneStyle(av.phoneN||'');const wimg=phLS('wallImg','');$('#phS').style.background=wimg?`center/cover no-repeat url(${wimg})`:wall[1];if(PHAPP!==window.__lastApp){window.__lastApp=PHAPP;const bd=$('#phBody');bd.classList.remove('anim');void bd.offsetWidth;bd.classList.add('anim')}
+ $('#phF').style.setProperty('--frame',av.phone||'#222');$('#phF').dataset.style=phoneStyle(av.phoneN||'');if(av.pcase){$('#phF').dataset.case=av.pcaseT||'1';$('#phF').style.setProperty('--case-col',av.pcase)}else delete $('#phF').dataset.case;const wimg=phLS('wallImg','');$('#phS').style.background=wimg?`center/cover no-repeat url(${wimg})`:wall[1];if(PHAPP!==window.__lastApp){window.__lastApp=PHAPP;const bd=$('#phBody');bd.classList.remove('anim');void bd.offsetWidth;bd.classList.add('anim')}
  if(PHAPP==='msg')phSet('readMsg',Date.now());if(PHAPP==='tt'){phSet('ttSeen',Date.now());TT_PART=0}
  $('#phBar').innerHTML=`<b>${d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}</b><span>Tomortle 5G ▂▄▆ 🔋${80+((d.getMinutes()*7)%20)}%</span>`;
  const B=$('#phBody');if(PHLOCK){B.innerHTML=phLockHTML();return}if(!PHAPP){B.innerHTML=phHome(av);return}
@@ -2752,7 +2801,7 @@ function updateAudio(){if(!AC)return;if(soundOn&&R.music)startMusic();else stopM
 function sweep(f0,f1,dur,type='sine',vol=.05,when=0,cut=0){if(!soundOn||!AC)return;const t=AC.currentTime+when,o=AC.createOscillator(),gn=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(vol,t+Math.min(.03,dur/4));gn.gain.exponentialRampToValueAtTime(.0008,t+dur);
  if(cut){const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=cut;o.connect(lp);lp.connect(gn)}else o.connect(gn);gn.connect(master);o.start(t);o.stop(t+dur+.05)}
 // giọng "líu lo" kiểu game: mỗi âm tiết một tiếng bíp ngắn theo cao độ riêng của từng người
-const VOICE={teacher:640,coach:320,gymrat:420,mstaff:560,mascot:740,influencer:650,couple_npc:580,florist_npc:680,bridal_npc:660,pastry_npc:460,artist_npc:540,astro_npc:410,me:440,pa:600,shopper:520,mshopper:620,staff:380,advisor:700,stylist:560,tech:480,waiter:340,spa:660};
+const VOICE={teacher:640,coach:320,gymrat:420,mstaff:560,mascot:740,influencer:650,couple_npc:580,florist_npc:680,bridal_npc:660,pastry_npc:460,artist_npc:540,astro_npc:410,keeper_npc:450,skater_npc:590,petcafe_npc:670,cupid_npc:720,me:440,pa:600,shopper:520,mshopper:620,staff:380,advisor:700,stylist:560,tech:480,waiter:340,spa:660};
 function voice(text,base,type='triangle'){if(!soundOn||!AC||document.hidden)return;const n=Math.min(14,Math.max(2,Math.round(String(text).replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(/\s+/).length*1.3)));
  for(let i=0;i<n;i++){const f=base*(.82+Math.random()*.45)*(i===n-1&&/[?]/.test(text)?1.25:1);tone(f,.055,type,.022,i*.07)}}
 const meow=()=>{sweep(520,900,.18,'sawtooth',.03,0,1600);sweep(900,480,.3,'sawtooth',.03,.17,1600)};
@@ -2831,7 +2880,7 @@ $('#selSw').onclick=e=>{const b=e.target.closest('button');if(!b||!sel)return;se
 $('#wL').onclick=()=>{const wi=sel?.ref;if(wi&&wallFits(wi,wi.w,wi.p+(wi.w==='A'?-1:1)))wi.p+=wi.w==='A'?-1:1;saveRoom()};
 $('#wR').onclick=()=>{const wi=sel?.ref;if(wi&&wallFits(wi,wi.w,wi.p+(wi.w==='A'?1:-1)))wi.p+=wi.w==='A'?1:-1;saveRoom()};
 $('#wSide').onclick=()=>{const wi=sel?.ref;if(!wi)return;const w=wi.w==='A'?'B':'A';for(let p=0;p<N;p++)if(wallFits(wi,w,p)){wi.w=w;wi.p=p;saveRoom();return}toast('Bức tường bên kia hết chỗ rồi')};
-const DECOR_HIDE=new Set(['wstation','gamezone','cinema','clawmachine','photostudio','wishfountain','checkout','cartrack','lift','consult','fitting','sample','promo','host','waiter','rtable','bar']);
+const DECOR_HIDE=new Set(['wstation','gamezone','cinema','clawmachine','photostudio','wishfountain','aquatunnel','icerink','petplayground','ferriswheel','weddingarch','checkout','cartrack','lift','consult','fitting','sample','promo','host','waiter','rtable','bar']);
 $('#dItems').innerHTML=Object.entries(CAT).filter(([k])=>!DECOR_HIDE.has(k)&&!(MD&&MD.COUNTERS[k])).map(([k,v])=>`<button data-k="${k}">${v.e}<small>${v.n}</small></button>`).join('');
 $('#dWall').innerHTML=Object.entries(WCAT).filter(([k,v])=>!v.fixed&&k!=='license'&&k!=='medal').map(([k,v])=>`<button data-k="${k}">${v.e}<small>${v.n}</small></button>`).join('');
 $('#dItems').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.k;const it={id:nid(),t,x:0,y:0,r:0,c:CAT[t].c};const order=[];for(let x=0;x<N;x++)for(let y=0;y<N;y++)order.push([x,y]);order.sort((a,b2)=>Math.hypot(a[0]-3.5,a[1]-3.5)-Math.hypot(b2[0]-3.5,b2[1]-3.5));
@@ -2857,8 +2906,8 @@ async function stockCloset(items){try{const c=Object.assign({},await loadS('clos
  if(newPh){AVD=Object.assign({},UM.av||avOf(ME));wearOn(newPh.w,true);setAv(AVD);me.phoneT=NOW+6000;send('phone',{ms:6000});burst(me,'📱',5)}
  const mine=items.filter(i=>(i.by||ME)===ME).length;if(items.every(i=>{const a=MD&&MD.ALL.find(x=>x.n===i.n);return a&&/^car:/.test(a.w||'')})){toast(mine?'🚗 Xe đã vào kho đồ của bạn · chọn xe ở 🎒 mục Khác':'🚗 Xe đã vào kho đồ của người ấy','🎒 Mở túi',openBag);return}if(newPh){toast(`📱 Đã cầm ngay ${newPh.n} trên tay!`,'📱 Mở máy',()=>openPhone());return}toast(mine?'Đồ đã vào tủ đồ của bạn 👜 · ra 🪞 phòng thử đồ hoặc Thay đồ để mặc':'Đồ đã vào tủ đồ của người ấy 👜','👗 Mặc thử',openAvatar)}catch(e){console.warn(e)}}
 // áp một món lên nhân vật: son/má/nước hoa/áo/quần/phụ kiện/túi; bấm lại món đang mặc để tháo
-function wearOn(w,on){const[k,a0,b]=w.split(':'),a=a0==='glass'?'glasses':a0;if(WEAR_KEYS.includes(k)){AVD[k]=on?a:'';if(k==='phone')AVD.phoneN=on?(b||'Điện thoại'):''}else if(k==='top'){if(on){AVD.top=a;AVD.tc=b}else{AVD.top='tee';AVD.tc='#ffffff'}}else if(k==='bot'){if(on){AVD.bot=a;AVD.bc=b}else{AVD.bot='pants';AVD.bc='#3d5a80'}}else if(k==='acc'){AVD.acc=on?a:'none'}}
-function isWorn(w){const[k,a0,b]=w.split(':'),a=a0==='glass'?'glasses':a0;return k==='top'?AVD.top===a&&AVD.tc===b:k==='bot'?AVD.bot===a&&AVD.bc===b:k==='acc'?AVD.acc===a:k==='phone'?AVD.phone===a&&(!b||AVD.phoneN===b):AVD[k]===a}
+function wearOn(w,on){const[k,a0,b]=w.split(':'),a=a0==='glass'?'glasses':a0;if(WEAR_KEYS.includes(k)){AVD[k]=on?a:'';if(k==='phone')AVD.phoneN=on?(b||'Điện thoại'):'';if(k==='pcase')AVD.pcaseT=on?(b||'flower'):''}else if(k==='top'){if(on){AVD.top=a;AVD.tc=b}else{AVD.top='tee';AVD.tc='#ffffff'}}else if(k==='bot'){if(on){AVD.bot=a;AVD.bc=b}else{AVD.bot='pants';AVD.bc='#3d5a80'}}else if(k==='acc'){AVD.acc=on?a:'none'}}
+function isWorn(w){const[k,a0,b]=w.split(':'),a=a0==='glass'?'glasses':a0;return k==='top'?AVD.top===a&&AVD.tc===b:k==='bot'?AVD.bot===a&&AVD.bc===b:k==='acc'?AVD.acc===a:k==='phone'?AVD.phone===a&&(!b||AVD.phoneN===b):k==='pcase'?AVD.pcase===a&&(!b||AVD.pcaseT===b):AVD[k]===a}
 function drawCloset(){const el=$('#avCloset');if(!el)return;const mine=(CLOSET[ME]||[]).filter(x=>!/^car:/.test(wearOf(x))).filter((x,i,arr)=>arr.findIndex(y=>y.n===x.n)===i).map(x=>Object.assign({},x,{w:wearOf(x)}));
  el.innerHTML=mine.length?`<h4 class="sub">👜 Tủ đồ đã mua (${mine.length})</h4><div class="closet">${mine.map((x,i)=>`<button data-i="${i}" class="${x.w&&isWorn(x.w)?'on':''} ${x.w?'':'col'}" title="${esc(x.n)}">${icoH(x.e,'ico')}<small>${esc(x.n.replace(/^(Son|Nước hoa|Túi|Áo thun|Áo|Đầm|Quần|Chân váy|Mũ|Kính|Giày|Hoodie|Má hồng)\s+/,''))}</small></button>`).join('')}</div><button class="btn small" id="avClean" style="margin-top:6px">✨ Tẩy trang (bỏ son, má, nước hoa, sơn móng, túi)</button>`:'<p class="note" style="margin:4px 0 10px">Tủ đồ trống · mua son, nước hoa, quần áo, túi ở 🛍️ TTTM rồi mặc ở đây nhé</p>';
  el.dataset.list=JSON.stringify(mine.map(x=>x.w))}
@@ -2942,7 +2991,7 @@ function renderRoomTabs(){const el=$('#roomTabs');if(!el)return;
  // 4 phòng trên một hàng (vuốt ngang nếu chật); trong siêu thị thêm một hàng tầng gọn T1·T2·T3
  const D=[['room','🏠','Nhà',IS_HOME],['market','🛒','Siêu thị',KIND.startsWith('market')],['mall','🛍️','TTTM',IS_MALL],['resto','🍽️','Nhà hàng',IS_RT],['workshop','🛠️','Workshop',KIND==='workshop'],['gym','🏋️','Gym',KIND==='gym']];
  const dk=$('#dock');if(dk)dk.innerHTML=D.map(([r,e,n,on],i)=>`<button data-r="${r}" class="${on?'on':''} ${i===0?'home':''}"><i>${e}</i><span>${n}</span></button>`).join('');
- el.innerHTML=`${IS_MK?`<div class="ftabs ${myFloors().length>3?'many':''}">${myFloors().length>3?'':'<span>🛗</span>'}${myFloors().map(([k,f])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${f.n}"><b>${f.s}</b> ${({market:'Tươi sống',market2:'Đồ khô · uống',market3:'Đặc sản',mall:'Cao cấp',mall2:'Bình dân',mall3:'Thời trang',mall4:'Hàn Nhật',mall5:'Âu Mỹ',mall6:'Công nghệ',mall7:'Showroom xe',mall8:'Sách · đồ chơi',mall9:'Nội thất',mall10:'Ẩm thực',mall11:'Thể thao · trang sức',mall12:'Nội thất · decor',mall13:'Công nghệ 2026',mall14:'Hoa · gấu bông',mall15:'Váy cưới · đồ đôi',mall16:'Bánh ngọt · trà',mall17:'Sáng tạo · blind box',mall18:'Sky Lounge'})[k]}</button>`).join('')}</div>`:IS_HOME?`<div class="ftabs many">${HOME_ROOMS.map(([k,e,n])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${n}">${houseHas(k)?e:'🔒'} ${n}</button>`).join('')}</div>`:''}`}
+ el.innerHTML=`${IS_MK?`<div class="ftabs ${myFloors().length>3?'many':''}">${myFloors().length>3?'':'<span>🛗</span>'}${myFloors().map(([k,f])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${f.n}"><b>${f.s}</b> ${({market:'Tươi sống',market2:'Đồ khô · uống',market3:'Đặc sản',mall:'Cao cấp',mall2:'Bình dân',mall3:'Thời trang',mall4:'Hàn Nhật',mall5:'Âu Mỹ',mall6:'Công nghệ',mall7:'Showroom xe',mall8:'Sách · đồ chơi',mall9:'Nội thất',mall10:'Ẩm thực',mall11:'Thể thao · trang sức',mall12:'Nội thất · decor',mall13:'Công nghệ 2026',mall14:'Hoa · gấu bông',mall15:'Váy cưới · đồ đôi',mall16:'Bánh ngọt · trà',mall17:'Sáng tạo · blind box',mall18:'Sky Lounge',mall19:'Thuỷ cung',mall20:'Trượt băng',mall21:'Pet Café',mall22:'Đu quay · Lễ đường'})[k]}</button>`).join('')}</div>`:IS_HOME?`<div class="ftabs many">${HOME_ROOMS.map(([k,e,n])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${n}">${houseHas(k)?e:'🔒'} ${n}</button>`).join('')}</div>`:''}`}
 document.addEventListener('click',e=>{const b=e.target.closest('#roomTabs button,#dock button');if(!b)return;const r=b.dataset.r;if(r===KIND||(r==='room'&&IS_HOME&&b.closest('#dock'))||(r==='market'&&KIND.startsWith('market'))||(r==='mall'&&IS_MALL)||(r==='resto'&&IS_RT))return;if(!houseHas(r)){houseBuy(r);return}if(r==='balcony'&&LOVE<UNLOCK){toast(`Cần ${UNLOCK} điểm yêu thương để mở ban công. Gửi thư, ảnh, trả lời câu hỏi mỗi ngày… để tích điểm nhé`);return}nav((r==='room'?'room.html':'room.html?r='+r)+(DEMO?(r==='room'?'?':'&')+'demo':''))});
 calcLove();
 /* ================= first run ================= */
@@ -3786,6 +3835,135 @@ function astroFortune(n){
  npcSay(n,'🔮 '+f,7500);toast('🔮 Quẻ sao hôm nay: '+f);
 }
 if(DEMO){console.assert(CLAW_PRIZES.length>=6&&ASTRO_FORTUNES.length>=5,'mall expansion data');window.__mallExp={openClaw,playClaw,openPhotoStudio,snapPhotoStudio,openWishFountain,submitWish,mascotGift,pastrySample,astroFortune}}
+
+/* ================= 🎡 ĐỢT 2 WONDERLAND: Thuỷ Cung · Sân Trượt Băng · Pet Café · Vòng Quay Mặt Trời · Lễ Đường Hẹn Ước · Sổ Tượng 66 bé ================= */
+const BLIND_META={
+ bunny:['🐰 Thỏ Mây','mall8','blindbox'],forest:['🦊 Rừng Xanh','mall8','blindbox'],sweets:['🍩 Tiệm Bánh','mall8','blindbox'],
+ space:['🚀 Mèo Vũ Trụ','mall8','blindbox'],couple:['💑 Hai Đứa Mình','mall8','blindbox'],
+ ocean:['🐳 Thuỷ Cung','mall17','blindbox2'],zodiac:['♈ Hoàng Đạo','mall17','blindbox2'],cafe:['☕ Cà Phê Gấu','mall17','blindbox2'],garden:['🧚 Vườn Cổ Tích','mall17','blindbox2'],
+ pets:['🐾 Boss Hoàng Thượng','mall21','blindbox3'],winter:['⛄ Mùa Đông Cổ Tích','mall21','blindbox3'],
+};
+async function dexApp(B,head){
+ const M2=MD||window.__MD||(await import('./market.js')),BL=(M2&&M2.BLIND)||{},cl=(await loadS('closet',{}))||{},mine=(cl[ME]||[]).concat(cl[PA]||[]);
+ const owned=new Set(mine.filter(x=>/^Tượng /.test(x.n||'')).map(x=>x.n.replace(/^Tượng /,'')));
+ const claimed=lsGet('dex-claim-'+ME,{});
+ let tot=0,got=0;for(const arr of Object.values(BL)){tot+=arr.length;for(const f of arr)if(owned.has(f))got++}
+ if(PHAPP!=='dex')return;
+ B.innerHTML=head(`📖 Sổ Tượng (${got}/${tot})`)+`<div style="padding:0 10px 14px"><p class="ph-note" style="margin:4px 0 8px">Sưu tập chung của hai đứa · mở đủ 6/6 bé mỗi bộ nhận thưởng <b>100.000đ</b>!</p><div style="height:8px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;margin-bottom:10px"><i style="display:block;height:100%;width:${tot?Math.round(got/tot*100):0}%;background:linear-gradient(90deg,#ff80ab,#ffd54f)"></i></div>`+
+ Object.entries(BL).map(([k,arr])=>{
+  const meta=BLIND_META[k]||[k,'mall8','blindbox'],cnt=arr.filter(f=>owned.has(f)).length,full=cnt===arr.length,ok=!!claimed[k];
+  return`<div style="background:rgba(0,0,0,.22);border-radius:12px;padding:8px;margin-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="font-size:12.5px">${meta[0]} (${cnt}/${arr.length})</b>${full&&!ok?`<button class="ph-big" style="width:auto;padding:3px 9px;font-size:11px;margin:0" data-dexclaim="${k}">🎁 Nhận 100k</button>`:full?`<span style="font-size:11px;color:#69f0ae">✓ Trọn bộ</span>`:`<button class="ph-big g" style="width:auto;padding:3px 8px;font-size:11px;margin:0" data-dexshop="${meta[1]}:${meta[2]}">🛍️ Đi mua</button>`}</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px">${arr.map((f,idx)=>{const has=owned.has(f),em=[...f][0],nm=f.replace(/^\S+\s+/,'');return`<div style="padding:5px 4px;border-radius:8px;text-align:center;font-size:11px;background:${has?(idx===arr.length-1?'rgba(255,213,79,.28)':'rgba(255,255,255,.14)'):'rgba(0,0,0,.18)'};opacity:${has?1:.55}"><div style="font-size:18px">${has?em:'❓'}</div><div style="line-height:1.15;margin-top:2px">${has?esc(nm):(idx===arr.length-1?'Bé ẩn 🌟':'Chưa mở')}</div></div>`}).join('')}</div></div>`;
+ }).join('')+`</div>`;
+}
+PLUSAPP.dex=dexApp;
+document.addEventListener('click',async e=>{
+ const dc=e.target.closest('#phBody [data-dexclaim]');
+ if(dc){ac();const k=dc.dataset.dexclaim,clm=lsGet('dex-claim-'+ME,{});if(clm[k])return;clm[k]=1;lsSet('dex-claim-'+ME,clm);await walletAdd(100000);sfxChaching();burst(me,'🏆',8);kyAdd('📖','Sưu tập trọn bộ Blind Box '+(BLIND_META[k]?.[0]||k));toast('🏆 Thưởng sưu tập trọn bộ: +100.000đ vào ví chung!');drawPhone();return}
+ const ds=e.target.closest('#phBody [data-dexshop]');
+ if(ds){ac();const[fl,sh]=ds.dataset.dexshop.split(':');phClose();if(KIND===fl)openShop(sh);else nav(roomUrl(fl)+'&shop='+sh)}
+});
+// --- 1) Thuỷ cung T19 ---
+let AQUA_TM=0;
+function openAquaTunnel(){
+ clearInterval(AQUA_TM);
+ const duo=livePa();
+ $('#infoT').textContent='🦈 Đường hầm kính Thuỷ Cung Đại Dương';
+ $('#infoB').innerHTML=`<div id="aquaBox" style="text-align:center"><canvas id="aquaCv" width="320" height="170" style="width:100%;border-radius:12px;background:#021b33"></canvas><p class="note" style="margin:8px 0">${duo?`👫 Đang nắm tay <b>${esc(ctx.partnerName)}</b> dưới vòm kính biển sâu (+3 💗 hôm nay)`:'Cá mập voi, sứa mặt trăng & rùa biển đang bơi ngay trên đầu bạn ✨'}</p><div style="display:flex;gap:6px;justify-content:center"><button class="btn primary" data-aqua="snap">📸 Chụp bóng lưng dưới biển</button><button class="btn" data-aqua="feed">🐢 Thả thức ăn (15k)</button></div></div>`;
+ $('#mInfo').classList.add('on');
+ const fish=[{e:'🦈',x:40,y:42,v:.9,s:28},{e:'🐢',x:190,y:78,v:.65,s:20},{e:'🪼',x:110,y:110,v:.4,s:18},{e:'🐬',x:260,y:52,v:1.2,s:21},{e:'🐠',x:150,y:132,v:.85,s:15},{e:'🐙',x:70,y:140,v:.5,s:16}];
+ const paint=()=>{
+  const c=$('#aquaCv');if(!c||!$('#mInfo').classList.contains('on')){clearInterval(AQUA_TM);return}
+  const x=c.getContext('2d'),t=Date.now()/1000,gr=x.createLinearGradient(0,0,0,170);
+  gr.addColorStop(0,'#012a4a');gr.addColorStop(1,'#0077b6');x.fillStyle=gr;x.fillRect(0,0,320,170);
+  x.strokeStyle='rgba(144,224,239,.22)';x.lineWidth=2;for(let k=0;k<4;k++){x.beginPath();x.arc(160,185,70+k*36,Math.PI,0);x.stroke()}
+  for(let k=0;k<12;k++){const bx=(k*29+t*12)%320,by=170-((t*26+k*19)%165);x.fillStyle='rgba(202,240,248,.45)';x.beginPath();x.arc(bx,by,2+(k%3),0,7);x.fill()}
+  x.textAlign='center';x.textBaseline='middle';
+  for(const f of fish){f.x=(f.x+f.v)%350;x.font=f.s+'px sans-serif';x.fillText(f.e,f.x-15,f.y+Math.sin(t*2+f.y)*5)}
+  x.fillStyle='rgba(1,18,34,.82)';x.fillRect(0,152,320,18);x.font='16px sans-serif';x.fillText(duo?'👫':'🧍',160,148);
+ };
+ paint();AQUA_TM=setInterval(paint,60);
+}
+async function feedAquaFish(){
+ const bal=await walletBal();if(bal<15000){toast('Cần 15.000đ mua thức ăn cho rùa biển & cá heo 🐢');return}
+ await walletAdd(-15000);if(IS_MK&&typeof drawMk==='function')drawMk();
+ burst(me,'🐢',5);burst(me,'🐠',5);noise(.25,.05,2200,'bandpass');
+ const k='aqua-'+ME+'-'+ymd();if(!lsGet(k,0)){lsSet(k,1);addLove(livePa()?3:1)}
+ toast('🐢 Đàn rùa biển & cá heo bơi vòng quanh cảm ơn bạn dễ thương xỉu!');
+}
+// --- 2) Sân trượt băng T20 ---
+function skateNow(){
+ const pts=[[3,3],[4,3],[4,4],[3,4]].filter(([x,y])=>inB(x,y)&&!BM[x][y]);
+ const tgt=rnd1(pts)||rnd1(freeTiles());if(tgt)goTile(tgt[0],tgt[1]);
+ me.emo={e:'⛸️',t:NOW+4000};send('emo',{e:'⛸️',burst:'❄️'});
+ for(let i=0;i<4;i++)setTimeout(()=>burst(me,rnd1(['❄️','⛸️','✨']),5),i*260);
+ [659,784,988,1319].forEach((f,i)=>tone(f,.14,'sine',.04,i*.09));
+ const duo=livePa(),k='skate-'+ME+'-'+ymd();
+ if(duo&&!lsGet(k,0)){lsSet(k,1);addLove(3);kyAdd('⛸️','Trượt băng nắm tay nhau ở Làng Bắc Âu T20');toast('⛸️ Lướt băng nắm tay nhau điệu nghệ · +3 điểm yêu thương ❄️💗')}
+ else toast('⛸️ Lướt vèo trên sân băng mát lạnh, bông tuyết bay lấp lánh quanh chân ❄️');
+}
+function buildSnowmanDuo(){
+ burst(me,'⛄',8);send('emo',{e:'⛄',burst:'❄️'});[523,659,784].forEach((f,i)=>tone(f,.12,'triangle',.04,i*.1));
+ const duo=livePa();if(duo)kyAdd('⛄','Đắp người tuyết đôi bên sân băng');
+ toast(duo?`⛄ Đắp xong cặp người tuyết đội mũ len giống hệt bạn và ${ctx.partnerName}!`:'⛄ Đắp được chú người tuyết mũi cà rốt siêu cưng bên mép sân băng!');
+}
+// --- 3) Cà phê Thú Cưng T21 ---
+async function playWithCafePets(){
+ const bal=await walletBal();if(bal<15000){toast('Cần 15.000đ mua súp thưởng cho đàn mèo cún 🐾');return}
+ await walletAdd(-15000);if(IS_MK&&typeof drawMk==='function')drawMk();
+ me.hold={e:'🐟',t:NOW+3500};burst(me,'🐾',8);send('emo',{e:'😻',burst:'💗'});
+ try{meow()}catch(e){}
+ NPCS.filter(n=>n.type==='cat').forEach(c=>{burst(c,'💗',5);c.emo={e:'😻',t:NOW+3500}});
+ const rm=await loadS('room',null);if(rm&&rm.pet){rm.pet.love=(rm.pet.love||0)+2;await saveS('room',rm)}
+ toast('🐾 Cả đàn mèo Ragdoll & Munchkin ùa lại quấn chân bạn · bé thú cưng ở nhà cũng được +2 điểm yêu!');
+}
+// --- 4) Vòng quay Mặt Trời T22 ---
+let FW_TM=0;
+function openFerrisWheel(){
+ clearInterval(FW_TM);
+ const duo=livePa();
+ $('#infoT').textContent='🎡 Cabin Đôi · Vòng Quay Mặt Trời';
+ $('#infoB').innerHTML=`<div id="ferrisBox" style="text-align:center"><canvas id="ferrisCv" width="320" height="175" style="width:100%;border-radius:12px;background:#140b29"></canvas><p class="note" style="margin:8px 0">${duo?`👫 Cabin đang lên đỉnh cao nhất cùng <b>${esc(ctx.partnerName)}</b> (+5 💗 hôm nay!)`:'Từ đỉnh vòng quay nhìn xuống cả thành phố lên đèn lung linh 🌃'}</p><div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">${['💗','🌃','🌠','🥂','😘'].map(e=>`<button class="btn" style="font-size:20px;padding:5px 10px" data-fwemo="${e}">${e}</button>`).join('')}<button class="btn primary" data-fwemo="snap">📸 Lưu Kỷ niệm</button></div></div>`;
+ $('#mInfo').classList.add('on');
+ const k='ferris-'+ME+'-'+ymd();if(duo&&!lsGet(k,0)){lsSet(k,1);addLove(5);kyAdd('🎡','Ngắm thành phố đêm trên đỉnh Vòng quay Mặt Trời')}
+ const paint=()=>{
+  const c=$('#ferrisCv');if(!c||!$('#mInfo').classList.contains('on')){clearInterval(FW_TM);return}
+  const x=c.getContext('2d'),t=Date.now()/1000,gr=x.createLinearGradient(0,0,0,175);
+  gr.addColorStop(0,'#10002b');gr.addColorStop(.65,'#3c096c');gr.addColorStop(1,'#ff8fab');x.fillStyle=gr;x.fillRect(0,0,320,175);
+  for(let i=0;i<24;i++){x.fillStyle=(i+Math.floor(t*3))%3?'#fff':'#ffd54f';x.fillRect((i*47)%315,(i*23)%95,2,2)}
+  const sx=(t*55)%420-50,sy=18+((t*20)%40);x.strokeStyle='rgba(255,255,255,.75)';x.lineWidth=1.5;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx-18,sy-6);x.stroke();
+  for(let i=0;i<22;i++){const bh=18+(i*13)%38,bx=i*15;x.fillStyle='#1a1423';x.fillRect(bx,175-bh,13,bh);x.fillStyle='#ffd166';for(let y2=178-bh;y2<172;y2+=6)if((i+y2)%2===0)x.fillRect(bx+3,y2,3,3)}
+  x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=3;x.strokeRect(8,8,304,159);
+  x.font='24px sans-serif';x.textAlign='center';x.fillText(duo?'👩‍❤️‍👨':'🥰',160,126);
+ };
+ paint();FW_TM=setInterval(paint,80);
+}
+// --- 5) Cổng hoa Lễ Đường Hẹn Ước T22 ---
+async function openWeddingArch(){
+ $('#infoT').textContent='💒 Lễ Đường Hoa Sân Thượng · Lời Hẹn Ước';
+ const S=(await loadS('vows',{list:[]}))||{list:[]},L=(S.list||[]).slice(-6).reverse(),av=UM.av||avOf(ME),dressed=av.top==='gown'||av.top==='aodai'||av.top==='coat'||av.acc==='crown'||av.acc==='veil';
+ $('#infoB').innerHTML=`<div id="vowBox"><p class="note" style="text-align:center">${dressed?'👰✨ Trang phục lễ đường của bạn hôm nay lộng lẫy tuyệt đối! ':'💡 Mẹo: ghé Tầng 15 diện Váy cưới / Đầm dạ hội / Vest lên lễ đường càng đẹp hơn! '}<br>Trao nhẫn & ghi lại lời hẹn ước dành cho nhau (+10 💗 lần đầu trong ngày)</p><form id="vowForm" class="row" style="gap:6px;margin:10px 0"><input class="input" id="vowIn" maxlength="100" placeholder="Viết lời hẹn ước gửi người ấy…" style="margin:0" autocomplete="off"><button class="btn primary">💍 Hẹn ước</button></form><div style="max-height:185px;overflow:auto;display:flex;flex-direction:column;gap:6px">${L.length?L.map(v=>`<div style="padding:9px 11px;border-radius:11px;background:#fff0f6;border:1px solid #f8bbd0;font-size:13px"><b>💍 ${esc(v.byName||'Người thương')}</b>: “${esc(v.text)}” <small style="opacity:.6">· ${esc(v.d||'')}</small></div>`).join(''):'<p class="note" style="text-align:center">Chưa có lời hẹn ước nào · hãy viết lời đầu tiên dưới cổng hoa nhé 💐</p>'}</div></div>`;
+ $('#mInfo').classList.add('on');
+}
+async function submitVow(text){
+ const t=String(text||'').trim();if(!t)return;
+ const S=(await loadS('vows',{list:[]}))||{list:[]};
+ S.list=[...(S.list||[]),{text:t.slice(0,100),by:ME,byName:ctx.myName||'Bạn',d:ymd(),at:Date.now()}].slice(-30);
+ await saveS('vows',S);
+ [523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,.22,'triangle',.05,i*.11));
+ for(let i=0;i<5;i++)setTimeout(()=>burst(me,rnd1(['💍','💐','🌹','💗','✨']),8),i*220);
+ send('emo',{e:'💍',burst:'💐'});
+ const k='vow-'+ME+'-'+ymd();if(!lsGet(k,0)){lsSet(k,1);addLove(10);kyAdd('💒','Lời hẹn ước dưới Cổng hoa T22: '+t.slice(0,42))}
+ toast('💍 Chuông lễ đường ngân vang · Lời hẹn ước đã được lưu giữ mãi mãi!');
+ openWeddingArch();
+}
+document.addEventListener('click',e=>{
+ const aq=e.target.closest('#aquaBox [data-aqua]');
+ if(aq){ac();if(aq.dataset.aqua==='feed')feedAquaFish();else{if(livePa()&&!lsGet('aquasnap-'+ME+'-'+ymd(),0)){lsSet('aquasnap-'+ME+'-'+ymd(),1);addLove(3)}kyAdd('🦈','Dạo dưới vòm kính Thuỷ Cung T19');burst(me,'🪼',7);toast('📸 Đã lưu bức ảnh dưới vòm kính đại dương vào Kỷ niệm!')}return}
+ const fw=e.target.closest('#ferrisBox [data-fwemo]');
+ if(fw){ac();const v=fw.dataset.fwemo;if(v==='snap'){kyAdd('🎡','Ngắm đêm từ cabin Vòng quay Mặt Trời');toast('📸 Đã lưu khoảnh khắc trên Vòng quay Mặt Trời!')}else{me.emo={e:v,t:NOW+3000};send('emo',{e:v,burst:v});burst(me,v,6)}}
+});
+document.addEventListener('submit',e=>{if(e.target.id==='vowForm'){e.preventDefault();ac();const inp=$('#vowIn');if(inp)submitVow(inp.value)}});
+if(DEMO){console.assert(Object.keys(BLIND_META).length===11,'11 blind series');Object.assign(window.__mallExp,{openAquaTunnel,feedAquaFish,skateNow,buildSnowmanDuo,playWithCafePets,openFerrisWheel,openWeddingArch,submitVow,dexApp})}
 
 if(DEMO)window.__bua={buaSpawn,NPC_AV,BUA_LINES,BUA_MENU,npcMenu,get NPCS(){return NPCS}};// chỉ để thử ở demo
 </script>

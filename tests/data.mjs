@@ -170,9 +170,9 @@ console.log('2026 H2 phones ok');
 // --- TTTM tầng 8-11: mua được, dùng được ---
 import { PLUS_FLOORS, PLUS_PROD, PLUS_LAYOUT, BLIND } from '../mallplus.js';
 {
-  assert.deepEqual(Object.keys(PLUS_FLOORS), ['mall8', 'mall9', 'mall10', 'mall11', 'mall12', 'mall13', 'mall14', 'mall15', 'mall16', 'mall17', 'mall18']);
+  assert.deepEqual(Object.keys(PLUS_FLOORS), ['mall8', 'mall9', 'mall10', 'mall11', 'mall12', 'mall13', 'mall14', 'mall15', 'mall16', 'mall17', 'mall18', 'mall19', 'mall20', 'mall21', 'mall22']);
   for (const [k, f] of Object.entries(PLUS_FLOORS)) { assert.equal(MD.FLOORS[k].b, 'mall', k + ' phải thuộc TTTM'); assert.equal(f.s, 'T' + k.slice(4)) }
-  const fl = { 11: 'mall8', 12: 'mall9', 13: 'mall10', 14: 'mall11', 15: 'mall12', 16: 'mall13', 17: 'mall14', 18: 'mall15', 19: 'mall16', 20: 'mall17', 21: 'mall18' };
+  const fl = { 11: 'mall8', 12: 'mall9', 13: 'mall10', 14: 'mall11', 15: 'mall12', 16: 'mall13', 17: 'mall14', 18: 'mall15', 19: 'mall16', 20: 'mall17', 21: 'mall18', 22: 'mall19', 23: 'mall20', 24: 'mall21', 25: 'mall22' };
   for (const [k, c] of Object.entries(PLUS_COUNTERS)) { assert(fl[c.f], k + ' tầng lạ'); assert(PLUS_PROD[k]?.length >= 7, k + ' ít hàng'); assert(PLUS_LAYOUT[fl[c.f]].some(r => r[0] === k), k + ' chưa đặt lên tầng') }
   const USE = /^(wall|book|stat|toy|blind|fig|pet|home|appl|kit|sleep|gym|med|top|bot|shoe|acc|ring|neck|brace|watch|bag|scent|nail|lip):/;
   for (const [k, list] of Object.entries(PLUS_PROD)) for (const p of list) {
@@ -185,7 +185,7 @@ import { PLUS_FLOORS, PLUS_PROD, PLUS_LAYOUT, BLIND } from '../mallplus.js';
   { const wc = src.match(/const WCAT=\{(.*?)\};/)[1]; for (const p of Object.values(PLUS_PROD).flat()) { const m = /^wall:(\w+)/.exec(p[4] || ''); if (m) assert(wc.includes(m[1] + ':{n:'), 'đồ treo tường không có trong WCAT: ' + m[1]) } }
   assert(PLUS_PROD.homeliving.length + PLUS_PROD.homewall.length >= 20, 'cửa hàng nội thất ít hàng');
   for (const k of Object.keys(PLUS_FLOORS)) assert(src.includes("'room-" + k + "':'đang"), 'thiếu nhãn trạng thái ' + k);
-  for (const t of ['gamezone', 'cinema', 'clawmachine', 'photostudio', 'wishfountain']) assert(src.includes(' ' + t + ':{n:'), 'thiếu quầy đặc biệt ' + t);
+  for (const t of ['gamezone', 'cinema', 'clawmachine', 'photostudio', 'wishfountain', 'aquatunnel', 'icerink', 'petplayground', 'ferriswheel', 'weddingarch']) assert(src.includes(' ' + t + ':{n:'), 'thiếu quầy đặc biệt ' + t);
   const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   for (const f of ['./mallplus.js', './arcade/drive.js', './arcade/runner.js']) assert(sw.includes("'" + f + "'"), 'sw.js thiếu ' + f);
 }
@@ -231,3 +231,15 @@ console.log('2026 Q4 update ok');
   }
 }
 console.log('mega mall 14-18 ok');
+// --- Đợt 2 Wonderland Tầng 19-22, 11 bộ Blind Box (66 bé) & Ốp lưng điện thoại ---
+{
+  assert.equal(Object.keys(BLIND).length, 11, 'phải đủ 11 bộ BLIND');
+  for (const b of ['pets', 'winter']) assert.equal(BLIND[b]?.length, 6, 'BLIND thiếu ' + b);
+  for (const f of ['mall19', 'mall20', 'mall21', 'mall22']) {
+    assert(MD.FLOORS[f]?.b === 'mall', 'thiếu tầng ' + f);
+    assert(PLUS_LAYOUT[f]?.length >= 9, 'layout tầng ' + f + ' thiếu đồ');
+  }
+  const cases = MD.PROD.phoneacc.filter(p => /^pcase:#[0-9a-f]{6}:/i.test(p[4] || ''));
+  assert(cases.length >= 8, 'thiếu ốp lưng gắn được: ' + cases.length);
+}
+console.log('wonderland 19-22 + pcase + dex ok');
