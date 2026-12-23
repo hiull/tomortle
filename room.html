@@ -447,17 +447,21 @@ setTimeout(()=>window.__carDone(),9000)}catch(e){}})();
 <script type="module">
 import {carIconSvg,carTypeOf,carPngUrl} from './car.js';
 const DEMO=new URLSearchParams(location.search).has('demo');
-const KIND=({balcony:'balcony',market:'market',market2:'market2',market3:'market3',mall:'mall',mall2:'mall2',mall3:'mall3',mall4:'mall4',mall5:'mall5',mall6:'mall6',mall7:'mall7',mall8:'mall8',mall9:'mall9',mall10:'mall10',mall11:'mall11',mall12:'mall12',mall13:'mall13',mall14:'mall14',mall15:'mall15',mall16:'mall16',mall17:'mall17',mall18:'mall18',mall19:'mall19',mall20:'mall20',mall21:'mall21',mall22:'mall22',aqua:'aqua',aquajelly:'aquajelly',aquapenguin:'aquapenguin',aquacoral:'aquacoral',aquashow:'aquashow',safari:'safari',safaripanda:'safaripanda',safariflamingo:'safariflamingo',safarikoala:'safarikoala',safaricamp:'safaricamp',gym:'gym',workshop:'workshop',garden:'garden',hobby:'hobby',kitchen:'kitchen',spa:'spa',living:'living',bath:'bath',office:'office',garage:'garage',resto:'resto',resto2:'resto2'})[new URLSearchParams(location.search).get('r')]||'room';const RK=KIND==='room'?'room':'room-'+KIND;const PAGE=RK;const UNLOCK=0; // ban công đã mở cho cả hai
+const KIND=({balcony:'balcony',market:'market',market2:'market2',market3:'market3',mall:'mall',mall2:'mall2',mall3:'mall3',mall4:'mall4',mall5:'mall5',mall6:'mall6',mall7:'mall7',mall8:'mall8',mall9:'mall9',mall10:'mall10',mall11:'mall11',mall12:'mall12',mall13:'mall13',mall14:'mall14',mall15:'mall15',mall16:'mall16',mall17:'mall17',mall18:'mall18',mall19:'mall19',mall20:'mall20',mall21:'mall21',mall22:'mall22',aqua:'aqua',aquajelly:'aquajelly',aquapenguin:'aquapenguin',aquacoral:'aquacoral',aquashow:'aquashow',safari:'safari',safaripanda:'safaripanda',safariflamingo:'safariflamingo',safarikoala:'safarikoala',safaricamp:'safaricamp',park:'park',parkcarousel:'parkcarousel',parkhaunted:'parkhaunted',parkbooth:'parkbooth',parkfirework:'parkfirework',island:'island',islandvilla:'islandvilla',islandkayak:'islandkayak',islandbbq:'islandbbq',islandlantern:'islandlantern',gym:'gym',workshop:'workshop',garden:'garden',hobby:'hobby',kitchen:'kitchen',spa:'spa',living:'living',bath:'bath',office:'office',garage:'garage',resto:'resto',resto2:'resto2'})[new URLSearchParams(location.search).get('r')]||'room';const RK=KIND==='room'?'room':'room-'+KIND;const PAGE=RK;const UNLOCK=0; // ban công đã mở cho cả hai
 // Nhà = các phòng có thanh tab chung; chuyển giữa chúng không hiện xe chạy
 const HOME_ROOMS=[['room','🛏️','Phòng ngủ'],['living','🛋️','Phòng khách'],['kitchen','🍳','Bếp'],['bath','🛁','Phòng tắm'],['office','📚','Làm việc'],['spa','🧴','Skincare'],['balcony','🌙','Ban công'],['garage','🚗','Gara'],['garden','🌷','Sân vườn'],['hobby','🎨','Sở thích']];
 const AQUA_ROOMS=[['aqua','🦈','Đại dương Cá Mập Voi'],['aquajelly','🪼','Cung điện Sứa'],['aquapenguin','🐧','Đảo Cánh Cụt'],['aquacoral','🪸','San Hô & Tàu Ngầm'],['aquashow','🐬','Sân khấu Cá Heo']];
 const SAFARI_ROOMS=[['safari','🚙','Thảo nguyên Jeep'],['safaripanda','🐼','Rừng Gấu Trúc Đỏ'],['safariflamingo','🦩','Đảo Hồng Hạc'],['safarikoala','🦘','Thung lũng Úc'],['safaricamp','⛺','Cắm trại Đêm Sao']];
-const IS_HOME=HOME_ROOMS.some(h=>h[0]===KIND),IS_AQUA=AQUA_ROOMS.some(a=>a[0]===KIND),IS_SAFARI=SAFARI_ROOMS.some(s=>s[0]===KIND);
-const MAP_ROOMS=[...HOME_ROOMS.map(([k,e,n])=>[k,e+' '+n]),...AQUA_ROOMS.map(([k,e,n])=>[k,'🐋 Thủy cung · '+e+' '+n]),...SAFARI_ROOMS.map(([k,e,n])=>[k,'🦁 Safari · '+e+' '+n]),['market','🛒 Siêu thị'],['mall','🛍️ TTTM'],['mall6','📱 Cửa hàng điện thoại'],['mall7','🚗 Showroom ô tô'],['mall8','🧸 Sách · đồ chơi · thú cưng'],['mall9','🛋️ Nội thất · gia dụng'],['mall10','🍔 Khu ẩm thực · rạp phim'],['mall11','💎 Thể thao · trang sức · nhà thuốc'],['mall12','🏡 Tổ Ấm Home · nội thất & decor'],['mall13','✨ Công nghệ & Đời sống 2026'],['mall14','💐 Hoa tươi · Gấu bông & Quà hẹn hò'],['mall15','👰 Váy cưới · Đầm dạ hội & Đồ đôi'],['mall16','🥐 Phố bánh ngọt & Trà chiều thế giới'],['mall17','🎨 Sáng tạo · Blind Box mới & Sưu tầm'],['mall18','🌌 Sky Lounge sân thượng & Ngắm sao'],['mall19','🪼 Thuỷ Cung Đại Dương & Biển sâu'],['mall20','⛸️ Sân trượt băng & Làng Bắc Âu'],['mall21','🐾 Cà phê Thú Cưng & Hội Con Sen'],['mall22','🎡 Công viên Đu Quay & Lễ Đường Hoa'],['resto','🍽️ Nhà hàng'],['gym','🏋️ Phòng gym'],['workshop','🛠️ Phố Workshop'],['@arcade.html?g=drive','🚦 Sân tập lái'],['@arcade.html?g=runner','🛣️ Đường đua vô tận']];
+const PARK_ROOMS=[['park','🎢','Tàu Lượn Siêu Tốc'],['parkcarousel','🎠','Vòng Xoay Ngựa Gỗ'],['parkhaunted','👻','Lâu Đài Ma Ám'],['parkbooth','🎯','Gian Hàng Hội Chợ'],['parkfirework','🎆','Quảng Trường Pháo Hoa']];
+const ISLAND_ROOMS=[['island','🏖️','Bãi Biển Hoàng Hôn'],['islandvilla','🏡','Biệt Thự Nổi'],['islandkayak','🛶','Vịnh Kayak & Lướt Ván'],['islandbbq','🦞','Tiệc BBQ Bờ Cát'],['islandlantern','🏮','Đêm Thả Đèn Trời']];
+const IS_HOME=HOME_ROOMS.some(h=>h[0]===KIND),IS_AQUA=AQUA_ROOMS.some(a=>a[0]===KIND),IS_SAFARI=SAFARI_ROOMS.some(s=>s[0]===KIND),IS_PARK=PARK_ROOMS.some(p=>p[0]===KIND),IS_ISLAND=ISLAND_ROOMS.some(i=>i[0]===KIND);
+const MAP_ROOMS=[...HOME_ROOMS.map(([k,e,n])=>[k,e+' '+n]),...AQUA_ROOMS.map(([k,e,n])=>[k,'🐋 Thủy cung · '+e+' '+n]),...SAFARI_ROOMS.map(([k,e,n])=>[k,'🦁 Safari · '+e+' '+n]),...PARK_ROOMS.map(([k,e,n])=>[k,'🎢 Công viên · '+e+' '+n]),...ISLAND_ROOMS.map(([k,e,n])=>[k,'🏝️ Đảo biển · '+e+' '+n]),['market','🛒 Siêu thị'],['mall','🛍️ TTTM'],['mall6','📱 Cửa hàng điện thoại'],['mall7','🚗 Showroom ô tô'],['mall8','🧸 Sách · đồ chơi · thú cưng'],['mall9','🛋️ Nội thất · gia dụng'],['mall10','🍔 Khu ẩm thực · rạp phim'],['mall11','💎 Thể thao · trang sức · nhà thuốc'],['mall12','🏡 Tổ Ấm Home · nội thất & decor'],['mall13','✨ Công nghệ & Đời sống 2026'],['mall14','💐 Hoa tươi · Gấu bông & Quà hẹn hò'],['mall15','👰 Váy cưới · Đầm dạ hội & Đồ đôi'],['mall16','🥐 Phố bánh ngọt & Trà chiều thế giới'],['mall17','🎨 Sáng tạo · Blind Box mới & Sưu tầm'],['mall18','🌌 Sky Lounge sân thượng & Ngắm sao'],['mall19','🪼 Thuỷ Cung Đại Dương & Biển sâu'],['mall20','⛸️ Sân trượt băng & Làng Bắc Âu'],['mall21','🐾 Cà phê Thú Cưng & Hội Con Sen'],['mall22','🎡 Công viên Đu Quay & Lễ Đường Hoa'],['resto','🍽️ Nhà hàng'],['gym','🏋️ Phòng gym'],['workshop','🛠️ Phố Workshop'],['@arcade.html?g=drive','🚦 Sân tập lái'],['@arcade.html?g=runner','🛣️ Đường đua vô tận']];
 const roomUrl=r=>'room.html'+(r&&r!=='room'?'?r='+r:'')+(DEMO?((r&&r!=='room')?'&':'?')+'demo':'');
 function homeKind(url){try{const u=new URL(url,location.href);if(!/(^|\/)room\.html$/.test(u.pathname))return null;const r=u.searchParams.get('r')||'room';return HOME_ROOMS.some(h=>h[0]===r)?r:null}catch(e){return null}}
 function aquaKind(url){try{const u=new URL(url,location.href);if(!/(^|\/)room\.html$/.test(u.pathname))return null;const r=u.searchParams.get('r')||'room';return AQUA_ROOMS.some(a=>a[0]===r)?r:null}catch(e){return null}}
 function safariKind(url){try{const u=new URL(url,location.href);if(!/(^|\/)room\.html$/.test(u.pathname))return null;const r=u.searchParams.get('r')||'room';return SAFARI_ROOMS.some(s=>s[0]===r)?r:null}catch(e){return null}}
+function parkKind(url){try{const u=new URL(url,location.href);if(!/(^|\/)room\.html$/.test(u.pathname))return null;const r=u.searchParams.get('r')||'room';return PARK_ROOMS.some(p=>p[0]===r)?r:null}catch(e){return null}}
+function islandKind(url){try{const u=new URL(url,location.href);if(!/(^|\/)room\.html$/.test(u.pathname))return null;const r=u.searchParams.get('r')||'room';return ISLAND_ROOMS.some(i=>i[0]===r)?r:null}catch(e){return null}}
 const C=DEMO?null:await import('./common.js');
 const IS_MK=KIND.startsWith('market')||KIND.startsWith('mall');const IS_MALL=KIND.startsWith('mall');const IS_RT=KIND.startsWith('resto');
 const MD=(IS_MK||KIND==='kitchen'||KIND==='spa'||IS_RT)?await import('./market.js'):null;
@@ -582,6 +586,26 @@ const CAT={
  kangaroodeck:{n:'Trạm Chuột Túi & Kho báu Úc',e:'🦘',w:2,d:2,h:30,c:'#d4a373'},
  glamptent:{n:'Lều Glamping Đêm Sao',e:'⛺',w:2,d:2,h:62,c:'#fff3e0',lie:[[.3,.65],[.7,.65]]},
  campfire:{n:'Lửa Trại nướng Kẹo Dẻo',e:'🔥',w:2,d:2,h:28,c:'#ff7043'},
+ coaster:{n:'Tàu Lượn Siêu Tốc Đôi',e:'🎢',w:3,d:2,h:68,c:'#ff5252'},
+ cottoncart:{n:'Xe Kẹo Bông Gòn & Bắp Rang',e:'🍭',w:2,d:1,h:44,c:'#ff8fab'},
+ parkboard:{n:'Bảng Hộ Chiếu Công Viên',e:'🎟️',w:1,d:1,h:48,c:'#ab47bc'},
+ carousel:{n:'Vòng Xoay Ngựa Gỗ Nhạc Hộp',e:'🎠',w:3,d:2,h:72,c:'#f48fb1',sit:[[.25,.55],[.75,.55]]},
+ balloonarch:{n:'Cổng Bóng Bay Trái Tim',e:'🎈',w:2,d:1,h:66,c:'#ff80ab'},
+ hauntedgate:{n:'Lâu Đài Ma Ám Cổ Tích',e:'👻',w:3,d:2,h:74,c:'#4a148c'},
+ pumpkincart:{n:'Xe Bí Ngô Đèn Lồng',e:'🎃',w:2,d:1,h:38,c:'#ff9800'},
+ dartbooth:{n:'Gian Hàng Bắn Bóng Bay',e:'🎯',w:3,d:2,h:56,c:'#ef5350'},
+ bumpercar:{n:'Sân Xe Điện Đụng Đôi',e:'🏎️',w:2,d:2,h:24,c:'#42a5f5'},
+ castlestage:{n:'Sân Khấu Lâu Đài Pháo Hoa',e:'🎆',w:3,d:2,h:78,c:'#7e57c2'},
+ beachbed:{n:'Ghế Nằm Bãi Biển Đôi',e:'🏖️',w:2,d:1,h:38,c:'#fff3e0',lie:[[.28,.55],[.72,.55]]},
+ bottlebeach:{n:'Bờ Cát Vỏ Sò & Thư Chai',e:'🍾',w:2,d:2,h:20,c:'#80deea'},
+ islandboard:{n:'Bảng Kỷ Niệm Biển Đảo',e:'🐚',w:1,d:1,h:48,c:'#26a69a'},
+ waterbed:{n:'Giường Voan Biệt Thự Nổi',e:'🛏️',w:2,d:2,h:58,c:'#ffffff',lie:[[.28,.72],[.72,.72]]},
+ overwaternet:{n:'Lưới Võng Trên Mặt Biển',e:'🌊',w:2,d:2,h:4,c:'#80deea',flat:1},
+ coconutbar:{n:'Quầy Dừa Tươi & Cocktail Biển',e:'🥥',w:2,d:1,h:44,c:'#a1887f'},
+ kayakdock:{n:'Bến Thuyền Kayak Đôi Trong Suốt',e:'🛶',w:3,d:2,h:26,c:'#ffb74d'},
+ surfboard:{n:'Trạm Lướt Ván Đón Sóng',e:'🏄',w:2,d:1,h:52,c:'#29b6f6'},
+ seafoodbbq:{n:'Bếp BBQ Hải Sản Tôm Hùm',e:'🦞',w:3,d:2,h:36,c:'#ff7043'},
+ lanternpier:{n:'Cầu Gỗ Thả Đèn Trời Biển Đêm',e:'🏮',w:3,d:2,h:44,c:'#ffd54f'},
  treadmill:{n:'Máy chạy bộ',e:'🏃',w:1,d:2,h:40,c:'#37474f'},
  dumbbell:{n:'Giá tạ tay',e:'🏋️',w:2,d:1,h:34,c:'#455a64'},
  benchpress:{n:'Ghế đẩy tạ',e:'💪',w:2,d:1,h:30,c:'#263238'},
@@ -687,9 +711,33 @@ function defSafari(k=KIND){
   items:cfg.it.map(([t,x,y,r,col])=>({id:nid(),t,x,y,r,c:col||CAT[t].c})),
   walls:[{id:nid(),t:'door',w:'B',p:6}],pet:null,plant:{w:0,at:0,by:null}}
 }
+function defPark(k=KIND){
+ const cfg={
+  park:{wc:'#ffb74d',fc:'#f5e6d3',fp:'tiles',it:[['coaster',1,0,0],['cottoncart',5,0,0],['parkboard',7,0,0],['bench',2,5,0],['bench',5,5,0]]},
+  parkcarousel:{wc:'#f8bbd0',fc:'#fce4ec',fp:'checker',it:[['carousel',1,0,0],['balloonarch',5,1,0],['parkboard',7,0,0],['bench',2,5,0]]},
+  parkhaunted:{wc:'#24133d',fc:'#3a2d4c',fp:'tiles',it:[['hauntedgate',1,0,0],['pumpkincart',5,1,0],['parkboard',7,0,0],['bench',2,5,0]]},
+  parkbooth:{wc:'#ff8a65',fc:'#fff3e0',fp:'checker',it:[['dartbooth',1,0,0],['bumpercar',5,1,0],['parkboard',7,0,0],['bench',2,5,0]]},
+  parkfirework:{wc:'#161b47',fc:'#2d3561',fp:'tiles',it:[['castlestage',1,0,0],['cottoncart',5,1,0],['parkboard',7,0,0],['bench',2,5,0],['bench',5,5,0]]}
+ }[k]||{wc:'#ffb74d',fc:'#f5e6d3',fp:'tiles',it:[]};
+ return{v:1,mv:2,kind:k,wall:{c:cfg.wc,p:'park'},floor:{c:cfg.fc,p:cfg.fp},light:true,music:true,rain:false,
+  items:cfg.it.map(([t,x,y,r,col])=>({id:nid(),t,x,y,r,c:col||CAT[t].c})),
+  walls:[{id:nid(),t:'door',w:'B',p:6}],pet:null,plant:{w:0,at:0,by:null}}
+}
+function defIsland(k=KIND){
+ const cfg={
+  island:{wc:'#ff9a8b',fc:'#f4d59e',fp:'sand',it:[['beachbed',1,0,0],['bottlebeach',4,0,0],['islandboard',7,0,0],['bench',2,5,0]]},
+  islandvilla:{wc:'#4fc3f7',fc:'#c69c72',fp:'deck',it:[['waterbed',1,0,0],['overwaternet',4,0,0],['coconutbar',5,3,0],['islandboard',7,0,0]]},
+  islandkayak:{wc:'#29b6f6',fc:'#1b8ec4',fp:'ocean',it:[['kayakdock',1,0,0],['surfboard',5,1,0],['islandboard',7,0,0],['bench',2,5,0]]},
+  islandbbq:{wc:'#ff8a65',fc:'#f4d59e',fp:'sand',it:[['seafoodbbq',1,0,0],['coconutbar',5,1,0],['rtable',2,4,0],['chair',2,3,0],['chair',2,5,2],['islandboard',7,0,0]]},
+  islandlantern:{wc:'#111a3b',fc:'#d4b483',fp:'sand',it:[['lanternpier',1,0,0],['beachbed',5,1,0],['campfire',4,3,0],['islandboard',7,0,0]]}
+ }[k]||{wc:'#ff9a8b',fc:'#f4d59e',fp:'sand',it:[]};
+ return{v:1,mv:2,kind:k,wall:{c:cfg.wc,p:'island'},floor:{c:cfg.fc,p:cfg.fp},light:true,music:true,rain:false,
+  items:cfg.it.map(([t,x,y,r,col])=>({id:nid(),t,x,y,r,c:col||CAT[t].c})),
+  walls:[{id:nid(),t:'door',w:'B',p:6}],pet:null,plant:{w:0,at:0,by:null}}
+}
 const UK=id=>'room-u-'+id;
 let [R,UM,UP]=await Promise.all([loadS(RK,null),loadS(UK(ME),{}),loadS(UK(PA),{})]);
-if(!R||!R.items||((IS_MK&&(R.mv|0)<(KIND==='mall7'?8:KIND==='mall6'?6:5))||(IS_RT&&(R.mv|0)<(KIND==='resto'?5:4))||(IS_AQUA&&(R.mv|0)<2)||(IS_SAFARI&&(R.mv|0)<2)))R=IS_SAFARI?defSafari():IS_AQUA?defAqua():KIND==='balcony'?defBalcony():IS_MK?defMarket():IS_RT?defResto():KIND==='kitchen'?defKitchen():KIND==='spa'?defSpa():KIND==='living'?defLiving():KIND==='bath'?defBath():KIND==='office'?defOffice():KIND==='garage'?defGarage():KIND==='gym'?defGym():KIND==='workshop'?defWorkshop():KIND==='garden'?defGarden():KIND==='hobby'?defHobby():defRoom();R.kind=KIND;
+if(!R||!R.items||((IS_MK&&(R.mv|0)<(KIND==='mall7'?8:KIND==='mall6'?6:5))||(IS_RT&&(R.mv|0)<(KIND==='resto'?5:4))||(IS_AQUA&&(R.mv|0)<2)||(IS_SAFARI&&(R.mv|0)<2)||(IS_PARK&&(R.mv|0)<2)||(IS_ISLAND&&(R.mv|0)<2)))R=IS_ISLAND?defIsland():IS_PARK?defPark():IS_SAFARI?defSafari():IS_AQUA?defAqua():KIND==='balcony'?defBalcony():IS_MK?defMarket():IS_RT?defResto():KIND==='kitchen'?defKitchen():KIND==='spa'?defSpa():KIND==='living'?defLiving():KIND==='bath'?defBath():KIND==='office'?defOffice():KIND==='garage'?defGarage():KIND==='gym'?defGym():KIND==='workshop'?defWorkshop():KIND==='garden'?defGarden():KIND==='hobby'?defHobby():defRoom();R.kind=KIND;
 R.items=R.items.filter(i=>CAT[i.t]);
 UM=UM||{};UP=UP||{};if(!UM.av){const bk=lsGet('roomU-'+ME,null);if(bk&&bk.av)UM=bk}
 
@@ -928,6 +976,8 @@ function drawWall(w){
  if(R.kind==='balcony'&&w==='A'){drawSkyRail();g.restore();return}
  if(IS_AQUA){drawAquaWall(w);g.restore();return}
  if(IS_SAFARI){drawSafariWall(w);g.restore();return}
+ if(IS_PARK){drawParkWall(w);g.restore();return}
+ if(IS_ISLAND){drawIslandWall(w);g.restore();return}
  g.fillStyle=base;g.fillRect(0,0,LA,WH);
  const p=R.wall.p,acc='rgba(255,255,255,.7)',dk=shade(R.wall.c,-.18);
  if(p==='polka'){g.fillStyle=acc;for(let y=12,r=0;y<WH;y+=20,r++)for(let x=(r%2)*11+6;x<LA;x+=22){g.beginPath();g.arc(x,y,3.2,0,7);g.fill()}}
@@ -1068,6 +1118,56 @@ function drawSafariWall(w){
  // Hàng rào gỗ Safari thân thiện
  g.fillStyle='#795548';g.fillRect(0,WH-14,LA,4);g.fillRect(0,WH-6,LA,4);for(let x=6;x<LA;x+=24)g.fillRect(x,WH-20,4,20);
 }
+// Cảnh quan 5 khu Công Viên Giải Trí Theme Park
+function drawParkWall(w){
+ const t=NOW/1000,k=R.kind,off=w==='A'?0:97,gr=g.createLinearGradient(0,0,0,WH);
+ if(k==='parkhaunted'){gr.addColorStop(0,'#120826');gr.addColorStop(.55,'#2c1654');gr.addColorStop(1,'#422066')}
+ else if(k==='parkfirework'){gr.addColorStop(0,'#090d2e');gr.addColorStop(.55,'#1d2459');gr.addColorStop(1,'#3a2b66')}
+ else if(k==='parkcarousel'){gr.addColorStop(0,'#ffafcc');gr.addColorStop(.55,'#ffd6e5');gr.addColorStop(1,'#fff0f6')}
+ else{gr.addColorStop(0,'#ff9a8b');gr.addColorStop(.52,'#ffd166');gr.addColorStop(1,'#fff3e0')}
+ g.fillStyle=gr;g.fillRect(0,0,LA,WH);
+ if(k==='parkhaunted'){
+  circ(LA*.76,30,15,'#fff59d');
+  for(let i=0;i<5;i++){const bx=((t*24+i*55+off)%(LA+30))-15,by=26+(i*17)%42+Math.sin(t*6+i)*5;emj('🦇',bx,by,11)}
+  const gx=LA*.3+Math.sin(t*1.5+off)*24,gy=76+Math.cos(t*2)*8;g.globalAlpha=.85;emj('👻',gx,gy,22);g.globalAlpha=1;
+ }else if(k==='parkfirework'){
+  const r2=rnd(41+(w==='A'?0:13));for(let i=0;i<50;i++){g.fillStyle='#fff';g.fillRect(r2()*LA,r2()*(WH-50),1.4,1.4)}
+  // Pháo hoa nở rộ liên tục trên bầu trời lễ hội
+  for(let b=0;b<3;b++){
+   const ph=(t*.75+b*.33+(w==='A'?0:.15))%1,cx=45+b*78,cy=28+(b%2)*18,col=['#ff5252','#ffd740','#69f0ae','#ff80ab','#40c4ff'][(b+(Math.floor(t*.75)%5))%5];
+   g.globalAlpha=1-ph;for(let p=0;p<10;p++){const a=p*Math.PI/5;circ(cx+Math.cos(a)*ph*26,cy+Math.sin(a)*ph*26,1.8,col)}
+  }
+  g.globalAlpha=1;
+  // Bóng lâu đài cổ tích xa
+  g.fillStyle='#19183a';g.fillRect(LA*.34,WH-62,64,62);g.beginPath();g.moveTo(LA*.34,WH-62);g.lineTo(LA*.34+12,WH-92);g.lineTo(LA*.34+24,WH-62);g.moveTo(LA*.34+20,WH-62);g.lineTo(LA*.34+32,WH-104);g.lineTo(LA*.34+44,WH-62);g.moveTo(LA*.34+40,WH-62);g.lineTo(LA*.34+52,WH-92);g.lineTo(LA*.34+64,WH-62);g.fill();
+ }else{
+  // Đường ray tàu lượn / mái rạp hội chợ + dây cờ màu sắc
+  g.strokeStyle='rgba(230,57,70,.55)';g.lineWidth=2.4;g.beginPath();for(let x=0;x<=LA;x+=8){const y=WH-54-Math.sin(x/26)*26;x?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+  const cx=((t*34+off)%(LA+40))-20,cy=WH-58-Math.sin(cx/26)*26;emj('🎢',cx,cy,16);
+  for(let i=0;i<14;i++){const px=i*20+8,py=16+Math.sin(i*.9)*5;circ(px,py,3,['#ff5252','#ffd740','#40c4ff','#69f0ae','#ff80ab'][(i+Math.floor(t*3))%5])}
+ }
+ g.fillStyle='#ffffff';g.fillRect(0,WH-10,LA,10);g.fillStyle='#ff80ab';g.fillRect(0,WH-12,LA,2);
+}
+// Cảnh quan 5 khu Resort Đảo Tư Nhân & Bãi Biển Hoàng Hôn
+function drawIslandWall(w){
+ const t=NOW/1000,k=R.kind,off=w==='A'?0:83,gr=g.createLinearGradient(0,0,0,WH);
+ if(k==='islandlantern'){gr.addColorStop(0,'#080f2b');gr.addColorStop(.55,'#1b2654');gr.addColorStop(1,'#2c386e')}
+ else if(k==='islandvilla'||k==='islandkayak'){gr.addColorStop(0,'#4fc3f7');gr.addColorStop(.55,'#b3e5fc');gr.addColorStop(1,'#0288d1')}
+ else{gr.addColorStop(0,'#ff758f');gr.addColorStop(.48,'#ffb703');gr.addColorStop(1,'#0096c7')}
+ g.fillStyle=gr;g.fillRect(0,0,LA,WH);
+ if(k==='islandlantern'){
+  // Trời đêm sao + hàng chục đèn trời vàng thả bay lên cao
+  const r2=rnd(53+(w==='A'?0:19));for(let i=0;i<50;i++){g.fillStyle='#fff';g.fillRect(r2()*LA,r2()*(WH-50),1.3,1.3)}
+  for(let i=0;i<9;i++){const lx=(i*31+off+Math.sin(t*.8+i)*8)%LA,ly=WH-24-((t*14+i*22)%(WH-26));g.globalAlpha=.3;circ(lx,ly,9,'#ffd54f');g.globalAlpha=.95;rr(lx-3.5,ly-5,7,9,2,'#ffb300','#fff59d');g.globalAlpha=1}
+  g.fillStyle='rgba(10,30,70,.65)';g.fillRect(0,WH-34,LA,34);
+ }else{
+  // Mặt trời hoàng hôn / trưa + mặt biển lấp lánh sóng + rặng dừa
+  circ(LA*.5,k==='islandvilla'||k==='islandkayak'?30:56,k==='islandvilla'?15:24,k==='islandvilla'?'#fff59d':'rgba(255,235,160,.9)');
+  g.fillStyle=k==='islandvilla'||k==='islandkayak'?'rgba(2,136,209,.55)':'rgba(0,119,182,.55)';g.fillRect(0,WH-48,LA,48);
+  g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=1.5;for(let i=0;i<6;i++){const wx=((i*46+t*14+off)%LA),wy=WH-38+(i%3)*12;g.beginPath();g.moveTo(wx,wy);g.lineTo(wx+18,wy);g.stroke()}
+  for(const px of[20,LA-26]){g.strokeStyle='#6d4c41';g.lineWidth=4;g.beginPath();g.moveTo(px,WH);g.quadraticCurveTo(px+(px<50?10:-10),WH-38,px+(px<50?16:-16),WH-66);g.stroke();emj('🌴',px+(px<50?16:-16),WH-66,22)}
+ }
+}
 function drawFloor(){
  const F=R.floor,c=F.c;
  // slab sides
@@ -1086,6 +1186,7 @@ function drawFloor(){
  else if(F.p==='herring'){for(let x=0;x<N*2;x++)for(let y=0;y<N*2;y++){const a=x/2,b=y/2,col=(x+y)%2?shade(c,-.07):shade(c,.04);poly((x+y)%2?[iso(a,b),iso(a+.5,b),iso(a+.5,b+.25),iso(a,b+.25)]:[iso(a,b+.25),iso(a+.5,b+.25),iso(a+.5,b+.5),iso(a,b+.5)],col,'rgba(90,50,30,.12)');poly((x+y)%2?[iso(a,b+.25),iso(a+.25,b+.25),iso(a+.25,b+.5),iso(a,b+.5)]:[iso(a+.25,b),iso(a+.5,b),iso(a+.5,b+.25),iso(a+.25,b+.25)],shade(col,.05),null)}}
  else if(F.p==='ocean'){const t=NOW/1000;for(let x=0;x<N;x++)for(let y=0;y<N;y++)poly([iso(x,y),iso(x+1,y),iso(x+1,y+1),iso(x,y+1)],(x+y)%2?shade(c,.05):c,'rgba(100,210,255,.12)');
   g.strokeStyle='rgba(128,235,255,.16)';g.lineWidth=1.4;for(let i=0;i<14;i++){const gx=(i*1.7+Math.sin(t+i)*.6)%N,gy=((i*2.3+Math.cos(t*.8+i)*.6)%N),p=iso(gx,gy);g.beginPath();g.ellipse(p[0],p[1],14+Math.sin(t*2+i)*4,6,0,0,7);g.stroke()}}
+ else if(F.p==='sand'){const r2=rnd(29);g.fillStyle=shade(c,-.1);for(let i=0;i<420;i++){const p=iso(r2()*N,r2()*N);g.fillRect(p[0],p[1],1.5,1.2)}g.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<14;i++){const p=iso(r2()*N,r2()*N);circ(p[0],p[1],1.6,i%2?'#fff5e1':'#ffccd5')}}
  else{const r2=rnd(3);g.fillStyle=shade(c,-.1);for(let i=0;i<500;i++){const p=iso(r2()*N,r2()*N);g.fillRect(p[0],p[1],1.4,1.4)}}
  // soft shadow along walls
  const gr=g.createLinearGradient(...iso(0,0),...iso(.6,.6));gr.addColorStop(0,'rgba(80,30,50,.12)');gr.addColorStop(1,'rgba(80,30,50,0)');g.fillStyle=gr;poly([iso(0,0),iso(N,0),iso(N,.5),iso(.5,N),iso(0,N)],gr,null);
@@ -1094,7 +1195,7 @@ function drawFloor(){
 // tường + sàn không đổi giữa các khung hình → vẽ sẵn một lần rồi dùng lại (trừ ban công có trời động & lúc mưa)
 const SHELL={c:null,k:''};
 function drawShell(){
- if(R.kind==='balcony'||IS_AQUA||IS_SAFARI||raining()){drawShellBase();for(const wi of R.walls)drawWallItem(wi);return}
+ if(R.kind==='balcony'||IS_AQUA||IS_SAFARI||IS_PARK||IS_ISLAND||raining()){drawShellBase();for(const wi of R.walls)drawWallItem(wi);return}
  const k=JSON.stringify([R.wall,R.floor,R.kind,DPR,cv.width,cv.height]);
  if(SHELL.k!==k){if(!SHELL.c)SHELL.c=document.createElement('canvas');SHELL.c.width=cv.width;SHELL.c.height=cv.height;const old=g;g=SHELL.c.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);drawShellBase();g=old;SHELL.k=k}
  g.drawImage(SHELL.c,0,0,W,H);for(const wi of R.walls)drawWallItem(wi);
@@ -1226,6 +1327,26 @@ function drawItem(it){
  case'kangaroodeck':{parts(it,[[0,1,0,1,0,8,'#e0a96d'],[.1,.9,.1,.9,8,3,'#c68b59']]);const k1=lp3(it,.35,.5,18+Math.abs(Math.sin(t*3))*5),k2=lp3(it,.7,.55,16);emj('🦘',k1[0],k1[1],17);emj('🥕',k2[0],k2[1],12);break}
  case'glamptent':{const b=lp3(it,.5,.5,0),pk=lp3(it,.5,.5,62),bl=lp3(it,.05,.95,0),br=lp3(it,.95,.95,0),tl=lp3(it,.05,.05,0),tr=lp3(it,.95,.05,0);poly([tl,tr,pk],shade(c,-.08));poly([bl,tl,pk],shade(c,-.16));poly([br,tr,pk],c);poly([bl,br,pk],shade(c,.06));const op=lp3(it,.5,.9,16);ell(op[0],op[1],12,15,'#26203d');circ(pk[0],pk[1]-2,3,'#ffe082');break}
  case'campfire':{parts(it,[[.18,.82,.18,.82,0,6,'#6d4c41']]);const fm=lp3(it,.5,.5,10);for(let k2=0;k2<4;k2++){const a=k2*1.57;circ(fm[0]+Math.cos(a)*14,fm[1]+Math.sin(a)*7,4,'#78909c')}for(let k2=0;k2<3;k2++){g.save();g.globalAlpha=.8+.2*Math.sin(t*9+k2*2);ell(fm[0]-5+k2*5,fm[1]-10-Math.sin(t*7+k2)*3,5,11+Math.sin(t*6+k2)*3,k2===1?'#ffeb3b':'#ff5722');g.restore()}circ(fm[0],fm[1]-10,28,'rgba(255,160,60,.18)');break}
+ case'coaster':{parts(it,[[.08,.92,.1,.9,0,8,'#455a64'],[.12,.2,.45,.55,8,44,'#cfd8dc'],[.8,.88,.45,.55,8,38,'#cfd8dc']]);const a=lp3(it,.15,.5,50),b=lp3(it,.5,.5,24),d=lp3(it,.85,.5,44);g.strokeStyle=c;g.lineWidth=3.5;g.beginPath();g.moveTo(...a);g.quadraticCurveTo(b[0],b[1]-26,...d);g.stroke();const ph=(t*.8)%1,cx=a[0]+(d[0]-a[0])*ph,cy=a[1]+(d[1]-a[1])*ph-Math.sin(ph*Math.PI)*18;emj('🎢',cx,cy-4,18);break}
+ case'cottoncart':{parts(it,[[.1,.9,.15,.85,0,26,c],[.08,.92,.12,.88,26,4,'#ffffff']]);const a=lp3(it,.32,.5,36),b=lp3(it,.68,.5,36);emj('🍭',a[0],a[1],15);emj('🍿',b[0],b[1],14);break}
+ case'parkboard':{parts(it,[[.38,.62,.38,.62,0,28,'#4a148c'],[.1,.9,.2,.8,28,18,c]]);const q=lp3(it,.5,.5,38);emj('🎟️',q[0],q[1],13);break}
+ case'carousel':{parts(it,[[0,1,0,1,0,10,'#fff8fa'],[.44,.56,.44,.56,10,48,'#ffd54f'],[.05,.95,.05,.95,58,12,c]]);for(let k2=0;k2<3;k2++){const ang=t*1.6+k2*2.09,u=.5+Math.cos(ang)*.32,v=.5+Math.sin(ang)*.32,q=lp3(it,u,v,22+Math.sin(t*4+k2)*4);emj('🎠',q[0],q[1],16)}break}
+ case'balloonarch':{parts(it,[[.06,.18,.4,.6,0,54,'#fff'],[.82,.94,.4,.6,0,54,'#fff']]);for(const[a,z,e]of[[.12,32,'🎈'],[.12,50,'🎈'],[.5,62,'💗'],[.88,50,'🎈'],[.88,32,'🎈']]){const q=lp3(it,a,.5,z);emj(e,q[0],q[1],14)}break}
+ case'hauntedgate':{parts(it,[[.05,.95,.15,.85,0,62,c],[.32,.68,.15,.22,0,38,'#120826']]);const top=lp3(it,.5,.5,68),gh=lp3(it,.5+Math.sin(t*2)*.25,.25,28+Math.cos(t*3)*4);emj('🏰',top[0],top[1],18);emj('👻',gh[0],gh[1],15);break}
+ case'pumpkincart':{parts(it,[[.08,.92,.15,.85,0,24,'#4e342e']]);const a=lp3(it,.32,.5,30),b=lp3(it,.68,.5,30);emj('🎃',a[0],a[1],16);emj('🍬',b[0],b[1],14);break}
+ case'dartbooth':{parts(it,[[0,1,.1,.9,0,26,c],[.04,.96,.12,.22,26,28,'#fff3e0'],[0,1,.08,.92,54,6,'#d32f2f']]);for(const[a,e]of[[.25,'🎈'],[.5,'🎯'],[.75,'🧸']]){const q=lp3(it,a,.25,40);emj(e,q[0],q[1],13)}break}
+ case'bumpercar':{parts(it,[[0,1,0,1,0,5,'#37474f'],[.06,.94,.06,.94,5,2,'#546e7a']]);const c1=lp3(it,.3+Math.sin(t*2.4)*.15,.45,14),c2=lp3(it,.7-Math.sin(t*2.4)*.15,.55,14);emj('🏎️',c1[0],c1[1],15);emj('🚗',c2[0],c2[1],15);break}
+ case'castlestage':{parts(it,[[0,1,0,1,0,14,'#5e35b1'],[.15,.85,.2,.8,14,48,'#9575cd'],[.38,.62,.35,.65,62,16,'#ffd54f']]);const m=lp3(it,.5,.5,78);emj('🎆',m[0],m[1]+Math.sin(t*3)*3,20);break}
+ case'beachbed':{parts(it,[[.04,.96,.08,.92,0,10,'#d7a86e'],[.08,.92,.12,.88,10,5,c]]);const u=lp3(it,.5,.2,36);g.strokeStyle='#8d6e63';g.lineWidth=2;g.beginPath();g.moveTo(u[0],u[1]+26);g.lineTo(u[0],u[1]);g.stroke();ell(u[0],u[1],18,8,'#ff8fab','#fff');break}
+ case'bottlebeach':{parts(it,[[0,1,0,1,0,3,'#e6c38c'],[.08,.92,.08,.92,3,2,c]]);const a=lp3(it,.32,.5,10),b=lp3(it,.68,.55,10);emj('🍾',a[0],a[1],16);emj('🐚',b[0],b[1],14);break}
+ case'islandboard':{parts(it,[[.38,.62,.38,.62,0,28,'#8d6e63'],[.1,.9,.2,.8,28,18,c]]);const q=lp3(it,.5,.5,38);emj('🐚',q[0],q[1],13);break}
+ case'waterbed':{parts(it,[[0,1,0,1,0,12,'#d7a86e'],[.05,.95,.05,.95,12,8,c],[.04,.1,.04,.1,20,38,'#fff8e1'],[.9,.96,.04,.1,20,38,'#fff8e1'],[.04,.1,.9,.96,20,38,'#fff8e1'],[.9,.96,.9,.96,20,38,'#fff8e1'],[0,1,0,1,56,4,'rgba(255,255,255,.8)']]);break}
+ case'overwaternet':{parts(it,[[0,1,0,1,0,2,'#0288d1'],[.08,.92,.08,.92,2,1,'rgba(255,255,255,.55)']]);const q=lp3(it,.5,.5,6);emj('🌊',q[0],q[1],14);break}
+ case'coconutbar':{parts(it,[[0,1,.15,.85,0,28,c],[0,1,.1,.9,28,5,'#ffe082']]);const a=lp3(it,.32,.5,37),b=lp3(it,.68,.5,37);emj('🥥',a[0],a[1],14);emj('🍹',b[0],b[1],14);break}
+ case'kayakdock':{parts(it,[[0,1,0,1,0,6,'#0288d1'],[.06,.45,.08,.92,6,6,'#a1887f']]);const q=lp3(it,.72,.5,14+Math.sin(t*2.4)*2);emj('🛶',q[0],q[1],20);break}
+ case'surfboard':{parts(it,[[.08,.92,.2,.8,0,6,'#d7a86e']]);const a=lp3(it,.35,.5,26),b=lp3(it,.68,.5,26);emj('🏄',a[0],a[1],18);emj('🌊',b[0],b[1],14);break}
+ case'seafoodbbq':{parts(it,[[0,1,.1,.9,0,24,'#5d4037'],[.08,.92,.16,.84,24,4,'#37474f']]);const a=lp3(it,.3,.5,32),b=lp3(it,.68,.5,32);emj('🦞',a[0],a[1],16);emj('🦪',b[0],b[1],14);if(Math.random()<.05)spawn(a[0],a[1]-8,'💨',{size:10,vy:-14,life:1});break}
+ case'lanternpier':{parts(it,[[0,1,0,1,0,10,'#8d6e63'],[.08,.92,.08,.92,10,4,'#a1887f']]);for(let k2=0;k2<3;k2++){const q=lp3(it,.25+k2*.25,.5,24+((t*10+k2*12)%26));emj('🏮',q[0],q[1],15)}break}
  case'treadmill':{parts(it,[[.1,.9,.05,1,0,5,'#263238'],[.18,.82,.15,.98,5,1,'#455a64'],[.1,.9,0,.12,0,38,c]]);const q=lp3(it,.5,.06,40);rr(q[0]-9,q[1]-6,18,7,2,'#81d4fa');break}
  case'dumbbell':{parts(it,[[0,1,.2,.8,0,26,c],[0,1,.15,.85,26,3,'#90a4ae']]);for(let k=0;k<4;k++){const q=lp3(it,.14+k*.24,.5,31);circ(q[0]-4,q[1]-2,3.6,'#212121');circ(q[0]+4,q[1]-2,3.6,'#212121');g.fillStyle='#b0bec5';g.fillRect(q[0]-4,q[1]-3,8,2)}break}
  case'benchpress':{parts(it,[[.1,.9,.35,.65,0,14,'#37474f'],[.1,.9,.32,.68,14,5,c],[.02,.08,.4,.6,0,40,'#90a4ae'],[.92,.98,.4,.6,0,40,'#90a4ae']]);const a=lp3(it,0,.5,40),b=lp3(it,1,.5,40);g.strokeStyle='#cfd8dc';g.lineWidth=3;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();circ(a[0],a[1],7,'#212121');circ(b[0],b[1],7,'#212121');break}
@@ -1535,7 +1656,7 @@ function offlineSpot(){const bed=R.items.find(i=>i.t==='bed');if(bed){const k=(m
  const s=R.items.find(i=>CAT[i.t].sit);if(s)return{seat:{id:s.id,k:0,kind:'sit'}};const p=UP.pos&&!BM[Math.floor(UP.pos.x)]?.[Math.floor(UP.pos.y)]?UP.pos:{x:5.5,y:5.5};return{x:p.x,y:p.y}}
 /* người ấy đang mở app (trang khác) → nhân vật tự đi lại, làm việc linh tinh thay vì ngủ */
 const busyPa=()=>!livePa()&&(DEMO?false:!!ctx.partnerOnline);
-const PG={home:'đang ở trang Nhà 🏠',booth:'đang chụp photobooth 📸',watch:'đang xem phim 🎬',call:'đang gọi video 📹',letters:'đang viết thư 💌',draw:'đang vẽ 🎨',games:'đang chơi game 🎮',study:'đang học bài 📚',album:'đang xem album 🗂️',calendar:'đang xem lịch 📅',daily:'đang trả lời câu hỏi 💭',fridge:'đang dán note 📝',gifts:'đang chọn quà 🎁',voice:'đang thu lời chào 🎙️',map:'đang xem bản đồ 🗺️',walk:'đang dạo phố 🚶',bucket:'đang xem bucket list ✅',fund:'đang xem quỹ gặp nhau 💰',heart:'đang đo nhịp tim 💓',recap:'đang xem tổng kết 📊',backup:'đang sao lưu 💾','room-balcony':'đang ở ban công 🌙','room-market':'đang đi siêu thị · tầng 1 🛒','room-market2':'đang đi siêu thị · tầng 2 🛒','room-market3':'đang đi siêu thị · tầng 3 🛒','room-mall':'đang dạo TTTM · mỹ phẩm cao cấp 💄','room-mall2':'đang dạo TTTM · mỹ phẩm 💋','room-mall3':'đang dạo TTTM · thời trang 👗','room-mall4':'đang dạo TTTM · mỹ phẩm Hàn Nhật 🍓','room-mall5':'đang dạo TTTM · mỹ phẩm Âu Mỹ 💅','room-resto':'đang ở nhà hàng 🍽️','room-resto2':'đang ở phòng riêng nhà hàng 🕯️','room-kitchen':'đang nấu ăn 🍳','room-living':'đang ở phòng khách 🛋️','room-bath':'đang tắm bồn 🛁','room-office':'đang ở phòng làm việc 📚','room-garage':'đang ở gara 🚗','room-spa':'đang làm skincare 🧴','room-mall6':'đang dạo TTTM · điện thoại & công nghệ 📱','room-mall7':'đang ngắm xe ở showroom 🚗','room-mall8':'đang dạo nhà sách & đồ chơi 🧸','room-mall9':'đang ngắm nội thất 🛋️','room-mall10':'đang ăn ở khu ẩm thực 🍔','room-mall11':'đang dạo đồ thể thao & trang sức 💎','room-gym':'đang tập gym 🏋️','room-mall12':'đang chọn đồ nội thất 🏡','room-mall13':'đang dạo phố công nghệ & đời sống ✨','room-mall14':'đang chọn hoa tươi & gấu bông 💐','room-mall15':'đang thử váy dạ hội & đồ đôi 👰','room-mall16':'đang ăn bánh ngọt & uống trà chiều 🥐','room-mall17':'đang mở blind box & góc sáng tạo 🎨','room-mall18':'đang ngắm sao ở Sky Lounge sân thượng 🌌','room-mall19':'đang dạo Thuỷ Cung đại dương 🪼','room-mall20':'đang trượt băng ở làng Bắc Âu ⛸️','room-mall21':'đang chơi ở Cà phê Thú Cưng 🐾','room-mall22':'đang ở Công viên Đu Quay & Lễ Đường 🎡','room-aqua':'đang ngắm Cá Mập Voi ở Đại Thủy Cung 🦈','room-aquajelly':'đang ở Cung điện Sứa phát sáng 🪼','room-aquapenguin':'đang chơi ở Đảo băng Cánh Cụt 🐧','room-aquacoral':'đang lặn Tàu Ngầm & mò Ngọc Trai 🪸','room-aquashow':'đang xem Show Cá Heo nhảy vòng 🐬','room-safari':'đang đi xe Jeep ở Sở Thú Safari 🦁','room-safaripanda':'đang ôm Gấu Trúc Đỏ ở Rừng Tre 🐼','room-safariflamingo':'đang ngắm Đảo Hồng Hạc & Capybara 🦩','room-safarikoala':'đang chơi ở Thung Lũng Koala & Chuột Túi 🦘','room-safaricamp':'đang nướng kẹo dẻo ngắm sao băng ở Đêm Glamping ⛺','room-garden':'đang ở sân vườn 🌷','room-hobby':'đang ở phòng sở thích 🎨','room-workshop':'đang học workshop 🛠️',arcade:'đang ở Góc chơi 🕹️',room:'đang ở phòng ngủ 🛏️'};
+const PG={home:'đang ở trang Nhà 🏠',booth:'đang chụp photobooth 📸',watch:'đang xem phim 🎬',call:'đang gọi video 📹',letters:'đang viết thư 💌',draw:'đang vẽ 🎨',games:'đang chơi game 🎮',study:'đang học bài 📚',album:'đang xem album 🗂️',calendar:'đang xem lịch 📅',daily:'đang trả lời câu hỏi 💭',fridge:'đang dán note 📝',gifts:'đang chọn quà 🎁',voice:'đang thu lời chào 🎙️',map:'đang xem bản đồ 🗺️',walk:'đang dạo phố 🚶',bucket:'đang xem bucket list ✅',fund:'đang xem quỹ gặp nhau 💰',heart:'đang đo nhịp tim 💓',recap:'đang xem tổng kết 📊',backup:'đang sao lưu 💾','room-balcony':'đang ở ban công 🌙','room-market':'đang đi siêu thị · tầng 1 🛒','room-market2':'đang đi siêu thị · tầng 2 🛒','room-market3':'đang đi siêu thị · tầng 3 🛒','room-mall':'đang dạo TTTM · mỹ phẩm cao cấp 💄','room-mall2':'đang dạo TTTM · mỹ phẩm 💋','room-mall3':'đang dạo TTTM · thời trang 👗','room-mall4':'đang dạo TTTM · mỹ phẩm Hàn Nhật 🍓','room-mall5':'đang dạo TTTM · mỹ phẩm Âu Mỹ 💅','room-resto':'đang ở nhà hàng 🍽️','room-resto2':'đang ở phòng riêng nhà hàng 🕯️','room-kitchen':'đang nấu ăn 🍳','room-living':'đang ở phòng khách 🛋️','room-bath':'đang tắm bồn 🛁','room-office':'đang ở phòng làm việc 📚','room-garage':'đang ở gara 🚗','room-spa':'đang làm skincare 🧴','room-mall6':'đang dạo TTTM · điện thoại & công nghệ 📱','room-mall7':'đang ngắm xe ở showroom 🚗','room-mall8':'đang dạo nhà sách & đồ chơi 🧸','room-mall9':'đang ngắm nội thất 🛋️','room-mall10':'đang ăn ở khu ẩm thực 🍔','room-mall11':'đang dạo đồ thể thao & trang sức 💎','room-gym':'đang tập gym 🏋️','room-mall12':'đang chọn đồ nội thất 🏡','room-mall13':'đang dạo phố công nghệ & đời sống ✨','room-mall14':'đang chọn hoa tươi & gấu bông 💐','room-mall15':'đang thử váy dạ hội & đồ đôi 👰','room-mall16':'đang ăn bánh ngọt & uống trà chiều 🥐','room-mall17':'đang mở blind box & góc sáng tạo 🎨','room-mall18':'đang ngắm sao ở Sky Lounge sân thượng 🌌','room-mall19':'đang dạo Thuỷ Cung đại dương 🪼','room-mall20':'đang trượt băng ở làng Bắc Âu ⛸️','room-mall21':'đang chơi ở Cà phê Thú Cưng 🐾','room-mall22':'đang ở Công viên Đu Quay & Lễ Đường 🎡','room-aqua':'đang ngắm Cá Mập Voi ở Đại Thủy Cung 🦈','room-aquajelly':'đang ở Cung điện Sứa phát sáng 🪼','room-aquapenguin':'đang chơi ở Đảo băng Cánh Cụt 🐧','room-aquacoral':'đang lặn Tàu Ngầm & mò Ngọc Trai 🪸','room-aquashow':'đang xem Show Cá Heo nhảy vòng 🐬','room-safari':'đang đi xe Jeep ở Sở Thú Safari 🦁','room-safaripanda':'đang ôm Gấu Trúc Đỏ ở Rừng Tre 🐼','room-safariflamingo':'đang ngắm Đảo Hồng Hạc & Capybara 🦩','room-safarikoala':'đang chơi ở Thung Lũng Koala & Chuột Túi 🦘','room-safaricamp':'đang nướng kẹo dẻo ngắm sao băng ở Đêm Glamping ⛺','room-park':'đang đi Tàu Lượn Siêu Tốc ở Công Viên 🎢','room-parkcarousel':'đang ngồi Vòng Xoay Ngựa Gỗ 🎠','room-parkhaunted':'đang nắm tay nhau qua Lâu Đài Ma Ám 👻','room-parkbooth':'đang chơi Bắn Bóng Bay & Xe Điện Đụng 🎯','room-parkfirework':'đang ngắm Pháo Hoa ở Quảng Trường Lâu Đài 🎆','room-island':'đang dạo Bãi Biển Hoàng Hôn & nhặt vỏ sò 🏖️','room-islandvilla':'đang nghỉ ở Biệt Thự Nổi trên biển 🏡','room-islandkayak':'đang chèo Kayak đôi & lướt sóng 🛶','room-islandbbq':'đang ăn tiệc BBQ Hải Sản bờ cát 🦞','room-islandlantern':'đang thả Đèn Trời Ước Nguyện trên biển 🏮','room-garden':'đang ở sân vườn 🌷','room-hobby':'đang ở phòng sở thích 🎨','room-workshop':'đang học workshop 🛠️',arcade:'đang ở Góc chơi 🕹️',room:'đang ở phòng ngủ 🛏️'};
 const paDoing=()=>PG[ctx.partnerPage]||'đang dùng app ✨';
 const FEAT_PAGES=new Set(['booth','watch','call','letters','draw','games','study','album','calendar','daily','fridge','gifts','voice','map','walk','bucket','fund','heart','recap','backup','arcade']);
 function pageToUrl(p){if(!p)return null;if(p==='room')return roomUrl('room');if(p.startsWith('room-'))return roomUrl(p.slice(5));if(p==='home')return'./';if(FEAT_PAGES.has(p))return p+'.html'+(DEMO?'?demo':'');return null}
@@ -1559,7 +1680,7 @@ $('#bFindPa')&&($('#bFindPa').onclick=openFindPa);
 {const pc=$('#pchip');if(pc){pc.style.cursor='pointer';pc.onclick=openFindPa}}
 syncFindPa();
 const GYM_ITEMS=['treadmill','dumbbell','benchpress','punchbag','gymbike','yogamat','watercool'];
-const USE_EMO={jeepcar:'🚙',giraffedeck:'🦒',safariboard:'🦁',bamboogrove:'🐼',redpandatree:'🦊',flamingolake:'🦩',swanboat:'🦢',koalatree:'🐨',kangaroodeck:'🦘',glamptent:'⛺',campfire:'🔥',glassfloor:'🦈',feeddeck:'🐟',aquaboard:'📘',jellypillar:'🪼',penguinpool:'🐧',touchpool:'🦪',minisub:'🚤',dolphinpool:'🐬',aquatunnel:'🦈',icerink:'⛸️',petplayground:'🐾',ferriswheel:'🎡',weddingarch:'💒',clawmachine:'🧸',photostudio:'📸',wishfountain:'⛲',wstation:'🛠️',figshelf:'🧸',armchair:'🪑',beanbag:'😌',sidetable:'🕯️',fireplace:'🔥',hammock:'😴',monstera:'💧',cactus:'🌵',xmastree:'🎄',aquarium:'🐠',cattree:'🐈',grandclock:'🕰️',treadmill:'🏃',dumbbell:'🏋️',benchpress:'💪',punchbag:'🥊',gymbike:'🚴',yogamat:'🧘',watercool:'🚰',gamezone:'🕹️',cinema:'🍿',tv:'📺',desk:'📚',shelf:'📖',fridge:'🧃',plant:'💧',easel:'🎨',record:'🎵',teddy:'🧸',petbed:'🍖',vase:'🌸',camera:'📸',phone:'📱',mailbox:'💌',radio:'🎙️',gift:'🎁',wardrobe:'👗',gametable:'🎲',telescope:'🔭',flowerbed:'🌷',grill:'🍢',lamp:'💡',produce:'🍎',snacks:'🍪',drinks:'🥤',bakery:'🥐',checkout:'🧾',cartrack:'🛒',stove:'🍳',counter:'🫧',ktable:'🍽️',lift:'🛗',sample:'😋',promo:'🔥'};
+const USE_EMO={coaster:'🎢',cottoncart:'🍭',parkboard:'🎟️',carousel:'🎠',balloonarch:'🎈',hauntedgate:'👻',pumpkincart:'🎃',dartbooth:'🎯',bumpercar:'🏎️',castlestage:'🎆',beachbed:'🏖️',bottlebeach:'🍾',islandboard:'🐚',waterbed:'🛏️',overwaternet:'🌊',coconutbar:'🥥',kayakdock:'🛶',surfboard:'🏄',seafoodbbq:'🦞',lanternpier:'🏮',jeepcar:'🚙',giraffedeck:'🦒',safariboard:'🦁',bamboogrove:'🐼',redpandatree:'🦊',flamingolake:'🦩',swanboat:'🦢',koalatree:'🐨',kangaroodeck:'🦘',glamptent:'⛺',campfire:'🔥',glassfloor:'🦈',feeddeck:'🐟',aquaboard:'📘',jellypillar:'🪼',penguinpool:'🐧',touchpool:'🦪',minisub:'🚤',dolphinpool:'🐬',aquatunnel:'🦈',icerink:'⛸️',petplayground:'🐾',ferriswheel:'🎡',weddingarch:'💒',clawmachine:'🧸',photostudio:'📸',wishfountain:'⛲',wstation:'🛠️',figshelf:'🧸',armchair:'🪑',beanbag:'😌',sidetable:'🕯️',fireplace:'🔥',hammock:'😴',monstera:'💧',cactus:'🌵',xmastree:'🎄',aquarium:'🐠',cattree:'🐈',grandclock:'🕰️',treadmill:'🏃',dumbbell:'🏋️',benchpress:'💪',punchbag:'🥊',gymbike:'🚴',yogamat:'🧘',watercool:'🚰',gamezone:'🕹️',cinema:'🍿',tv:'📺',desk:'📚',shelf:'📖',fridge:'🧃',plant:'💧',easel:'🎨',record:'🎵',teddy:'🧸',petbed:'🍖',vase:'🌸',camera:'📸',phone:'📱',mailbox:'💌',radio:'🎙️',gift:'🎁',wardrobe:'👗',gametable:'🎲',telescope:'🔭',flowerbed:'🌷',grill:'🍢',lamp:'💡',produce:'🍎',snacks:'🍪',drinks:'🥤',bakery:'🥐',checkout:'🧾',cartrack:'🛒',stove:'🍳',counter:'🫧',ktable:'🍽️',lift:'🛗',sample:'😋',promo:'🔥'};
 if(MD)for(const[k,v]of Object.entries(MD.COUNTERS))USE_EMO[k]=v.e;
 function paIdle(){if(!busyPa()||pa.path.length||pa.act&&NOW<pa.actT)return;
  if(pa.pose==='lie'){standUp(pa)}
@@ -1636,7 +1757,13 @@ const NPCL={shopper:['Giá này mà không mua là có lỗi với ví 😤','Đ
  flamingo:['*đứng một chân nghiêng đầu tạo hình trái tim* 🦩💕','*rỉa bộ lông hồng pastel óng ánh* 🦩✨'],
  capybara:['*ngồi thiền đội quả quýt trên đầu siêu bình tĩnh* 🍊🦫','*mắt lim dim tận hưởng cuộc đời bên hai bạn* 🦫💛'],
  kangaroo:['*nhảy tưng tưng khoe bé chuột túi con trong bụng* 🦘🥕','*vẫy tai dài xin cà rốt giòn* 🦘✨'],
- fox:['*vẫy chiếc đuôi cam xù chạy quanh lửa trại* 🦊🔥','*nghiêng đầu nhìn sao băng cùng hai bạn* 🦊🌌']};
+ fox:['*vẫy chiếc đuôi cam xù chạy quanh lửa trại* 🦊🔥','*nghiêng đầu nhìn sao băng cùng hai bạn* 🦊🌌'],
+ park_npc:['Chào mừng tới Công Viên Giải Trí Tomortle! Hôm nay chơi hết 5 khu nha 🎢✨','Nhớ mở Hộ Chiếu Công Viên sưu tầm đủ 8 dấu mộc nhận thưởng 150.000đ 🎟️','Tối nhớ ghé Quảng Trường Lâu Đài xem Pháo Hoa Trái Tim đó nha 🎆'],
+ clown_npc:['Tặng hai bạn quả bóng bay hình trái tim nè 🎈🤡','Gian hàng bắn bóng bay đang treo Gấu Bông Khổng Lồ siêu dễ thương đó 🎯🧸'],
+ ghost:['Ú òa~ 👻 *nhưng nhìn dễ thương quá không ai sợ hết*','*đưa hai bạn viên kẹo bí ngô ngọt lịm* 🎃👻'],
+ resort_npc:['Chào mừng hai bạn tới Resort Đảo Tư Nhân Tomortle 🏝️✨','Hoàng hôn hôm nay đẹp lắm, nhớ viết Thư Bỏ Chai thả biển hoặc thả Đèn Trời nha 🍾🏮'],
+ crab:['*chạy ngang qua cát vẫy hai cái càng nhỏ xíu* 🦀🏖️','Cắp cắp! 🦀 *nhặt giúp bạn một vỏ sò lấp lánh*'],
+ seagull:['Quác quác! 🕊️ *lượn vòng trên mặt biển xanh ngọc*','*đậu lên cầu gỗ nhìn hai bạn chèo Kayak* 🕊️🛶']};
 // NPC nói chuyện với nhau: [câu hỏi, câu đáp]
 const NPC_CHAT=[['Hôm nay đông khách ghê','Đông mà toàn đi ngắm 😮‍💨'],['Ăn trưa chưa mậy?','Ăn rồi, ăn hành của sếp 🥲'],['Cặp kia dễ thương ghê','Ừ, nhìn mà muốn có bồ quá'],['Lương về chưa?','Về rồi… đi luôn rồi 💸'],['Ca này mệt quá','Ráng đi, còn có 7 tiếng nữa thôi 😵'],['Chào chị ạ!','Chào em, nay em đẹp trai đột xuất ha'],['Sếp đâu rồi?','Suỵt, sếp đứng sau lưng mày đó 😶'],['Nghe nói TTTM mới mở tới tầng 18 luôn!','Tan ca tụi mình lên Sky Lounge ngắm sao đi 🌌'],['Hộp Blind Box Thuỷ Cung xinh xỉu','Tui mở 3 hộp toàn cá voi, chưa ra Tiên Cá 😭'],['Bánh sừng bò tầng 16 thơm tới tận đây','Đừng nhắc nữa, bụng tui đang kêu rột rột nè 🥐']];
 const MALL_STAFF={mall8:'Nhân viên nhà sách',mall9:'Tư vấn nội thất',mall10:'Nhân viên khu ẩm thực',mall11:'Nhân viên thể thao',mall12:'Tư vấn decor nhà',mall13:'Chuyên viên Smart Life',mall14:'Cô chủ tiệm hoa',mall15:'Nhà thiết kế váy cưới',mall16:'Đầu bếp bánh ngọt',mall17:'Nghệ sĩ Art Toy',mall18:'Người gác đài sao',mall19:'Thợ lặn Thuỷ Cung',mall20:'HLV Trượt băng',mall21:'Chủ quán Pet Café',mall22:'Sứ giả Lễ Đường'};
@@ -1680,6 +1807,20 @@ function npcDefs0(){const k=KIND;
   if(k==='safarikoala')return[ranger,{type:'kangaroo',role:'kangaroo',name:'Chuột túi Bật Nhảy'},{type:'kangaroo',role:'kangaroo',name:'Chuột túi Nhỏ'},{type:'capybara',role:'capybara',name:'Capybara Bình Tĩnh'}];
   return[ranger,{type:'fox',role:'fox',name:'Cáo đêm Đom Đóm'},couple];
  }
+ if(IS_PARK){
+  const host={type:'chibi',role:'park_npc',name:'Hướng dẫn Công Viên',av:NPC_AV('#ff80ab','#5e35b1',{top:'shirt',acc:'bunny'})};
+  const clown={type:'chibi',role:'clown_npc',name:'Chú Hề Bóng Bay',av:NPC_AV('#ffd54f','#e53935',{top:'hoodie',acc:'bow',hair:'curly'})};
+  const couple={type:'chibi',role:'couple_npc',name:'Cặp đôi hội chợ',av:NPC_AV(rnd1(['#ffccd5','#bde0fe']),'#3d5a80',{top:rnd1(['dress','hoodie']),acc:'cat'})};
+  if(k==='parkhaunted')return[host,{type:'ghost',role:'ghost',name:'Bé Ma Bông Gòn'},{type:'ghost',role:'ghost',name:'Bé Ma Bí Ngô'},couple];
+  if(k==='parkbooth'||k==='parkcarousel')return[host,clown,couple];
+  return[host,couple,clown];
+ }
+ if(IS_ISLAND){
+  const butler={type:'chibi',role:'resort_npc',name:'Quản gia Đảo Biển',av:NPC_AV('#ffffff','#0288d1',{top:'shirt',acc:'glasses'})};
+  const couple={type:'chibi',role:'couple_npc',name:'Cặp đôi nghỉ dưỡng',av:NPC_AV(rnd1(['#ffe082','#ffab91']),'#0277bd',{top:rnd1(['dress','crop']),acc:'flower'})};
+  if(k==='islandvilla'||k==='islandkayak')return[butler,{type:'seagull',role:'seagull',name:'Hải Âu Trắng'},couple];
+  return[butler,{type:'crab',role:'crab',name:'Cua Đỏ Bờ Cát'},couple];
+ }
  if(k==='workshop')return[{type:'chibi',role:'teacher',name:'Cô giáo workshop',av:NPC_AV('#ffcc80','#6d4c41',{hair:'bun'})},{type:'chibi',role:'mshopper',name:'Bạn cùng lớp',av:NPC_AV(rnd1(['#cdb4db','#a2d2ff']),'#264653')}];
  if(k==='gym')return[{type:'chibi',role:'coach',name:'Huấn luyện viên',av:NPC_AV('#e53935','#212121',{top:'tee',acc:'cap'})},{type:'chibi',role:'gymrat',name:'Người tập',av:NPC_AV(rnd1(['#90caf9','#a5d6a7','#ffcc80']),'#37474f',{top:'tee'})}];
  if(IS_RT)return[{type:'chibi',role:'waiter',name:'Phục vụ',av:NPC_AV('#ffffff','#1b1b1b',{top:'shirt'})}];
@@ -1708,7 +1849,7 @@ if(NPCS.length){setInterval(()=>{try{npcBrain()}catch(e){}},4000);setInterval(()
 function drawNPC(n){const[sx,sy]=iso(n.x,n.y);
  if(n.type==='chibi')drawChibi(n.av,sx,sy,{face:n.face,flip:n.flip,pose:'stand',walking:n.walking,seed:n.seed,scale:.9});
  else if(n.type==='robot'){const b=n.walking?Math.sin(NOW/60)*.5:0;ell(sx,sy,12,5.5,'rgba(0,0,0,.15)');ell(sx,sy-3+b,11,5.5,'#4a4e69','#22223b');ell(sx,sy-5+b,8,3.6,'#9a8c98');circ(sx+(n.flip?-4:4),sy-5+b,1.4,(NOW/400|0)%2?'#80ffdb':'#ff6b6b')}
- else{const hop=n.walking?Math.abs(Math.sin(NOW/(n.type==='bird'?90:140)))*(n.type==='bird'?5:2):0;ell(sx,sy,8,3.5,'rgba(0,0,0,.14)');g.save();g.translate(sx,sy-10-hop);if(!n.flip)g.scale(-1,1);g.font=(n.type==='bird'?16:20)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#222';g.fillText(({bird:'🐦',penguin:'🐧',seal:'🦭',otter:'🦦',giraffe:'🦒',panda:'🐼',redpanda:'🦊',flamingo:'🦩',capybara:'🦫',kangaroo:'🦘',fox:'🦊'}[n.type]||'🐈'),0,0);g.restore()}
+ else{const hop=n.walking?Math.abs(Math.sin(NOW/(n.type==='bird'?90:140)))*(n.type==='bird'?5:2):0;ell(sx,sy,8,3.5,'rgba(0,0,0,.14)');g.save();g.translate(sx,sy-10-hop);if(!n.flip)g.scale(-1,1);g.font=(n.type==='bird'?16:20)+'px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#222';g.fillText(({bird:'🐦',penguin:'🐧',seal:'🦭',otter:'🦦',giraffe:'🦒',panda:'🐼',redpanda:'🦊',flamingo:'🦩',capybara:'🦫',kangaroo:'🦘',fox:'🦊',ghost:'👻',crab:'🦀',seagull:'🕊️'}[n.type]||'🐈'),0,0);g.restore()}
  OVER.push(()=>{const top=n.type==='chibi'?sy-56:sy-24;g.save();g.font='600 7.5px "Be Vietnam Pro",sans-serif';const w=g.measureText(n.name).width+8;rr(sx-w/2,sy+2,w,11,5.5,'rgba(255,255,255,.85)');g.fillStyle='#6d6875';g.textAlign='center';g.textBaseline='middle';g.fillText(n.name,sx,sy+7.8);g.restore();
   if(n.emo&&NOW<n.emo.t){if(String(n.emo.e).startsWith('@'))emj(n.emo.e,sx,top-10,16);else{g.save();g.font='15px sans-serif';g.textAlign='center';g.textBaseline='bottom';g.fillText(n.emo.e,sx,top);g.restore()}}else if(n.say&&NOW<n.say.t)bubble(sx,top,n.say.text,false,n.say.s?Math.floor((NOW-n.say.s)/55):null)})}
 function npcMenu(n,sx,sy){const B=[];const talk=()=>{faceToward(n,me.x,me.y);npcSay(n,rnd1(NPCL[n.role]||['Xin chào!']));n.lineT=NOW+15000};
@@ -1728,6 +1869,9 @@ function npcMenu(n,sx,sy){const B=[];const talk=()=>{faceToward(n,me.x,me.y);npc
   if(n.role==='astro_npc'){B.push(['🔮 Xem quẻ sao tình yêu hôm nay',go(()=>astroFortune(n)),1]);B.push(['🔭 Xem kính thiên văn & đèn sao',go(()=>openShop('telescopeshop'))])}
   if(n.role==='keeper_npc'){B.push(['🦈 Ngắm đường hầm Thuỷ Cung',go(openAquaTunnel),1]);B.push(['🐳 Xem quà lưu niệm biển',go(()=>openShop('aquagift'))])}
   if(n.role==='ranger_npc'){B.push(['📘 Mở Sổ 15 Loài Hoang Dã',go(openSafariBook),1]);B.push(['🚙 Lên xe Jeep thám hiểm',go(openJeepTour)])}
+  if(n.role==='park_npc'){B.push(['🎟️ Mở Hộ Chiếu Công Viên',go(openParkBook),1]);B.push(['🎆 Bắn pháo hoa hội chợ',go(launchParkFirework)])}
+  if(n.role==='clown_npc'){B.push(['🎈 Nhận bóng bay trái tim',go(()=>{me.hold={e:'🎈',t:NOW+5000};burst(me,'🎈',6);npcSay(n,'Tặng hai bạn quả bóng bay hồng may mắn nè 🎈💗');sfx.pop()}),1])}
+  if(n.role==='resort_npc'){B.push(['🐚 Mở Sổ Kỷ Niệm Biển Đảo',go(openIslandBook),1]);B.push(['🍾 Viết Thư Bỏ Chai',go(openBottleMail)])}
   if(n.role==='skater_npc'){B.push(['⛸️ Lướt xoay vòng trên sân băng',go(skateNow),1]);B.push(['🧥 Xem đồ trượt băng Bắc Âu',go(()=>openShop('skateshop'))])}
   if(n.role==='petcafe_npc'){B.push(['🐾 Đút súp thưởng cho đàn Boss',go(playWithCafePets),1]);B.push(['🎁 Xem Blind Box Thú Cưng',go(()=>openShop('blindbox3'))])}
   if(n.role==='cupid_npc'){B.push(['💐 Nhận mưa hoa chúc phúc',go(()=>{for(let i=0;i<4;i++)setTimeout(()=>burst(me,rnd1(['🌸','🌹','💗','✨']),7),i*220);npcSay(n,'Chúc tình yêu của hai bạn luôn rực rỡ như pháo hoa đêm hội 💐💞');sfx.heart()}),1]);B.push(['💒 Tới Lễ Đường Hẹn Ước',go(openWeddingArch)])}
@@ -1735,7 +1879,7 @@ function npcMenu(n,sx,sy){const B=[];const talk=()=>{faceToward(n,me.x,me.y);npc
   if(n.role==='shopper'||n.role==='mshopper')B.push(['🤝 Khen đồ đẹp',go(()=>{me.emo={e:'👍',t:NOW+2000};send('emo',{e:'👍'});npcSay(n,'Ui cảm ơn nha, bạn cũng xinh quá 😆')})]);
   if(BUA_MENU[n.role])BUA_MENU[n.role](n,B,fn=>()=>{faceToward(me,n.x,n.y);faceToward(n,me.x,me.y);fn()})}// NPC bựa tự đi tới mình nên chạy ngay, không bắt đi tới (TTTM hay bị quầy chặn lối)
  else{if(n.stuck)B.push(['🔧 Gỡ kẹt',go(async()=>{n.stuck=0;n.busyT=0;n.emo={e:'🥰',t:NOW+2500};npcSay(n,'Cảm ơn sếp! Tui nhặt được 5.000đ dưới gầm giường 💰');await walletAdd(5000)}),1]);B.push(['🤲 Vuốt ve',go(()=>{burst(n,'💗',5);n.emo={e:n.role==='robot'?'😊':'😻',t:NOW+2500};npcSay(n,rnd1(NPCL[n.role]),2500);sfx.pop()}),1])}
- menu(sx,sy,n.name,{shopper:'Khách đi chợ',mshopper:'Khách mua sắm',staff:'Nhân viên siêu thị',advisor:'Tư vấn làm đẹp',dealer:'Tư vấn bán xe',stylist:'Tư vấn thời trang',waiter:'Nhân viên phục vụ',spa:'Chuyên viên chăm sóc da',mascot:'Linh vật phát quà may mắn',influencer:'Reviewer săn đồ hot',couple_npc:'Cặp đôi cùng đi dạo',florist_npc:'Tư vấn hoa & quà hẹn hò',bridal_npc:'Tư vấn váy cưới & đồ đôi',pastry_npc:'Bếp trưởng bánh ngọt Pháp',artist_npc:'Chuyên gia Blind Box & DIY',astro_npc:'Người gác đài ngắm sao',keeper_npc:'Chăm sóc đại dương',skater_npc:'Dạy trượt băng đôi',petcafe_npc:'Quản lý dàn Boss',cupid_npc:'Chúc phúc tình nhân',penguin:'Lạch bạch trên băng',seal:'Béo tròn thích vỗ bụng',otter:'Luôn nắm tay khi ngủ',ranger_npc:'Hướng dẫn viên Safari',giraffe:'Cổ dài thích ăn lá non',panda:'Lăn tròn đòi măng tre',redpanda:'Đuôi xù siêu đáng yêu',flamingo:'Đứng một chân ghép tim',capybara:'Bình tĩnh đội quýt vàng',kangaroo:'Nhảy cao thích cà rốt',fox:'Nhanh nhẹn thích lửa trại',cat:'Hay đi lang thang',robot:n.stuck?'Đang bị kẹt 😵':'Đang dọn nhà',bird:'Ghé chơi ban công'}[n.role]||BUA_ROLE[n.role]||'',B)}
+ menu(sx,sy,n.name,{shopper:'Khách đi chợ',mshopper:'Khách mua sắm',staff:'Nhân viên siêu thị',advisor:'Tư vấn làm đẹp',dealer:'Tư vấn bán xe',stylist:'Tư vấn thời trang',waiter:'Nhân viên phục vụ',spa:'Chuyên viên chăm sóc da',mascot:'Linh vật phát quà may mắn',influencer:'Reviewer săn đồ hot',couple_npc:'Cặp đôi cùng đi dạo',florist_npc:'Tư vấn hoa & quà hẹn hò',bridal_npc:'Tư vấn váy cưới & đồ đôi',pastry_npc:'Bếp trưởng bánh ngọt Pháp',artist_npc:'Chuyên gia Blind Box & DIY',astro_npc:'Người gác đài ngắm sao',keeper_npc:'Chăm sóc đại dương',skater_npc:'Dạy trượt băng đôi',petcafe_npc:'Quản lý dàn Boss',cupid_npc:'Chúc phúc tình nhân',penguin:'Lạch bạch trên băng',seal:'Béo tròn thích vỗ bụng',otter:'Luôn nắm tay khi ngủ',ranger_npc:'Hướng dẫn viên Safari',giraffe:'Cổ dài thích ăn lá non',panda:'Lăn tròn đòi măng tre',redpanda:'Đuôi xù siêu đáng yêu',flamingo:'Đứng một chân ghép tim',capybara:'Bình tĩnh đội quýt vàng',kangaroo:'Nhảy cao thích cà rốt',fox:'Nhanh nhẹn thích lửa trại',park_npc:'Hướng dẫn Công Viên',clown_npc:'Phát bóng bay vui tính',ghost:'Ma bông gòn siêu hiền',resort_npc:'Quản gia Resort Đảo',crab:'Chạy ngang trên bãi cát',seagull:'Lượn trên sóng biển',cat:'Hay đi lang thang',robot:n.stuck?'Đang bị kẹt 😵':'Đang dọn nhà',bird:'Ghé chơi ban công'}[n.role]||BUA_ROLE[n.role]||'',B)}
 
 /* ================= 🤖 Tự hoạt động: không chạm màn hình 10 giây → nhân vật tự đi xem đồ, dùng đồ, chơi với NPC ================= */
 let lastInput=performance.now(),autoNext=0;const AUTO_AFTER=10000;
@@ -1967,7 +2111,7 @@ function setCarPref(w){try{localStorage['car-'+ME]=w.slice(4,11);localStorage['c
 async function syncCarColor(){try{const cl=await loadS('closet',{})||{},cs=(cl[ME]||[]).map(wearOf).filter(w=>/^car:#[0-9a-f]{6}/i.test(w)),cp=carPref(),typeOf=w=>carTypeOf(w.slice(12));if(!cs.length){localStorage.removeItem('car-'+ME);localStorage.removeItem('cartype-'+ME)}else setCarPref(cs.find(w=>w.slice(4,11)===cp.c&&typeOf(w)===cp.t)||cs.find(w=>w.slice(4,11)===cp.c)||cs[cs.length-1])}catch(e){}}
 syncCarColor();
 window.addEventListener('pageshow',e=>{if(e.persisted){NAVING=false;const c=document.getElementById('carLoad');if(c)c.parentNode.removeChild(c)}});
-function nav(url){if(NAVING)return;NAVING=true;UM.pos={x:me.x,y:me.y};saveS(UK(ME),UM);const quick=(homeKind(location.href)!==null&&homeKind(url)!==null)||(aquaKind(location.href)!==null&&aquaKind(url)!==null)||(safariKind(location.href)!==null&&safariKind(url)!==null),ms=quick?0:loadMs();showCarLoading(ms);
+function nav(url){if(NAVING)return;NAVING=true;UM.pos={x:me.x,y:me.y};saveS(UK(ME),UM);const quick=(homeKind(location.href)!==null&&homeKind(url)!==null)||(aquaKind(location.href)!==null&&aquaKind(url)!==null)||(safariKind(location.href)!==null&&safariKind(url)!==null)||(parkKind(location.href)!==null&&parkKind(url)!==null)||(islandKind(location.href)!==null&&islandKind(url)!==null),ms=quick?0:loadMs();showCarLoading(ms);
  // đích là room.html: chuyển sớm khi xe mới chạy nửa đường, trang mới dựng lại xe và chỉ mở màn khi phòng sẵn sàng; trang khác thì xe chạy hết mới chuyển
  let early=false;if(ms&&new URL(url,location.href).pathname.endsWith('/room.html')){try{const cp=carPref();sessionStorage.setItem('carNav',JSON.stringify({t:Date.now(),ms,ty:cp.t,png:carPngUrl(cp.c,cp.t)}));early=true}catch(e){}}
  setTimeout(()=>location.href=url,early?Math.round(ms*.5):ms||(DEMO?0:150))}
@@ -2035,6 +2179,26 @@ function itemMenu(it,sx,sy){const c=CAT[it.t];const B=[];let sub='';
  case'kangaroodeck':sub='Đút cà rốt Chuột Túi & tìm kho báu thiên nhiên mỗi ngày';goUse('🥕 Đút cà rốt & săn kho báu rừng Úc',forageOutback,1);break;
  case'glamptent':sub='Lều Glamping Đôi có đèn dây ấm áp giữa đêm sao';B.push(['⛺ Chui vào lều nằm ngắm sao',()=>sitOn(it,'lie'),1]);goUse('🌠 Ngắm mưa sao băng & cầu nguyện',watchMeteor);break;
  case'campfire':sub='Đốt lửa trại bập bùng nướng Kẹo Dẻo Marshmallow đôi';goUse('🍡 Nướng Kẹo Dẻo Marshmallow đôi',openMarshmallow,1);goUse('🌠 Ngắm mưa sao băng đêm nay',watchMeteor);break;
+ case'coaster':sub='Tàu lượn 3 vòng cảm giác mạnh (+3 💗 khi đi đôi)';goUse('🎢 Lên Tàu Lượn Siêu Tốc Đôi',openCoaster,1);break;
+ case'cottoncart':sub='Kẹo bông mây hồng & bắp rang hội chợ (10k)';goUse('🍭 Mua Kẹo Bông Gòn ăn cùng nhau (10k)',buyCottonCandy,1);break;
+ case'parkboard':sub='Sưu tầm đủ 8 dấu mộc Công Viên nhận 150.000đ';goUse('🎟️ Mở Hộ Chiếu Công Viên (8 Trò)',openParkBook,1);break;
+ case'carousel':sub='Vòng Xoay Ngựa Gỗ phát nhạc hộp cổ tích';B.push(['🎠 Ngồi lên Ngựa Gỗ nghe nhạc hộp',()=>{sitOn(it,'sit');rideCarousel()},1]);break;
+ case'balloonarch':sub='Cổng bóng bay trái tim rực rỡ check-in đôi';goUse('📸 Chụp ảnh đôi dưới Cổng Bóng Bay',()=>{parkStamp('photo');kyAdd('🎈','Chụp ảnh đôi dưới Cổng Bóng Bay Công Viên');burst(me,'🎈',7);if(livePa()&&!lsGet('blarch-'+ME+'-'+ymd(),0)){lsSet('blarch-'+ME+'-'+ymd(),1);addLove(3)}toast('📸 Bức ảnh đôi dưới Cổng Bóng Bay siêu lung linh đã vào Kỷ niệm!')},1);break;
+ case'hauntedgate':sub='Nắm chặt tay người ấy đi qua 3 phòng bí ẩn (+5 💗)';goUse('👻 Nắm tay nhau vào Lâu Đài Ma Ám',openHauntedHouse,1);break;
+ case'pumpkincart':sub='Kẹo bí ngô ngọt lịm & đèn lồng ma cute';goUse('🍬 Lấy kẹo bí ngô ăn chung (miễn phí)',()=>{parkStamp('haunted');me.hold={e:'🍬',t:NOW+3500};burst(me,'🎃',5);sfxChew();toast('🎃 Kẹo bí ngô ngọt thơm quá, hết sợ ma liền!')},1);break;
+ case'dartbooth':sub='Bắn 3 phát phi tiêu vào bóng bay rinh Gấu Bông Khổng Lồ (15k)';goUse('🎯 Chơi Bắn Bóng Bay Hội Chợ (15k)',openCarnivalGame,1);break;
+ case'bumpercar':sub='Xe điện đụng mini chạy vòng quanh đụng nhau cười xỉu';goUse('🏎️ Lái Xe Điện Đụng cùng nhau',playBumper,1);break;
+ case'castlestage':sub='Bắn loạt Pháo Hoa Trái Tim rực sáng bầu trời (+5 💗)';goUse('🎆 Bắn Pháo Hoa Trái Tim Lâu Đài',launchParkFirework,1);break;
+ case'beachbed':sub='Nằm tắm nắng nghe sóng biển vỗ bờ';B.push(['🏖️ Nằm ghế đôi ngắm hoàng hôn',()=>{sitOn(it,'lie');islandStamp('sunset');toast('🏖️ Gió biển mát rượi, ngắm hoàng hôn bên nhau thật yên bình 🌅')},1]);break;
+ case'bottlebeach':sub='Viết thư bỏ chai thả trôi biển & nhặt vỏ sò mỗi ngày';goUse('🍾 Viết & Vớt Thư Bỏ Chai Thủy Tinh',openBottleMail,1);goUse('🐚 Nhặt Vỏ Sò May Mắn hôm nay',collectShell);break;
+ case'islandboard':sub='Hoàn thành đủ 8 trải nghiệm Biển Đảo nhận 150.000đ';goUse('🐚 Mở Sổ Kỷ Niệm Biển Đảo (8 Mốc)',openIslandBook,1);break;
+ case'waterbed':sub='Giường màn voan trắng trên mặt biển xanh ngọc';B.push(['🛏️ Nằm nghỉ nghe sóng vỗ',()=>{sitOn(it,'lie');islandStamp('villa');toast('🌊 Tiếng sóng vỗ nhẹ dưới sàn biệt thự nổi êm ru…')},1]);break;
+ case'overwaternet':sub='Lưới võng trong suốt lơ lửng ngay trên mặt nước';goUse('🌊 Nằm lưới võng chụp ảnh trên biển',()=>{islandStamp('villa');burst(me,'🌊',6);if(livePa()&&!lsGet('ownet-'+ME+'-'+ymd(),0)){lsSet('ownet-'+ME+'-'+ymd(),1);addLove(3)}kyAdd('🌊','Nằm lưới võng Biệt Thự Nổi trên biển xanh ngọc');toast('🌊 Check-in trên lưới võng giữa biển xanh đẹp như Maldives!')},1);break;
+ case'coconutbar':sub='Dừa tươi mát lạnh & cocktail hoàng hôn (15k)';goUse('🥥 Gọi Dừa Tươi mát lạnh (15k)',buyCoconut,1);break;
+ case'kayakdock':sub='Chèo thuyền Kayak đôi trong suốt qua 3 vịnh biển';goUse('🛶 Chèo Thuyền Kayak Đôi khám phá vịnh',openKayakTour,1);break;
+ case'surfboard':sub='Lướt ván đón sóng xanh ngọc cùng người ấy';goUse('🏄 Ra biển Lướt Ván Đón Sóng',rideWave,1);break;
+ case'seafoodbbq':sub='Tiệc BBQ Tôm Hùm · Hàu Nướng bên bờ cát (+5 💗)';goUse('🦞 Nướng & ăn Tiệc BBQ Hải Sản (25k)',cookSeafoodBBQ,1);break;
+ case'lanternpier':sub='Viết điều ước & thả Đèn Trời bay lên biển đêm (+5 💗)';goUse('🏮 Viết điều ước & Thả Đèn Trời Đôi',openSkyLantern,1);break;
  case'icerink':sub='Sân băng Bắc Âu · trượt chung +3 điểm yêu thương/ngày';goUse('⛸️ Lướt trượt băng trên sân',skateNow,1);goUse('⛄ Đắp người tuyết đôi',buildSnowmanDuo);break;
  case'petplayground':sub='Thiên đường mèo cún · tặng thêm điểm yêu cho bé ở nhà';goUse('🐾 Đút súp thưởng cho cả đàn (15k)',playWithCafePets,1);goUse('📸 Chụp ảnh ôm đàn Boss',()=>{kyAdd('🐾','Chơi cùng đàn mèo cún ở Pet Café T21');burst(me,'🐾',7);sfx.heart();toast('📸 Đã lưu ảnh ôm đàn mèo cún vào Kỷ niệm!')});break;
  case'ferriswheel':sub='Cabin đôi hoàng hôn · đi chung +5 điểm yêu thương/ngày';goUse('🎡 Lên cabin đôi ngắm thành phố đêm',openFerrisWheel,1);break;
@@ -2080,7 +2244,7 @@ function itemMenu(it,sx,sy){const c=CAT[it.t];const B=[];let sub='';
 function wallMenu(wi,sx,sy){const c=WCAT[wi.t];const B=[];let sub='';const front=wi.w==='A'?[wi.p,0]:[0,wi.p];const tiles=new Set();for(let i=0;i<c.s;i++){const t=wi.w==='A'?[wi.p+i,0]:[0,wi.p+i];if(!BM[t[0]][t[1]])tiles.add(t.join(','))}
  const go=fn=>()=>{if(!tiles.size){fn();return}goNear(tiles,null,()=>{me.face='b';me.flip=wi.w==='B';fn()})};
  if(wi.t==='window'){B.push([raining()?'☀️ Cho tạnh mưa':'🌧️ Cho trời mưa',go(()=>{const on=!raining();R.rain=on;WX_AUTO=false;lsSet('wx-auto',false);saveRoom();wxUpdate(false)}),1]);B.push([WX_AUTO?'✓ Thời tiết tự chạy':'🔄 Thời tiết tự chạy',go(()=>{WX_AUTO=true;lsSet('wx-auto',true);R.rain=false;saveRoom();wxUpdate(false)})]);B.push(['🎧 Nghe lofi ngắm trời',go(()=>openPhone('music'))])}
- else if(wi.t==='door'){if(IS_HOME){B.push(['🦁 Đi Sở Thú Safari & Cắm Trại Sao',go(()=>nav(roomUrl('safari'))),1]);B.push(['🐋 Đi Đại Thủy Cung 5 Khu',go(()=>nav(roomUrl('aqua')))]);B.push(['🛒 Đi siêu thị cùng nhau',go(()=>nav(roomUrl('market')))]);B.push(['🛍️ Đi TTTM 22 tầng',go(()=>nav(roomUrl('mall')))]);B.push(['🍽️ Đi ăn nhà hàng',go(()=>nav(roomUrl('resto')))]);B.push(['🛠️ Đi Phố Workshop',go(()=>nav(roomUrl('workshop')))]);B.push(['🏋️ Đi tập gym',go(()=>nav(roomUrl('gym')))])}else if(IS_SAFARI){B.push(['🐋 Qua Đại Thủy Cung 5 Khu',go(()=>nav(roomUrl('aqua'))),1]);B.push(['🏠 Về nhà',go(()=>nav(roomUrl('room')))])}else if(IS_AQUA){B.push(['🦁 Qua Sở Thú Safari & Cắm Trại Sao',go(()=>nav(roomUrl('safari'))),1]);B.push(['🛍️ Qua Quầy Quà Thủy Cung (TTTM T19)',go(()=>nav(roomUrl('mall19')))]);B.push(['🏠 Về nhà',go(()=>nav(roomUrl('room')))])}else{B.push(['🏠 Về nhà',go(()=>nav(roomUrl('room'))),1]);if(R.kind==='market')B.push(['🍳 Mang đồ về bếp',go(()=>nav(roomUrl('kitchen')))])}B.push(['🏠 Về trang Nhà',go(()=>nav('./'))])}
+ else if(wi.t==='door'){if(IS_HOME){B.push(['🎢 Đi Công Viên Giải Trí 5 Khu',go(()=>nav(roomUrl('park'))),1]);B.push(['🏝️ Đi Resort Đảo Biển 5 Khu',go(()=>nav(roomUrl('island')))]);B.push(['🦁 Đi Sở Thú Safari & Cắm Trại Sao',go(()=>nav(roomUrl('safari')))]);B.push(['🐋 Đi Đại Thủy Cung 5 Khu',go(()=>nav(roomUrl('aqua')))]);B.push(['🛒 Đi siêu thị cùng nhau',go(()=>nav(roomUrl('market')))]);B.push(['🛍️ Đi TTTM 22 tầng',go(()=>nav(roomUrl('mall')))]);B.push(['🍽️ Đi ăn nhà hàng',go(()=>nav(roomUrl('resto')))]);B.push(['🛠️ Đi Phố Workshop',go(()=>nav(roomUrl('workshop')))]);B.push(['🏋️ Đi tập gym',go(()=>nav(roomUrl('gym')))])}else if(IS_PARK){B.push(['🏝️ Bay ra Resort Đảo Biển',go(()=>nav(roomUrl('island'))),1]);B.push(['🏠 Về nhà',go(()=>nav(roomUrl('room')))])}else if(IS_ISLAND){B.push(['🎢 Qua Công Viên Giải Trí',go(()=>nav(roomUrl('park'))),1]);B.push(['🏠 Về nhà',go(()=>nav(roomUrl('room')))])}else if(IS_SAFARI){B.push(['🐋 Qua Đại Thủy Cung 5 Khu',go(()=>nav(roomUrl('aqua'))),1]);B.push(['🏠 Về nhà',go(()=>nav(roomUrl('room')))])}else if(IS_AQUA){B.push(['🦁 Qua Sở Thú Safari & Cắm Trại Sao',go(()=>nav(roomUrl('safari'))),1]);B.push(['🛍️ Qua Quầy Quà Thủy Cung (TTTM T19)',go(()=>nav(roomUrl('mall19')))]);B.push(['🏠 Về nhà',go(()=>nav(roomUrl('room')))])}else{B.push(['🏠 Về nhà',go(()=>nav(roomUrl('room'))),1]);if(R.kind==='market')B.push(['🍳 Mang đồ về bếp',go(()=>nav(roomUrl('kitchen')))])}B.push(['🏠 Về trang Nhà',go(()=>nav('./'))])}
  else if(wi.t==='mirror'){B.push(['👗 Ngắm & thay đồ',go(openAvatar),1])}
  else if(wi.t==='calendar'){const d=daysToMeet();sub=d==null?'Chưa hẹn ngày gặp, đặt ở trang Nhà nhé':d<=0?'Hôm nay gặp nhau!':`Còn ${d} ngày nữa là gặp nhau`;B.push(['📅 Mở Lịch chung',go(()=>nav('calendar.html')),1])}
  else if(wi.t==='frame'){const dt=daysTogether();sub=dt?`Ngày thứ ${dt} bên nhau ♡`:'♡';B.push(['🗂️ Mở Album chung',go(()=>nav('album.html')),1])}
@@ -2282,6 +2446,16 @@ if(KIND==='safaripanda')$('#hint').textContent='🐼 Khu 2: Rừng Tre Gấu Tr�
 if(KIND==='safariflamingo')$('#hint').textContent='🦩 Khu 3: Đảo Hồng Hạc & Capybara · xem đôi Hồng Hạc ghép tim, vuốt Capybara đội quýt & đạp Thuyền Thiên Nga Đôi';
 if(KIND==='safarikoala')$('#hint').textContent='🦘 Khu 4: Thung Lũng Úc · bế Koala ngủ khò, đút cà rốt Chuột Túi & săn kho báu rừng Úc mỗi ngày';
 if(KIND==='safaricamp')$('#hint').textContent='⛺ Khu 5: Cắm Trại Đêm Sao Glamping · nướng Kẹo Dẻo Marshmallow bên lửa trại, chui vào lều đôi & ngắm Mưa Sao Băng';
+if(KIND==='park')$('#hint').textContent='🎢 Công Viên Giải Trí · Khu 1: Tàu Lượn Siêu Tốc Đôi · leo tàu hú hét 3 vòng, mua Kẹo Bông Gòn & gom 8 dấu mộc Hộ Chiếu';
+if(KIND==='parkcarousel')$('#hint').textContent='🎠 Khu 2: Vòng Xoay Ngựa Gỗ · ngồi lên Ngựa Gỗ nghe nhạc hộp cổ tích & chụp ảnh dưới Cổng Bóng Bay Trái Tim';
+if(KIND==='parkhaunted')$('#hint').textContent='👻 Khu 3: Lâu Đài Ma Ám · nắm chặt tay người ấy đi qua 3 phòng bí ẩn & vuốt ve Bé Ma Bông Gòn dễ thương';
+if(KIND==='parkbooth')$('#hint').textContent='🎯 Khu 4: Gian Hàng Hội Chợ · bắn bóng bay rinh Gấu Bông Khổng Lồ & lái Xe Điện Đụng cười xỉu';
+if(KIND==='parkfirework')$('#hint').textContent='🎆 Khu 5: Quảng Trường Pháo Hoa · bấm Sân Khấu Lâu Đài để bắn loạt Pháo Hoa Trái Tim rực trời đêm';
+if(KIND==='island')$('#hint').textContent='🏖️ Resort Đảo Tư Nhân · Khu 1: Bãi Biển Hoàng Hôn · nằm ghế đôi, nhặt Vỏ Sò may mắn & viết Thư Bỏ Chai thả biển';
+if(KIND==='islandvilla')$('#hint').textContent='🏡 Khu 2: Biệt Thự Nổi Trên Biển · nằm Giường Voan Trắng, check-in Lưới Võng Mặt Biển & uống Dừa Tươi';
+if(KIND==='islandkayak')$('#hint').textContent='🛶 Khu 3: Vịnh Kayak & Lướt Ván · chèo Kayak đôi trong suốt qua 3 vịnh ngọc & lướt sóng đón gió biển';
+if(KIND==='islandbbq')$('#hint').textContent='🦞 Khu 4: Tiệc BBQ Hải Sản Bờ Cát · nướng Tôm Hùm · Hàu Mỡ Hành thơm lừng & cụng ly dừa tươi dưới hoàng hôn';
+if(KIND==='islandlantern')$('#hint').textContent='🏮 Khu 5: Đêm Thả Đèn Trời Trên Biển · viết điều ước lên Đèn Trời thả bay lên trời đêm & nướng kẹo dẻo bên bờ cát';
 if(KIND==='kitchen')$('#hint').textContent='Chạm bếp để nấu · tủ lạnh có đồ mua ở siêu thị · nấu xong ra bàn ngồi ăn cùng nhau nhé';
 function ptSave(){saveS('pantry',PT,500);if(!PRE_WAIT.has('pantry'))send('pt',{PT});window.DISHES=PT.dishes;drawCook()}
 async function stockPantry(cart){try{const pt=Object.assign({items:{},dishes:[]},await loadS('pantry',{}));pt.items=pt.items||{};for(const i of cart){const o=pt.items[i.n]||{e:i.e,q:0,tag:i.tag||''};o.q+=i.q;pt.items[i.n]=o}await saveS('pantry',pt);PT=pt;toast('Đồ đã cất vào tủ lạnh trong Bếp 🍳','Vào bếp',()=>nav('room.html?r=kitchen'+(DEMO?'&demo':'')))}catch(e){console.warn(e)}}
@@ -3036,7 +3210,7 @@ function updateAudio(){if(!AC)return;if(soundOn&&R.music)startMusic();else stopM
 function sweep(f0,f1,dur,type='sine',vol=.05,when=0,cut=0){if(!soundOn||!AC)return;const t=AC.currentTime+when,o=AC.createOscillator(),gn=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(vol,t+Math.min(.03,dur/4));gn.gain.exponentialRampToValueAtTime(.0008,t+dur);
  if(cut){const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=cut;o.connect(lp);lp.connect(gn)}else o.connect(gn);gn.connect(master);o.start(t);o.stop(t+dur+.05)}
 // giọng "líu lo" kiểu game: mỗi âm tiết một tiếng bíp ngắn theo cao độ riêng của từng người
-const VOICE={teacher:640,coach:320,gymrat:420,mstaff:560,mascot:740,influencer:650,couple_npc:580,florist_npc:680,bridal_npc:660,pastry_npc:460,artist_npc:540,astro_npc:410,keeper_npc:450,ranger_npc:430,skater_npc:590,petcafe_npc:670,cupid_npc:720,me:440,pa:600,shopper:520,mshopper:620,staff:380,advisor:700,stylist:560,tech:480,waiter:340,spa:660};
+const VOICE={teacher:640,coach:320,gymrat:420,mstaff:560,mascot:740,influencer:650,couple_npc:580,florist_npc:680,bridal_npc:660,pastry_npc:460,artist_npc:540,astro_npc:410,keeper_npc:450,ranger_npc:430,park_npc:690,clown_npc:760,resort_npc:510,skater_npc:590,petcafe_npc:670,cupid_npc:720,me:440,pa:600,shopper:520,mshopper:620,staff:380,advisor:700,stylist:560,tech:480,waiter:340,spa:660};
 function voice(text,base,type='triangle'){if(!soundOn||!AC||document.hidden)return;const n=Math.min(14,Math.max(2,Math.round(String(text).replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(/\s+/).length*1.3)));
  for(let i=0;i<n;i++){const f=base*(.82+Math.random()*.45)*(i===n-1&&/[?]/.test(text)?1.25:1);tone(f,.055,type,.022,i*.07)}}
 const meow=()=>{sweep(520,900,.18,'sawtooth',.03,0,1600);sweep(900,480,.3,'sawtooth',.03,.17,1600)};
@@ -3115,7 +3289,7 @@ $('#selSw').onclick=e=>{const b=e.target.closest('button');if(!b||!sel)return;se
 $('#wL').onclick=()=>{const wi=sel?.ref;if(wi&&wallFits(wi,wi.w,wi.p+(wi.w==='A'?-1:1)))wi.p+=wi.w==='A'?-1:1;saveRoom()};
 $('#wR').onclick=()=>{const wi=sel?.ref;if(wi&&wallFits(wi,wi.w,wi.p+(wi.w==='A'?1:-1)))wi.p+=wi.w==='A'?1:-1;saveRoom()};
 $('#wSide').onclick=()=>{const wi=sel?.ref;if(!wi)return;const w=wi.w==='A'?'B':'A';for(let p=0;p<N;p++)if(wallFits(wi,w,p)){wi.w=w;wi.p=p;saveRoom();return}toast('Bức tường bên kia hết chỗ rồi')};
-const DECOR_HIDE=new Set(['wstation','gamezone','cinema','clawmachine','photostudio','wishfountain','aquatunnel','icerink','petplayground','ferriswheel','weddingarch','glassfloor','feeddeck','aquaboard','jellypillar','penguinpool','touchpool','minisub','dolphinpool','jeepcar','giraffedeck','safariboard','bamboogrove','redpandatree','flamingolake','swanboat','koalatree','kangaroodeck','glamptent','campfire','checkout','cartrack','lift','consult','fitting','sample','promo','host','waiter','rtable','bar']);
+const DECOR_HIDE=new Set(['wstation','gamezone','cinema','clawmachine','photostudio','wishfountain','aquatunnel','icerink','petplayground','ferriswheel','weddingarch','glassfloor','feeddeck','aquaboard','jellypillar','penguinpool','touchpool','minisub','dolphinpool','jeepcar','giraffedeck','safariboard','bamboogrove','redpandatree','flamingolake','swanboat','koalatree','kangaroodeck','glamptent','campfire','coaster','cottoncart','parkboard','carousel','balloonarch','hauntedgate','pumpkincart','dartbooth','bumpercar','castlestage','beachbed','bottlebeach','islandboard','waterbed','overwaternet','coconutbar','kayakdock','surfboard','seafoodbbq','lanternpier','checkout','cartrack','lift','consult','fitting','sample','promo','host','waiter','rtable','bar']);
 $('#dItems').innerHTML=Object.entries(CAT).filter(([k])=>!DECOR_HIDE.has(k)&&!(MD&&MD.COUNTERS[k])).map(([k,v])=>`<button data-k="${k}">${v.e}<small>${v.n}</small></button>`).join('');
 $('#dWall').innerHTML=Object.entries(WCAT).filter(([k,v])=>!v.fixed&&k!=='license'&&k!=='medal').map(([k,v])=>`<button data-k="${k}">${v.e}<small>${v.n}</small></button>`).join('');
 $('#dItems').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.k;const it={id:nid(),t,x:0,y:0,r:0,c:CAT[t].c};const order=[];for(let x=0;x<N;x++)for(let y=0;y<N;y++)order.push([x,y]);order.sort((a,b2)=>Math.hypot(a[0]-3.5,a[1]-3.5)-Math.hypot(b2[0]-3.5,b2[1]-3.5));
@@ -3276,10 +3450,10 @@ async function calcLove(){if(DEMO){LOVEB=Object.assign({pts:0},await loadS('love
  const[a,b,c2,d,e,f,g2]=await Promise.all([cnt('letters'),cnt('daily_answers'),cnt('album'),cnt('vgifts'),cnt('notes'),cnt('voices'),cnt('bucket',q=>q.eq('done',true))]);LOVE=a+Math.floor(b/2)+c2+d+e+f+g2*3+Math.floor(((R.plant&&R.plant.w)||0)/2)}catch(x){}LOVEB=Object.assign({pts:0},await loadS('love-bonus',{}));LOVE+=LOVEB.pts||0;renderRoomTabs();renderLove()}
 function renderRoomTabs(){const el=$('#roomTabs');if(!el)return;
  // 4 phòng trên một hàng (vuốt ngang nếu chật); trong siêu thị thêm một hàng tầng gọn T1·T2·T3
- const D=[['room','🏠','Nhà',IS_HOME],['aqua','🐋','Thủy cung',IS_AQUA],['safari','🦁','Safari',IS_SAFARI],['market','🛒','Siêu thị',KIND.startsWith('market')],['mall','🛍️','TTTM',IS_MALL],['resto','🍽️','Nhà hàng',IS_RT],['workshop','🛠️','Workshop',KIND==='workshop'],['gym','🏋️','Gym',KIND==='gym']];
+ const D=[['room','🏠','Nhà',IS_HOME],['aqua','🐋','Thủy cung',IS_AQUA],['safari','🦁','Safari',IS_SAFARI],['park','🎢','Công viên',IS_PARK],['island','🏝️','Đảo biển',IS_ISLAND],['market','🛒','Siêu thị',KIND.startsWith('market')],['mall','🛍️','TTTM',IS_MALL],['resto','🍽️','Nhà hàng',IS_RT],['workshop','🛠️','Workshop',KIND==='workshop'],['gym','🏋️','Gym',KIND==='gym']];
  const dk=$('#dock');if(dk)dk.innerHTML=D.map(([r,e,n,on],i)=>`<button data-r="${r}" class="${on?'on':''} ${i===0?'home':''}"><i>${e}</i><span>${n}</span></button>`).join('');
- el.innerHTML=`${IS_MK?`<div class="ftabs ${myFloors().length>3?'many':''}">${myFloors().length>3?'':'<span>🛗</span>'}${myFloors().map(([k,f])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${f.n}"><b>${f.s}</b> ${({market:'Tươi sống',market2:'Đồ khô · uống',market3:'Đặc sản',mall:'Cao cấp',mall2:'Bình dân',mall3:'Thời trang',mall4:'Hàn Nhật',mall5:'Âu Mỹ',mall6:'Công nghệ',mall7:'Showroom xe',mall8:'Sách · đồ chơi',mall9:'Nội thất',mall10:'Ẩm thực',mall11:'Thể thao · trang sức',mall12:'Nội thất · decor',mall13:'Công nghệ 2026',mall14:'Hoa · gấu bông',mall15:'Váy cưới · đồ đôi',mall16:'Bánh ngọt · trà',mall17:'Sáng tạo · blind box',mall18:'Sky Lounge',mall19:'Thuỷ cung',mall20:'Trượt băng',mall21:'Pet Café',mall22:'Đu quay · Lễ đường'})[k]}</button>`).join('')}</div>`:IS_AQUA?`<div class="ftabs many">${AQUA_ROOMS.map(([k,e,n])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${n}">${e} ${n}</button>`).join('')}</div>`:IS_SAFARI?`<div class="ftabs many">${SAFARI_ROOMS.map(([k,e,n])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${n}">${e} ${n}</button>`).join('')}</div>`:IS_HOME?`<div class="ftabs many">${HOME_ROOMS.map(([k,e,n])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${n}">${houseHas(k)?e:'🔒'} ${n}</button>`).join('')}</div>`:''}`}
-document.addEventListener('click',e=>{const b=e.target.closest('#roomTabs button,#dock button');if(!b)return;const r=b.dataset.r;if(r===KIND||(r==='room'&&IS_HOME&&b.closest('#dock'))||(r==='aqua'&&IS_AQUA&&b.closest('#dock'))||(r==='safari'&&IS_SAFARI&&b.closest('#dock'))||(r==='market'&&KIND.startsWith('market'))||(r==='mall'&&IS_MALL)||(r==='resto'&&IS_RT))return;if(!houseHas(r)){houseBuy(r);return}if(r==='balcony'&&LOVE<UNLOCK){toast(`Cần ${UNLOCK} điểm yêu thương để mở ban công. Gửi thư, ảnh, trả lời câu hỏi mỗi ngày… để tích điểm nhé`);return}nav((r==='room'?'room.html':'room.html?r='+r)+(DEMO?(r==='room'?'?':'&')+'demo':''))});
+ el.innerHTML=`${IS_MK?`<div class="ftabs ${myFloors().length>3?'many':''}">${myFloors().length>3?'':'<span>🛗</span>'}${myFloors().map(([k,f])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${f.n}"><b>${f.s}</b> ${({market:'Tươi sống',market2:'Đồ khô · uống',market3:'Đặc sản',mall:'Cao cấp',mall2:'Bình dân',mall3:'Thời trang',mall4:'Hàn Nhật',mall5:'Âu Mỹ',mall6:'Công nghệ',mall7:'Showroom xe',mall8:'Sách · đồ chơi',mall9:'Nội thất',mall10:'Ẩm thực',mall11:'Thể thao · trang sức',mall12:'Nội thất · decor',mall13:'Công nghệ 2026',mall14:'Hoa · gấu bông',mall15:'Váy cưới · đồ đôi',mall16:'Bánh ngọt · trà',mall17:'Sáng tạo · blind box',mall18:'Sky Lounge',mall19:'Thuỷ cung',mall20:'Trượt băng',mall21:'Pet Café',mall22:'Đu quay · Lễ đường'})[k]}</button>`).join('')}</div>`:IS_AQUA?`<div class="ftabs many">${AQUA_ROOMS.map(([k,e,n])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${n}">${e} ${n}</button>`).join('')}</div>`:IS_SAFARI?`<div class="ftabs many">${SAFARI_ROOMS.map(([k,e,n])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${n}">${e} ${n}</button>`).join('')}</div>`:IS_PARK?`<div class="ftabs many">${PARK_ROOMS.map(([k,e,n])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${n}">${e} ${n}</button>`).join('')}</div>`:IS_ISLAND?`<div class="ftabs many">${ISLAND_ROOMS.map(([k,e,n])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${n}">${e} ${n}</button>`).join('')}</div>`:IS_HOME?`<div class="ftabs many">${HOME_ROOMS.map(([k,e,n])=>`<button class="${KIND===k?'on':''}" data-r="${k}" title="${n}">${houseHas(k)?e:'🔒'} ${n}</button>`).join('')}</div>`:''}`}
+document.addEventListener('click',e=>{const b=e.target.closest('#roomTabs button,#dock button');if(!b)return;const r=b.dataset.r;if(r===KIND||(r==='room'&&IS_HOME&&b.closest('#dock'))||(r==='aqua'&&IS_AQUA&&b.closest('#dock'))||(r==='safari'&&IS_SAFARI&&b.closest('#dock'))||(r==='park'&&IS_PARK&&b.closest('#dock'))||(r==='island'&&IS_ISLAND&&b.closest('#dock'))||(r==='market'&&KIND.startsWith('market'))||(r==='mall'&&IS_MALL)||(r==='resto'&&IS_RT))return;if(!houseHas(r)){houseBuy(r);return}if(r==='balcony'&&LOVE<UNLOCK){toast(`Cần ${UNLOCK} điểm yêu thương để mở ban công. Gửi thư, ảnh, trả lời câu hỏi mỗi ngày… để tích điểm nhé`);return}nav((r==='room'?'room.html':'room.html?r='+r)+(DEMO?(r==='room'?'?':'&')+'demo':''))});
 calcLove();
 /* ================= first run ================= */
 if(!UM.av){setTimeout(openAvatar,500)}else afterSetup();
@@ -4496,6 +4670,202 @@ document.addEventListener('click',e=>{
  const mb=e.target.closest('#mshBox [data-msh]');if(mb){ac();if(mb.dataset.msh==='stop')stopMarshmallow();else openMarshmallow()}
 });
 if(DEMO){console.assert(SAFARI_ROOMS.length===5&&SAFARI_SPECIES.length===15,'safari 5 zones & 15 species');window.__safari={openSafariBook,openJeepTour,drawJeepScene,feedGiraffe,feedPanda,watchFlamingoHeart,forageOutback,openMarshmallow,stopMarshmallow,watchMeteor,safariSeenSet}}
+
+/* ================= 🎢 CÔNG VIÊN GIẢI TRÍ THEME PARK (5 KHU) & 🏝️ RESORT ĐẢO TƯ NHÂN (5 KHU) ================= */
+const PARK_STAMPS=[
+ ['coaster','🎢','Tàu Lượn Siêu Tốc','Lao dốc 3 vòng hú hét cùng nhau'],
+ ['cotton','🍭','Kẹo Bông Gòn Mây Hồng','Ăn chung chiếc kẹo bông ngọt lịm'],
+ ['carousel','🎠','Vòng Xoay Ngựa Gỗ','Nghe bản nhạc hộp cổ tích quay tròn'],
+ ['photo','🎈','Cổng Bóng Bay Trái Tim','Chụp ảnh đôi lưu Kỷ niệm lễ hội'],
+ ['haunted','👻','Lâu Đài Ma Ám','Nắm chặt tay nhau vượt qua 3 phòng bí ẩn'],
+ ['dart','🎯','Bắn Bóng Bay Hội Chợ','Trổ tài phi tiêu rinh Gấu Bông Khổng Lồ'],
+ ['bumper','🏎️','Xe Điện Đụng Đôi','Đụng nhau cười xỉu trên sân hội chợ'],
+ ['firework','🎆','Pháo Hoa Lâu Đài','Ngắm loạt pháo hoa trái tim rực trời đêm'],
+];
+function parkSet(){return new Set(lsGet('park-stamps-'+ME,[]))}
+function parkStamp(id){const S=parkSet();if(!S.has(id)){S.add(id);lsSet('park-stamps-'+ME,[...S])}return S}
+function openParkBook(){
+ const S=parkSet(),done=S.size===PARK_STAMPS.length,claimed=lsGet('park-claim-'+ME,0);
+ $('#infoT').textContent=`🎟️ Hộ Chiếu Công Viên (${S.size}/${PARK_STAMPS.length})`;
+ $('#infoB').innerHTML=`<div id="pkBookBox"><p class="note" style="text-align:center">Chơi đủ 8 trò ở 5 khu Công Viên Giải Trí để đóng đủ dấu mộc · thưởng ngay <b>150.000đ</b>!</p>${done&&!claimed?'<button class="btn primary block" id="btnPkClaim" style="margin:8px 0">🏆 Nhận thưởng Quán Quân Hội Chợ +150.000đ</button>':done?'<p style="text-align:center;color:#2e7d32;font-weight:700">🏆 Đã đóng trọn bộ 8/8 dấu mộc Công Viên!</p>':''}<div style="max-height:240px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">${PARK_STAMPS.map(([id,e,n,d])=>{const ok=S.has(id);return`<div style="padding:7px 8px;border-radius:10px;background:${ok?'#fce4ec':'#f5f5f5'};opacity:${ok?1:.6};font-size:12px"><div style="font-size:20px">${ok?e:'❔'} <b>${esc(n)}</b></div><small style="opacity:.8">${esc(d)}</small></div>`}).join('')}</div></div>`;
+ $('#mInfo').classList.add('on');
+ const cb=$('#btnPkClaim');if(cb)cb.onclick=async()=>{lsSet('park-claim-'+ME,1);await walletAdd(150000);sfxChaching();burst(me,'🏆',10);kyAdd('🎢','Hoàn thành Hộ Chiếu 8 trò Công Viên Giải Trí');toast('🏆 Đủ 8 dấu mộc Công Viên! +150.000đ vào ví chung');openParkBook()};
+}
+function openCoaster(){
+ parkStamp('coaster');
+ $('#infoT').textContent='🎢 Tàu Lượn Siêu Tốc Đôi';
+ $('#infoB').innerHTML=`<div id="cstBox" style="text-align:center"><canvas id="cstCv" width="320" height="150" style="width:100%;border-radius:12px;background:#1a1b4b"></canvas><p class="note" id="cstMsg" style="margin:8px 0">Chọn đoạn đường ray muốn lao dốc cùng người ấy! 🎢</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><button class="btn primary" data-cst="0">⛰️ Đỉnh Trời</button><button class="btn primary" data-cst="1">🌀 Vòng 360°</button><button class="btn primary" data-cst="2">😱 Hú Hét Đôi</button></div></div>`;
+ $('#mInfo').classList.add('on');drawCoasterScene(0);
+}
+function drawCoasterScene(st){
+ const c=$('#cstCv');if(!c)return;const x=c.getContext('2d'),gr=x.createLinearGradient(0,0,0,150);
+ gr.addColorStop(0,st===2?'#311b92':'#ff758f');gr.addColorStop(1,st===2?'#ff4081':'#ffd166');
+ x.fillStyle=gr;x.fillRect(0,0,320,150);
+ x.strokeStyle='#fff';x.lineWidth=4;x.beginPath();for(let i=0;i<=320;i+=8){const y=95-Math.sin(i/38+st)*36;i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke();
+ x.font='34px sans-serif';x.textAlign='center';x.fillText('🎢',st===0?110:st===1?175:235,st===0?56:st===1?62:76);
+ if(st===2){burst(me,'😱',6);[523,659,784,1047,1319].forEach((f,i)=>tone(f,.1,'sawtooth',.03,i*.07));if(livePa()&&!lsGet('cst-'+ME+'-'+ymd(),0)){lsSet('cst-'+ME+'-'+ymd(),1);addLove(3)}}
+ const m=$('#cstMsg');if(m)m.innerHTML=st===0?'⛰️ <b>Leo Đỉnh Trời:</b> Cạch cạch cạch… chuẩn bị lao dốc rồi nha!':st===1?'🌀 <b>Vòng Lộn 360°:</b> Gió thổi bay tóc, tim đập thình thịch!':'😱 <b>LAO DỐC HÚ HÉT ĐÔI:</b> “ÁÁÁÁÁ!! VUI QUÁ TRỜI ƠIII!” (+3 💗 khi đi chung)';
+}
+async function buyCottonCandy(){
+ const bal=await walletBal();if(bal<10000){toast('Cần 10.000đ mua Kẹo Bông Gòn Mây Hồng 🍭');return}
+ await walletAdd(-10000);parkStamp('cotton');me.hold={e:'🍭',t:NOW+5000};burst(me,'🍭',6);send('eat',{e:'🍭',drink:false});sfxChew();
+ toast('🍭 Kẹo Bông Gòn Mây Hồng tan trong miệng, ngọt lịm như buổi hẹn hò!');
+}
+function rideCarousel(){
+ parkStamp('carousel');
+ [523,659,784,1047,784,659,587,659].forEach((f,i)=>tone(f,.26,'triangle',.045,i*.22));
+ burst(me,'🎠',6);burst(me,'🎶',4);
+ if(livePa()&&!lsGet('car-'+ME+'-'+ymd(),0)){lsSet('car-'+ME+'-'+ymd(),1);addLove(3)}
+ toast('🎠 Vòng Xoay Ngựa Gỗ quay chậm theo tiếng nhạc hộp cổ tích thật êm dịu 🎶');
+}
+function openHauntedHouse(){
+ parkStamp('haunted');
+ $('#infoT').textContent='👻 Lâu Đài Ma Ám Cổ Tích';
+ $('#infoB').innerHTML=`<div id="hntBox" style="text-align:center"><div style="font-size:52px;margin:6px 0" id="hntIco">🕯️👻🏰</div><p id="hntMsg" style="font-size:14px">Bước vào Hành Lang Nến Bay… có tiếng cười khẽ phía sau kìa!</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><button class="btn primary" data-hnt="hold">🤝 Nắm chặt tay đi tiếp</button><button class="btn" data-hnt="candy">🎃 Chia kẹo cho Bé Ma</button></div></div>`;
+ $('#mInfo').classList.add('on');
+}
+let CG_TM=0,CG_X=10,CG_D=1,CG_HITS=0,CG_LEFT=3;
+async function openCarnivalGame(){
+ const bal=await walletBal();if(bal<15000){toast('Cần 15.000đ cho 3 phi tiêu bắn bóng bay 🎯');return}
+ await walletAdd(-15000);parkStamp('dart');clearInterval(CG_TM);CG_X=10;CG_D=1;CG_HITS=0;CG_LEFT=3;
+ $('#infoT').textContent='🎯 Gian Hàng Bắn Bóng Bay Hội Chợ';
+ $('#infoB').innerHTML=`<div id="cgBox" style="text-align:center"><p class="note">Bấm <b>🎯 Ném Phi Tiêu!</b> khi tâm ngắm vào giữa <b>🎈 (38%–64%)</b> · trúng 2/3 nhận quà lớn!</p><div style="position:relative;height:44px;border-radius:12px;background:#fff3e0;margin:10px 0;overflow:hidden"><div style="position:absolute;left:38%;width:26%;top:0;bottom:0;background:rgba(255,82,82,.22);display:grid;place-items:center;font-size:24px">🎈</div><div id="cgCur" style="position:absolute;left:10%;top:6px;font-size:24px">🎯</div></div><button class="btn primary block" data-cg="throw">🎯 Ném Phi Tiêu! (còn 3 phát)</button><p class="note" id="cgMsg" style="margin-top:8px">Trúng: 0/3</p></div>`;
+ $('#mInfo').classList.add('on');
+ CG_TM=setInterval(()=>{if(!$('#cgCur')||!$('#mInfo').classList.contains('on')){clearInterval(CG_TM);return}CG_X+=CG_D*4.2;if(CG_X>=90){CG_X=90;CG_D=-1}else if(CG_X<=4){CG_X=4;CG_D=1}$('#cgCur').style.left=CG_X+'%'},45);
+}
+async function throwDart(){
+ if(CG_LEFT<=0)return;
+ CG_LEFT--;const hit=CG_X>=34&&CG_X<=66;
+ if(hit){CG_HITS++;noise(.08,.35,1800,'bandpass');burst(me,'🎈',4)}else tone(240,.12,'sawtooth',.03);
+ const msg=$('#cgMsg'),btn=document.querySelector('#cgBox [data-cg]');
+ if(CG_LEFT>0){if(msg)msg.textContent=`${hit?'💥 BỤP! Trúng bóng!':'😅 Hụt xíu!'} · Trúng: ${CG_HITS}/3`;if(btn)btn.textContent=`🎯 Ném Phi Tiêu! (còn ${CG_LEFT} phát)`;return}
+ clearInterval(CG_TM);
+ if(CG_HITS>=2){
+  await closetAdd({n:'Gấu Bông Khổng Lồ Hội Chợ',e:'🧸',w:'home:teddy:#ff8fab'});await walletAdd(40000);sfxChaching();
+  if(msg)msg.innerHTML=`🎉 <b>TRÚNG ${CG_HITS}/3!</b> Rinh ngay <b>🧸 Gấu Bông Khổng Lồ Hội Chợ</b> (đã vào 🎒) + thưởng 40.000đ!`;
+  toast('🧸 Trúng Gấu Bông Khổng Lồ Hội Chợ! Đã cất vào 🎒');
+ }else{if(msg)msg.innerHTML=`Trúng ${CG_HITS}/3 · nhận 1 viên kẹo an ủi 🍬 · thử lại lượt nữa nha!`}
+ if(btn){btn.dataset.cg='again';btn.textContent='🎯 Chơi thêm lượt nữa (15k)'}
+}
+function playBumper(){
+ parkStamp('bumper');noise(.15,.22,600,'bandpass');[523,659,784].forEach((f,i)=>tone(f,.1,'square',.03,i*.09));
+ burst(me,'🏎️',6);send('emo',{e:'🏎️',burst:'💥'});
+ if(livePa()&&!lsGet('bmp-'+ME+'-'+ymd(),0)){lsSet('bmp-'+ME+'-'+ymd(),1);addLove(3)}
+ toast('🏎️ RẦM!! Hai chiếc xe điện đụng nhau xoay mòng mòng, cười xỉu luôn 😆');
+}
+function launchParkFirework(){
+ parkStamp('firework');
+ for(let k=0;k<5;k++)setTimeout(()=>{const x=W*(.2+Math.random()*.6),y=H*(.1+Math.random()*.25),c=rnd1(['#ff5252','#ffd740','#69f0ae','#40c4ff','#ff80ab','#ffffff']);for(let i=0;i<36;i++){const a=i/36*Math.PI*2,v=48+Math.random()*46;FW.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c,age:0})}tone(130+Math.random()*70,.35,'sawtooth',.03);noise(.25,.1,800,'lowpass')},k*520);
+ send('fw');burst(me,'🎆',6);
+ if(livePa()&&!lsGet('pfw-'+ME+'-'+ymd(),0)){lsSet('pfw-'+ME+'-'+ymd(),1);addLove(5);kyAdd('🎆','Ngắm Pháo Hoa Trái Tim ở Quảng Trường Công Viên')}
+ toast('🎆 Pháo Hoa Trái Tim rực rỡ khắp bầu trời Quảng Trường Lâu Đài!');
+}
+
+/* --- 🏝️ Resort Đảo Tư Nhân & Bãi Biển Hoàng Hôn --- */
+const ISLAND_STAMPS=[
+ ['sunset','🏖️','Hoàng Hôn Bãi Biển','Nằm ghế đôi nghe sóng vỗ hoàng hôn'],
+ ['bottle','🍾','Thư Bỏ Chai Thủy Tinh','Viết thư bỏ chai thả trôi biển cho người ấy'],
+ ['shell','🐚','Nhặt Vỏ Sò May Mắn','Tìm vỏ sò & san hô quý dọc bờ cát'],
+ ['villa','🏡','Biệt Thự Nổi Maldives','Check-in Lưới Võng giữa biển xanh ngọc'],
+ ['coconut','🥥','Dừa Tươi Nhiệt Đới','Uống nước dừa tươi mát lạnh bên bờ biển'],
+ ['kayak','🛶','Chèo Kayak Đôi','Chèo thuyền trong suốt qua 3 vịnh đẹp'],
+ ['surf','🏄','Lướt Ván Đón Sóng','Cưỡi sóng xanh ngọc cùng người ấy'],
+ ['bbq','🦞','BBQ Hải Sản & Đèn Trời','Ăn tiệc hải sản & thả Đèn Trời đêm biển'],
+];
+function islandSet(){return new Set(lsGet('island-stamps-'+ME,[]))}
+function islandStamp(id){const S=islandSet();if(!S.has(id)){S.add(id);lsSet('island-stamps-'+ME,[...S])}return S}
+function openIslandBook(){
+ const S=islandSet(),done=S.size===ISLAND_STAMPS.length,claimed=lsGet('island-claim-'+ME,0);
+ $('#infoT').textContent=`🐚 Sổ Kỷ Niệm Biển Đảo (${S.size}/${ISLAND_STAMPS.length})`;
+ $('#infoB').innerHTML=`<div id="isBookBox"><p class="note" style="text-align:center">Trải nghiệm đủ 8 hoạt động ở 5 khu Resort Đảo Biển · nhận thưởng <b>150.000đ</b>!</p>${done&&!claimed?'<button class="btn primary block" id="btnIsClaim" style="margin:8px 0">🏆 Nhận thưởng Kỷ Niệm Biển Đảo +150.000đ</button>':done?'<p style="text-align:center;color:#2e7d32;font-weight:700">🏆 Đã hoàn thành trọn bộ 8/8 Kỷ Niệm Biển Đảo!</p>':''}<div style="max-height:240px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">${ISLAND_STAMPS.map(([id,e,n,d])=>{const ok=S.has(id);return`<div style="padding:7px 8px;border-radius:10px;background:${ok?'#e0f7fa':'#f5f5f5'};opacity:${ok?1:.6};font-size:12px"><div style="font-size:20px">${ok?e:'❔'} <b>${esc(n)}</b></div><small style="opacity:.8">${esc(d)}</small></div>`}).join('')}</div></div>`;
+ $('#mInfo').classList.add('on');
+ const cb=$('#btnIsClaim');if(cb)cb.onclick=async()=>{lsSet('island-claim-'+ME,1);await walletAdd(150000);sfxChaching();burst(me,'🏆',10);kyAdd('🏝️','Hoàn thành 8 trải nghiệm Resort Đảo Tư Nhân');toast('🏆 Đủ 8 mốc Biển Đảo! +150.000đ vào ví chung');openIslandBook()};
+}
+async function openBottleMail(){
+ islandStamp('bottle');
+ const S=(await loadS('bottle-mail',{list:[]}))||{list:[]},L=(S.list||[]).slice(-6).reverse();
+ $('#infoT').textContent='🍾 Thư Bỏ Chai Thủy Tinh';
+ $('#infoB').innerHTML=`<div id="btlBox"><p class="note" style="text-align:center">Viết lời nhắn bỏ vào chai thủy tinh thả trôi biển · người ấy sẽ vớt lên đọc được 🌊</p><form id="btlForm" class="row" style="gap:6px;margin:10px 0"><input class="input" id="btlIn" maxlength="100" placeholder="Viết lời nhắn bỏ chai…" style="margin:0" autocomplete="off"><button class="btn primary">🍾 Thả biển</button></form><div style="max-height:175px;overflow:auto;display:flex;flex-direction:column;gap:6px">${L.length?L.map(m=>`<div style="padding:8px 10px;border-radius:10px;background:#e0f7fa;font-size:13px"><b>🍾 ${esc(m.byName||'Người thương')}</b>: “${esc(m.text)}” <small style="opacity:.6">· ${esc(m.d||'')}</small></div>`).join(''):'<p class="note" style="text-align:center">Chưa có chai thư nào trôi vào bờ · hãy thả chiếc chai đầu tiên nhé!</p>'}</div></div>`;
+ $('#mInfo').classList.add('on');
+}
+async function submitBottleMail(text){
+ const t=String(text||'').trim();if(!t)return;
+ const S=(await loadS('bottle-mail',{list:[]}))||{list:[]};
+ S.list=[...(S.list||[]),{text:t.slice(0,100),by:ME,byName:ctx.myName||'Bạn',d:ymd(),at:Date.now()}].slice(-30);
+ await saveS('bottle-mail',S);burst(me,'🍾',6);sfx.water&&sfx.water();
+ toast('🍾 Đã thả chai thư trôi ra biển khơi · người ấy vào bờ là vớt thấy ngay!');
+ openBottleMail();
+}
+async function collectShell(){
+ const k='shell-'+ME+'-'+ymd();
+ if(lsGet(k,0)){toast('🐚 Hôm nay bạn đã nhặt vỏ sò rồi, mai thủy triều lên ghé nhặt tiếp nha!');return}
+ lsSet(k,1);islandStamp('shell');
+ const r=Math.random();
+ const pr=r<.2?['🪸','Ngọc San Hô Hồng Hoàng Hôn','neck:#ff758f',160000]:r<.55?['⭐','Sao Biển Pha Lê Biển Xanh','ring:#4fc3f7',80000]:['🐚','Vòng Vỏ Sò Trắng Bờ Cát','brace:#fff3e0',45000];
+ await closetAdd({n:pr[1],e:pr[0],w:pr[2]});await walletAdd(pr[3]);
+ [1047,1319,1568].forEach((f,i)=>tone(f,.14,'sine',.05,i*.08));burst(me,'🐚',8);sfxChaching();
+ toast(`🐚 Nhặt được ${pr[1]} (đã cất vào 🎒) + thưởng ${vnd(pr[3])}!`);
+}
+async function buyCoconut(){
+ const bal=await walletBal();if(bal<15000){toast('Cần 15.000đ gọi Dừa Tươi mát lạnh 🥥');return}
+ await walletAdd(-15000);islandStamp('coconut');me.hold={e:'🥥',t:NOW+5000};burst(me,'🥥',5);send('eat',{e:'🥥',drink:true});sfxSlurp();
+ toast('🥥 Nước dừa tươi ngọt lịm mát rượi giữa nắng biển!');
+}
+function openKayakTour(){
+ islandStamp('kayak');
+ $('#infoT').textContent='🛶 Chèo Thuyền Kayak Đôi Trong Suốt';
+ $('#infoB').innerHTML=`<div id="kykBox" style="text-align:center"><canvas id="kykCv" width="320" height="150" style="width:100%;border-radius:12px;background:#0096c7"></canvas><p class="note" id="kykMsg" style="margin:8px 0">Chọn vịnh biển muốn chèo Kayak đôi cùng nhau 🛶</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"><button class="btn primary" data-kyk="0">🪸 Vịnh San Hô</button><button class="btn primary" data-kyk="1">💎 Hang Ánh Sáng</button><button class="btn primary" data-kyk="2">🌅 Mũi Hoàng Hôn</button></div></div>`;
+ $('#mInfo').classList.add('on');drawKayakScene(0);
+}
+function drawKayakScene(r){
+ const c=$('#kykCv');if(!c)return;const x=c.getContext('2d'),gr=x.createLinearGradient(0,0,0,150);
+ if(r===0){gr.addColorStop(0,'#4fc3f7');gr.addColorStop(1,'#0096c7')}else if(r===1){gr.addColorStop(0,'#1a237e');gr.addColorStop(1,'#00bcd4')}else{gr.addColorStop(0,'#ff758f');gr.addColorStop(1,'#ffb703')}
+ x.fillStyle=gr;x.fillRect(0,0,320,150);
+ x.font='34px sans-serif';x.textAlign='center';x.fillText('🛶',120,104);x.fillText(r===0?'🪸':r===1?'💎':'🌅',235,84);
+ const m=$('#kykMsg');if(m)m.innerHTML=r===0?'🪸 <b>Vịnh San Hô:</b> Nhìn xuyên đáy thuyền Kayak thấy cả đàn cá bơi bên dưới!':r===1?'💎 <b>Hang Đá Ánh Sáng:</b> Nước phát sáng xanh ngọc lung linh như cổ tích!':'🌅 <b>Mũi Hoàng Hôn:</b> Hai bạn chèo thuyền giữa mặt biển nhuộm vàng cam siêu lãng mạn!';
+}
+function rideWave(){
+ islandStamp('surf');burst(me,'🏄',6);burst(me,'💦',5);sfx.water&&sfx.water();
+ if(livePa()&&!lsGet('srf-'+ME+'-'+ymd(),0)){lsSet('srf-'+ME+'-'+ymd(),1);addLove(3)}
+ toast('🏄 Hai bạn cưỡi sóng xanh ngọc cực ngầu giữa Vịnh Biển!');
+}
+async function cookSeafoodBBQ(){
+ const bal=await walletBal();if(bal<25000){toast('Cần 25.000đ cho khay Tôm Hùm · Hàu Nướng BBQ 🦞');return}
+ await walletAdd(-25000);islandStamp('bbq');
+ me.hold={e:'🦞',t:NOW+4000};burst(me,'🦞',6);send('eat',{e:'🦞',drink:false});sfxChew();
+ if(livePa()&&!lsGet('sbbq-'+ME+'-'+ymd(),0)){lsSet('sbbq-'+ME+'-'+ymd(),1);addLove(5);kyAdd('🦞','Tiệc BBQ Hải Sản bên bờ cát hoàng hôn')}
+ toast(livePa()?'🦞 Tiệc BBQ Tôm Hùm & Hàu Nướng thơm lừng bên bờ cát cùng người ấy · +5 💗!':'🦞 Khay Tôm Hùm & Hàu Nướng Mỡ Hành thơm nức mũi, ngon tuyệt!');
+}
+async function openSkyLantern(){
+ islandStamp('bbq');
+ const S=(await loadS('skylanterns',{list:[]}))||{list:[]},L=(S.list||[]).slice(-6).reverse();
+ $('#infoT').textContent='🏮 Đêm Thả Đèn Trời Ước Nguyện';
+ $('#infoB').innerHTML=`<div id="lntBox"><p class="note" style="text-align:center">Viết điều ước chung lên chiếc Đèn Trời và cùng thả bay lên bầu trời đêm biển (+5 💗)</p><form id="lntForm" class="row" style="gap:6px;margin:10px 0"><input class="input" id="lntIn" maxlength="90" placeholder="Viết điều ước lên đèn trời…" style="margin:0" autocomplete="off"><button class="btn primary">🏮 Thả đèn</button></form><div style="max-height:175px;overflow:auto;display:flex;flex-direction:column;gap:6px">${L.length?L.map(m=>`<div style="padding:8px 10px;border-radius:10px;background:#fff8e1;font-size:13px"><b>🏮 ${esc(m.byName||'Người thương')}</b>: “${esc(m.text)}” <small style="opacity:.6">· ${esc(m.d||'')}</small></div>`).join(''):'<p class="note" style="text-align:center">Hãy là người đầu tiên thả chiếc Đèn Trời lấp lánh lên bầu trời đêm!</p>'}</div></div>`;
+ $('#mInfo').classList.add('on');
+}
+async function submitSkyLantern(text){
+ const t=String(text||'').trim();if(!t)return;
+ const S=(await loadS('skylanterns',{list:[]}))||{list:[]};
+ S.list=[...(S.list||[]),{text:t.slice(0,90),by:ME,byName:ctx.myName||'Bạn',d:ymd(),at:Date.now()}].slice(-30);
+ await saveS('skylanterns',S);
+ [523,659,784,1047,1319].forEach((f,i)=>tone(f,.18,'sine',.04,i*.1));
+ for(let i=0;i<5;i++)setTimeout(()=>burst(me,rnd1(['🏮','✨','💗']),6),i*220);
+ send('emo',{e:'🏮',burst:'✨'});
+ if(!lsGet('skl-'+ME+'-'+ymd(),0)){lsSet('skl-'+ME+'-'+ymd(),1);addLove(5);kyAdd('🏮','Thả Đèn Trời Ước Nguyện trên biển đêm: '+t.slice(0,40))}
+ toast('🏮 Chiếc Đèn Trời vàng ấm đã bay vút lên bầu trời đêm biển mang theo điều ước của hai bạn!');
+ openSkyLantern();
+}
+document.addEventListener('click',e=>{
+ const cst=e.target.closest('#cstBox [data-cst]');if(cst){ac();drawCoasterScene(+cst.dataset.cst);return}
+ const hnt=e.target.closest('#hntBox [data-hnt]');if(hnt){ac();const m=$('#hntMsg'),ic=$('#hntIco');if(hnt.dataset.hnt==='hold'){if(ic)ic.textContent='🤝💗👻✨';if(m)m.innerHTML='💞 <b>Nắm chặt tay người ấy:</b> Bé Ma Bông Gòn thấy hai bạn tình cảm quá nên cười hì hì mở cửa tặng rương kẹo bí ngô!';burst(me,'💗',7);if(livePa()&&!lsGet('hnt-'+ME+'-'+ymd(),0)){lsSet('hnt-'+ME+'-'+ymd(),1);addLove(5)}}else{if(ic)ic.textContent='🎃🍬👻';if(m)m.innerHTML='🎃 Bé Ma vui quá vẫy tay tiễn hai bạn ra khỏi Lâu Đài an toàn!'}return}
+ const cg=e.target.closest('#cgBox [data-cg]');if(cg){ac();if(cg.dataset.cg==='throw')throwDart();else openCarnivalGame();return}
+ const kyk=e.target.closest('#kykBox [data-kyk]');if(kyk){ac();tone(587,.09,'sine',.04);drawKayakScene(+kyk.dataset.kyk)}
+});
+document.addEventListener('submit',e=>{
+ if(e.target.id==='btlForm'){e.preventDefault();ac();const inp=$('#btlIn');if(inp)submitBottleMail(inp.value)}
+ if(e.target.id==='lntForm'){e.preventDefault();ac();const inp=$('#lntIn');if(inp)submitSkyLantern(inp.value)}
+});
+if(DEMO){console.assert(PARK_ROOMS.length===5&&ISLAND_ROOMS.length===5,'park 5 zones & island 5 zones');window.__parkIsland={openParkBook,openCoaster,buyCottonCandy,rideCarousel,openHauntedHouse,openCarnivalGame,throwDart,playBumper,launchParkFirework,parkSet,openIslandBook,openBottleMail,submitBottleMail,collectShell,buyCoconut,openKayakTour,rideWave,cookSeafoodBBQ,openSkyLantern,submitSkyLantern,islandSet}}
 
 if(DEMO)window.__bua={buaSpawn,NPC_AV,BUA_LINES,BUA_MENU,npcMenu,get NPCS(){return NPCS}};// chỉ để thử ở demo
 </script>

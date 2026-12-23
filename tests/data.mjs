@@ -274,3 +274,14 @@ console.log('room templates ok');
   assert(src.includes('const SAFARI_SPECIES=['), 'thiếu sổ loài Safari SAFARI_SPECIES');
 }
 console.log('safari 5 zones ok');
+// --- Công Viên Giải Trí (5 khu) & Resort Đảo Biển (5 khu) ---
+{
+  const src = readFileSync(new URL('../room.html', import.meta.url), 'utf8');
+  for (const r of ['park', 'parkcarousel', 'parkhaunted', 'parkbooth', 'parkfirework', 'island', 'islandvilla', 'islandkayak', 'islandbbq', 'islandlantern']) {
+    assert(src.includes("'room-" + r + "':'đang"), 'thiếu nhãn trạng thái ' + r);
+  }
+  for (const t of ['coaster', 'cottoncart', 'parkboard', 'carousel', 'balloonarch', 'hauntedgate', 'pumpkincart', 'dartbooth', 'bumpercar', 'castlestage', 'beachbed', 'bottlebeach', 'islandboard', 'waterbed', 'overwaternet', 'coconutbar', 'kayakdock', 'surfboard', 'seafoodbbq', 'lanternpier']) {
+    assert(src.includes(' ' + t + ':{n:'), 'thiếu mô hình trong CAT: ' + t);
+  }
+}
+console.log('theme park + island resort 10 zones ok');

@@ -12,7 +12,7 @@ Phiên mới đọc file này trước. Nếu file và code nói khác nhau, tin
 ## App
 - Đây là PWA (web app cài lên điện thoại như app) cho một cặp đôi, viết bằng HTML/JS thuần, không có bước build. Repo `hiull/tomortle`, chạy trên **GitHub Pages**.
 - **Triển khai (kèm kiểm tra TRƯỚC và SAU mỗi lần push):**
-  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v118`).
+  - Mỗi lần đổi file, tăng `CACHE` trong `sw.js` (hiện là `tomortle-v119`).
   - Mỗi lần sửa `app.css`, tăng `?v=` của nó trong mọi trang `.html` và trong `sw.js` (hiện là `v=17`).
   - **Trước khi push:** chạy `node tests/data.mjs` + bài thử Playwright trên máy chủ tại chỗ (`python -m http.server 8765`, mở với `?demo`).
   - **Push:** Commit rồi `git push origin main` (chủ app đã đồng ý đẩy thẳng lên `main`).
@@ -123,6 +123,9 @@ Khối cuối `room.html` (tìm `Tết · 🎹`). Hook demo: `window.__plus3`. T
   - `mall19` (Thuỷ Cung Đại Dương + `aquatunnel` Đường hầm kính ngắm cá & cho rùa ăn + `keeper_npc`), `mall20` (Sân Trượt Băng Bắc Âu + `icerink` lướt băng & đắp người tuyết đôi + `skater_npc`), `mall21` (Cà phê Thú Cưng + `petplayground` + 2 mèo Ragdoll/Munchkin chạy thật + `petcafe_npc`), `mall22` (Công viên Đu Quay & Lễ Đường Hoa + `ferriswheel` cabin đôi ngắm đêm + `weddingarch` trao nhẫn & lưu Lời Hẹn Ước chung khoá `vows` + `cupid_npc`).
   - App điện thoại mới `📖 Sổ Tượng` (`dex`): theo dõi đủ 11 bộ × 6 = **66 bé Blind Box** (thêm 2 bộ `pets`, `winter`), đủ 6/6 bé một bộ nhận thưởng 100.000đ (`dex-claim-<id>`), có nút đi thẳng tới quầy bán.
   - Ốp lưng điện thoại ở T6 (`pcase:#màu:kiểu` trong `WEAR_KEYS`): gắn ốp tai thỏ, gấu dâu, nơ ballet, mèo 3D, hoa nhí, sao băng lên thẳng điện thoại cầm trên tay (`drawPhoneHand`) và viền máy `#phF[data-case]`.
+- **🎢 Công Viên Giải Trí (5 Khu) & 🏝️ Resort Đảo Biển (5 Khu) (`room.html`, `index.html`):**
+  - `PARK_ROOMS` (`park`, `parkcarousel`, `parkhaunted`, `parkbooth`, `parkfirework`): cảnh quan `drawParkWall`, Tàu Lượn 3 vòng (`openCoaster`), Vòng Xoay Ngựa Gỗ phát nhạc hộp (`rideCarousel`), Lâu Đài Ma Ám (`openHauntedHouse`), Bắn Bóng Bay rinh Gấu Bông (`openCarnivalGame`), Xe Điện Đụng (`playBumper`), Pháo Hoa Lâu Đài (`launchParkFirework`), Hộ Chiếu 8 trò (`openParkBook`, +150k).
+  - `ISLAND_ROOMS` (`island`, `islandvilla`, `islandkayak`, `islandbbq`, `islandlantern`): cảnh quan `drawIslandWall` + sàn cát `'sand'`, Thư Bỏ Chai (`openBottleMail`, khoá chung `bottle-mail`), Nhặt Vỏ Sò (`collectShell`), Biệt Thự Nổi & Lưới Võng, Dừa Tươi (`buyCoconut`), Chèo Kayak Đôi (`openKayakTour`), Lướt Ván (`rideWave`), BBQ Hải Sản (`cookSeafoodBBQ`), Thả Đèn Trời (`openSkyLantern`, khoá chung `skylanterns`), Sổ Biển Đảo 8 mốc (`openIslandBook`, +150k). Hook demo `window.__parkIsland`.
 - **🦁 Sở Thú Safari & Khu Cắm Trại Đêm Sao (`room.html`, `index.html`):**
   - 5 khu độc lập (`SAFARI_ROOMS`: `safari` Thảo nguyên Jeep, `safaripanda` Rừng Gấu Trúc Đỏ, `safariflamingo` Đảo Hồng Hạc & Capybara, `safarikoala` Thung lũng Koala & Chuột Túi, `safaricamp` Khu Cắm Trại Đêm Sao Glamping), vào từ dock `🦁 Safari`, trang chủ `index.html`, cửa nhà, bản đồ `🗺️`. Chuyển giữa 5 khu 0ms (`safariKind`).
   - Cảnh quan ngoài trời động `drawSafariWall(w)` (thảo nguyên bao báp, rừng tre đung đưa, đầm hồng hạc, đồi đỏ Úc, bầu trời đêm sao băng) + 11 đồ tương tác trong `CAT` (`jeepcar`, `giraffedeck`, `safariboard`, `bamboogrove`, `redpandatree`, `flamingolake`, `swanboat`, `koalatree`, `kangaroodeck`, `glamptent`, `campfire`).
